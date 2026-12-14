@@ -10,6 +10,8 @@
 (import-for-syntax srfi-1)
 (import-for-syntax bind-translator)
 
+;;; Macros
+
 (define-for-syntax (transform-prims form rename)
   (define types '(("Vector2" f32vector 2)
                   ("Vector3" f32vector 3)
@@ -93,6 +95,40 @@
     (pp new-form)
     new-form))
 
+;;; Bind options
+
 (bind-options foreign-transformer: my-transformer)
 (bind-options mutable-fields: #t)
 (bind-options export-constants: #t)
+
+;;; Functions
+
+(define-syntax generate-bindings
+  (syntax-rules ()
+    ((_ input-file output-file)
+     (call-with-output-file output-file
+       (lambda (file)
+         (for-each
+           (cut pp <> file)
+           ;; un-rename all the symbols and clean up
+           (cdr (strip-syntax (expand (syntax (bind-file input-file)))))))))))
+
+;;; Generation
+
+(generate-bindings "raylib1.h" "bindings1.scm")
+(generate-bindings "rlgl1.h" "rlgl-bindings1.scm")
+(generate-bindings "raygui1.h" "raygui-bindings1.scm")
+
+;; TODO: explain why this is necessary?
+;; use different pattern
+(bind-options default-renaming: "")
+
+(generate-bindings "raylib2.h" "bindings2.scm")
+(generate-bindings "rlgl2.h" "rlgl-bindings2.scm")
+(generate-bindings "rcamera1.h" "rcamera-bindings.scm")
+(generate-bindings "raygui2.h" "raygui-bindings2.scm")
+
+;; TODO: make an explanation of a pattern
+(bind-rename/pattern "([a-z0-9])([A-Z])" "\\1-\\2")
+
+(generate-bindings "raymath1.h" "raymath-bindings.scm")
