@@ -3,6 +3,7 @@
 (import bind)
 (import chicken.syntax)
 (import chicken.base)
+(import chicken.file)
 (import chicken.pretty-print)
 
 (import-for-syntax chicken.pretty-print)
@@ -22,12 +23,12 @@
                   ("Rectangle" f32vector 4)
                   ))
   (define (transform-arg arg)
-    (define a (and (pair? (first arg)) (eqv? (caar arg) 'struct) 
+    (define a (and (pair? (first arg)) (eqv? (caar arg) 'struct)
                    (assoc (second (first arg)) types string=?)))
     (cond
       ;; convert listed type into srfi-4 equivalents
-      (a 
-        (list (list (second a) (second arg)) 
+      (a
+        (list (list (second a) (second arg))
               ;; cast from srfi-4 to c-type
               (list (second arg) 'deref (conc "((" (first a) "*)" (second arg) ")"))))
       ;; convert pass by value structs to pass by pointer structs
@@ -56,40 +57,40 @@
     (define arg-transform (map transform-arg args))
     (define new-args (map first arg-transform))
     (define new-body (replace-body-arg body (map second arg-transform)))
-    (define ret-assoc (and (pair? ret) (eqv? (car ret) 'struct) 
+    (define ret-assoc (and (pair? ret) (eqv? (car ret) 'struct)
                            (assoc (second ret) types string=?)))
     (cond
       ;; handle srfi-4 vector return values
       (ret-assoc
-        (let ([m 
-                (bind-foreign-lambda* 
-                  `(,name void 
+        (let ([m
+                (bind-foreign-lambda*
+                  `(,name void
                           ;; add 'out to args
-                          ,(cons (list (second ret-assoc) 'out) new-args) 
+                          ,(cons (list (second ret-assoc) 'out) new-args)
                           ;; *((c-type*) out) = body
-                          (stmt (= (deref ,(conc "((" (first ret-assoc) "*)out)")) ,new-body))) 
+                          (stmt (= (deref ,(conc "((" (first ret-assoc) "*)out)")) ,new-body)))
                   rename)])
           `(lambda ,(map second new-args)
              ;; allocate the srfi-4 vector and pass
-             (,(rename 'let) ((out (,(symbol-append 'make- (second ret-assoc)) ,(third ret-assoc)))) 
+             (,(rename 'let) ((out (,(symbol-append 'make- (second ret-assoc)) ,(third ret-assoc))))
                              (,m out ,@(map second new-args))
                              out))))
       ;; handle malloc'd struct return values
       ([and (pair? ret) (eqv? 'struct (car ret))]
        (let ([struct-name (second ret)])
-         (bind-foreign-lambda* 
-           `(,name (c-pointer ,ret) 
-                   ,new-args 
-                   (stmt 
+         (bind-foreign-lambda*
+           `(,name (c-pointer ,ret)
+                   ,new-args
+                   (stmt
                      ,(conc "struct " struct-name " * tmp = (struct " struct-name " *) C_malloc(sizeof(struct " struct-name "))" )
                      (= (deref "tmp") ,new-body)
-                     (return "tmp"))) 
+                     (return "tmp")))
            rename)))
       (else
         (bind-foreign-lambda* (list name ret new-args new-body) rename)))))
 
 (define-for-syntax (my-transformer form rename)
-  (pp form) 
+  (pp form)
   (print " => ")
   (let ([new-form (transform-prims form rename)])
     (pp new-form)
@@ -115,20 +116,23 @@
 
 ;;; Generation
 
-(generate-bindings "raylib1.h" "bindings1.scm")
-(generate-bindings "rlgl1.h" "rlgl-bindings1.scm")
-(generate-bindings "raygui1.h" "raygui-bindings1.scm")
+(unless (directory-exists? "generated")
+  (create-directory "generated"))
+
+(generate-bindings "headers/raylib-constants.h" "generated/raylib-constants.scm")
+(generate-bindings "headers/rlgl-constants.h" "generated/rlgl-constants.scm")
+(generate-bindings "headers/raygui-constants.h" "generated/raygui-constants.scm")
 
 ;; TODO: explain why this is necessary?
 ;; use different pattern
 (bind-options default-renaming: "")
 
-(generate-bindings "raylib2.h" "bindings2.scm")
-(generate-bindings "rlgl2.h" "rlgl-bindings2.scm")
-(generate-bindings "rcamera1.h" "rcamera-bindings.scm")
-(generate-bindings "raygui2.h" "raygui-bindings2.scm")
+(generate-bindings "headers/raylib-general.h" "generated/raylib-general.scm")
+(generate-bindings "headers/rlgl-general.h" "generated/rlgl-general.scm")
+(generate-bindings "headers/rcamera-general.h" "generated/rcamera-general.scm")
+(generate-bindings "headers/raygui-general.h" "generated/raygui-general.scm")
 
 ;; TODO: make an explanation of a pattern
 (bind-rename/pattern "([a-z0-9])([A-Z])" "\\1-\\2")
 
-(generate-bindings "raymath1.h" "raymath-bindings.scm")
+(generate-bindings "headers/raymath-general.h" "generated/raymath-general.scm")

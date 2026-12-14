@@ -11,6 +11,6 @@
       (((c-pointer (struct "rlVertexBuffer")) s))
       "return(s->vboId);"))
 
-  (include "rlgl-bindings1.scm")
-  (include "rlgl-bindings2.scm")
+  (include "generated/rlgl-constants.scm")
+  (include "generated/rlgl-general.scm")
   )

@@ -104,6 +104,6 @@
   ;; bind text-format to chicken.format (we cant bind variadic functions anyway)
   (define text-format format)
 
-  (include "bindings1.scm")
-  (include "bindings2.scm")
+  (include "generated/raylib-constants.scm")
+  (include "generated/raylib-general.scm")
   )
