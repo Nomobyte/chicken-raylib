@@ -79,13 +79,20 @@
     (comparse:lift
       (lambda (x)
         (define out (second x))
-        (when (third x) (set! out (list 'c-pointer out)))
+        ;; wrap N c-pointer tags
+        (when (third x)
+          (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
+        ;; maybe wrap a const tag
         (when (first x) (set! out (list 'const out)))
         out)
       (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))
         base-type
-        (comparse:maybe (comparse:char-seq " *")))))
+        (comparse:maybe
+          (comparse:preceded-by
+            (comparse:is #\space)
+            (comparse:one-or-more (comparse:char-seq "*"))))
+        comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
 ;; returns the form: ((type name) body)
