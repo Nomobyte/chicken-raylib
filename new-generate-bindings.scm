@@ -1,6 +1,8 @@
 (import chicken.pretty-print)
 (import chicken.string)
+(import chicken.format)
 (import srfi-1)
+(import (prefix comparse comparse:))
 
 (import chicken.irregex)
 (import scheme.char)
@@ -35,23 +37,56 @@
 
 (define (transform-function-name name) (string->kebab-case name 'title-case))
 
-;; transforms some basic types, could use something like comparse for better handling of type modifiers like pointers and const and arrays
 (define (transform-type type)
-  (define new-type 
-    (assoc type
-           '(("void" void) 
-             ("int" int)
-             ("float" float)
-             ("bool" bool)
-             ("long" long)
-             ("unsigned char" unsigned-char)
-             ("unsigned int" unsigned-integer)
-             ("const char *" c-string)
-             ("char *" c-string))
-           string=?))
-  (if new-type
-    (second new-type)
-    (string-append "UNHANDLED_TYPE: " type)))
+  ;; types that can be unsigned
+  (define types1 
+    '(("char" char)
+      ("short" short)
+      ("int" integer)
+      ("int32_t" integer32)
+      ("int64_t" integer64)
+      ("long" long)))
+  ;; the other types
+  (define types2
+    '(("bool" bool)
+      ("float" float)
+      ("double complex" complex)
+      ("double" double)
+      ("void" void)))
+
+  (define (token-parser tokens) (comparse:any-of (map comparse:char-seq tokens)))
+  (define primitive-type-unsigned 
+    (comparse:preceded-by 
+      (comparse:char-seq "unsigned ") 
+      (comparse:lift 
+        (o (cut symbol-append 'unsigned- <>) second (cut assoc <> types1))
+        (token-parser (map first types1)))))
+  (define primitive-type-signed 
+    (comparse:lift 
+      (o second (cut assoc <> types1))
+      (token-parser (map first types1))))
+  (define primitive-type2
+    (comparse:lift 
+      (o second (cut assoc <> types2))
+      (token-parser (map first types2))))
+  (define primitive-type (comparse:any-of primitive-type-unsigned primitive-type-signed primitive-type2))
+  (define struct-type 
+    (comparse:lift 
+      (cut list 'struct <>)
+      (comparse:char-seq-match "[A-Z][a-zA-Z0-9]*")))
+  (define base-type (comparse:any-of primitive-type struct-type))
+  (define compound-type 
+    (comparse:lift
+      (lambda (x)
+        (define out (second x))
+        (when (third x) (set! out (list 'c-pointer out)))
+        (when (first x) (set! out (list 'const out)))
+        out)
+      (comparse:sequence 
+        (comparse:maybe (comparse:char-seq "const "))
+        base-type
+        (comparse:maybe (comparse:char-seq " *")))))
+  (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
 ;; returns the form: ((type name) body)
 (define (transform-param param) 
@@ -59,7 +94,7 @@
   (define name (second (second param)))
   (define special-type (assoc type special-types string=?))
   (if special-type
-    (list (list (second special-type) (string->symbol name)) (string-append "*(" "(" type "*)" name ")"))
+    (list (list (second special-type) (string->symbol name)) (format "*((~A*)~A)" type name))
     (list (list (transform-type type) (string->symbol name)) name)))
 
 (define (transform-function f)
@@ -76,14 +111,16 @@
            ((foreign-lambda*
                void
                ,(cons (list (second special-return-type) 'out) (map first transformed-params))
-               ,(string-append "*((" (first special-return-type) "*)out) = " 
-                               name "(" (string-intersperse (map second transformed-params) ", ") ");"))
+               ,(format "*((~A*)out) = ~A(~A);" 
+                        (first special-return-type) 
+                        name 
+                        (string-intersperse (map second transformed-params) ", ")))
             ,(cons 'out (map car transformed-params))))))
     `(define ,(string->symbol (transform-function-name name))
        (foreign-lambda*
          ,(transform-type return-type)
          ,(map first transformed-params)
-         ,(string-append name "(" (string-intersperse (map second transformed-params) ", ") ");")))))
+         ,(format "~A(~A);" name (string-intersperse (map second transformed-params) ", "))))))
 
 (define spec (with-input-from-file "specs/raylib_api.sexpr" read))
 (define functions (cdr (assoc 'functions spec)))
