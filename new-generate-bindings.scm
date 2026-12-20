@@ -26,7 +26,7 @@
   (string-downcase (string-intersperse (parse-case str string-case) "-")))
 
 
-(define special-types 
+(define special-types
   '(("Vector2" f32vector 2)
     ("Vector3" f32vector 3)
     ("Vector4" f32vector 4)
@@ -39,7 +39,7 @@
 
 (define (transform-type type)
   ;; types that can be unsigned
-  (define types1 
+  (define types1
     '(("char" char)
       ("short" short)
       ("int" integer)
@@ -55,41 +55,41 @@
       ("void" void)))
 
   (define (token-parser tokens) (comparse:any-of (map comparse:char-seq tokens)))
-  (define primitive-type-unsigned 
-    (comparse:preceded-by 
-      (comparse:char-seq "unsigned ") 
-      (comparse:lift 
+  (define primitive-type-unsigned
+    (comparse:preceded-by
+      (comparse:char-seq "unsigned ")
+      (comparse:lift
         (o (cut symbol-append 'unsigned- <>) second (cut assoc <> types1))
         (token-parser (map first types1)))))
-  (define primitive-type-signed 
-    (comparse:lift 
+  (define primitive-type-signed
+    (comparse:lift
       (o second (cut assoc <> types1))
       (token-parser (map first types1))))
   (define primitive-type2
-    (comparse:lift 
+    (comparse:lift
       (o second (cut assoc <> types2))
       (token-parser (map first types2))))
   (define primitive-type (comparse:any-of primitive-type-unsigned primitive-type-signed primitive-type2))
-  (define struct-type 
-    (comparse:lift 
+  (define struct-type
+    (comparse:lift
       (cut list 'struct <>)
       (comparse:char-seq-match "[A-Z][a-zA-Z0-9]*")))
   (define base-type (comparse:any-of primitive-type struct-type))
-  (define compound-type 
+  (define compound-type
     (comparse:lift
       (lambda (x)
         (define out (second x))
         (when (third x) (set! out (list 'c-pointer out)))
         (when (first x) (set! out (list 'const out)))
         out)
-      (comparse:sequence 
+      (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))
         base-type
         (comparse:maybe (comparse:char-seq " *")))))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
 ;; returns the form: ((type name) body)
-(define (transform-param param) 
+(define (transform-param param)
   (define type (second (first param)))
   (define name (second (second param)))
   (define special-type (assoc type special-types string=?))
@@ -111,9 +111,9 @@
            ((foreign-lambda*
                void
                ,(cons (list (second special-return-type) 'out) (map first transformed-params))
-               ,(format "*((~A*)out) = ~A(~A);" 
-                        (first special-return-type) 
-                        name 
+               ,(format "*((~A*)out) = ~A(~A);"
+                        (first special-return-type)
+                        name
                         (string-intersperse (map second transformed-params) ", ")))
             ,(cons 'out (map car transformed-params))))))
     `(define ,(string->symbol (transform-function-name name))
