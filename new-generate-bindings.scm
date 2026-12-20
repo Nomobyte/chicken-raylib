@@ -82,8 +82,8 @@
         ;; wrap N c-pointer tags
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
-        ;; maybe wrap a const tag
-        (when (first x) (set! out (list 'const out)))
+        ;; maybe wrap a const tag (i dont think we need it)
+        ;(when (first x) (set! out (list 'const out)))
         out)
       (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))
@@ -95,6 +95,18 @@
         comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
+;; second pass for param types
+(define (transform-param-type type)
+  (define found
+    (assoc type
+           '(((c-pointer char) c-string)
+             ((c-pointer integer) s32vector)
+             ((c-pointer unsigned-integer) u32vector)
+             ((c-pointer float) f32vector))))
+  (if found
+    (second found)
+    type))
+
 ;; returns the form: ((type name) body)
 (define (transform-param param)
   (define type (second (first param)))
@@ -102,7 +114,7 @@
   (define special-type (assoc type special-types string=?))
   (if special-type
     (list (list (second special-type) (string->symbol name)) (format "*((~A*)~A)" type name))
-    (list (list (transform-type type) (string->symbol name)) name)))
+    (list (list (transform-param-type (transform-type type)) (string->symbol name)) name)))
 
 (define (transform-function f)
   (define name (first (cdr (assoc 'name f))))
