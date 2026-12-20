@@ -96,14 +96,6 @@
     (pp new-form)
     new-form))
 
-;;; Bind options
-
-(bind-options foreign-transformer: my-transformer)
-(bind-options mutable-fields: #t)
-(bind-options export-constants: #t)
-
-;;; Functions
-
 (define-syntax generate-bindings
   (syntax-rules ()
     ((_ input-file output-file)
@@ -113,6 +105,12 @@
            (cut pp <> file)
            ;; un-rename all the symbols and clean up
            (cdr (strip-syntax (expand (syntax (bind-file input-file)))))))))))
+
+;;; Bind options
+
+(bind-options foreign-transformer: my-transformer)
+(bind-options mutable-fields: #t)
+(bind-options export-constants: #t)
 
 ;;; Generation
 
