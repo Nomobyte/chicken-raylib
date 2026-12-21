@@ -36,7 +36,6 @@
 (define example-symbol-alist
   (map (lambda (filename) (cons filename (file->symbol-list filename))) example-list))
 
-;; TODO: automatically find examples which include a specified symbol.
 ;; TODO: example names.
 (define (find-examples symbol)
   (map (lambda (example) (list (car example) (car example)))
