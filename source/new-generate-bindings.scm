@@ -29,9 +29,9 @@
     (list (list (transform-param-type (transform-type type)) (string->symbol name)) name)))
 
 (define (transform-function f)
-  (define name (first (cdr (assoc 'name f))))
-  (define return-type (first (cdr (assoc 'return-type f))))
-  (define params (cdr (or (assoc 'params f) '(params))))
+  (define name (first (cdr (assq 'name f))))
+  (define return-type (first (cdr (assq 'return-type f))))
+  (define params (cdr (or (assq 'params f) '(params))))
   (define transformed-params (map transform-param params))
   (define special-return-type (assoc return-type special-types string=?))
 
@@ -61,7 +61,7 @@
   (with-input-from-file filename read))
 
 (define (specification-functions specification)
-  (cdr (assoc 'functions specification)))
+  (cdr (assq 'functions specification)))
 
 
 ;;; Example
