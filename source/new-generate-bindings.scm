@@ -5,12 +5,18 @@
         scheme.char
         srfi-1
         )
-
 (include "rename.scm"
          "type.scm"
          )
 
+
+;;; Wrappers
+
+
 (define (transform-function-name name) (string->kebab-case name 'title-case))
+
+
+;;; Generators
 
 
 ;; returns the form: ((type name) body)
@@ -47,7 +53,21 @@
          ,(map first transformed-params)
          ,(format "~A(~A);" name (string-intersperse (map second transformed-params) ", "))))))
 
-(define spec (with-input-from-file "../specs/raylib_api.sexpr" read))
-(define functions (cdr (assoc 'functions spec)))
-(pp (map transform-function functions))
+
+;;; Specification
+
+
+(define (parse-specification filename)
+  (with-input-from-file filename read))
+
+(define (specification-functions specification)
+  (cdr (assoc 'functions specification)))
+
+
+;;; Example
+
+
+(define specification (parse-specification "../specs/raylib_api.sexpr"))
+
+(pp (map transform-function (specification-functions specification)))
 
