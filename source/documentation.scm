@@ -19,10 +19,6 @@
           acc
           (loop (read port) (cons obj acc)))))))
 
-;; TODO: deduplication of symbols.
-(define (file->symbol-list filename)
-  (flatten (read-file filename)))
-
 
 ;;; Examples finding
 
@@ -31,21 +27,38 @@
   (sre->irregex '(: bos (+ any) ".scm" eos)))
 
 (define example-list
-  (find-files "../examples" test: example-regex)) 
+  (find-files "../examples" test: example-regex))
 
-(define example-symbol-alist
-  (map (lambda (filename) (cons filename (file->symbol-list filename))) example-list))
+;; TODO: deduplication of symbols.
+(define example-parsed-list
+  (map (lambda (filename)
+         (define lst (read-file filename))
+         (list filename (flatten lst) lst))
+       example-list))
+
+;; The function is recursive.
+(define (find-symbol symbol expression)
+  (cond ((atom? expression) '())
+        ((memq symbol expression) (list expression))
+        (else (apply append (map (cut find-symbol symbol <>) expression)))))
 
 ;; TODO: example names
 (define (find-examples symbol)
-  (map (lambda (example) (list (car example) (car example)))
-    (filter (compose (cut memq symbol <>) cdr) example-symbol-alist)))
+  (filter identity
+    (map (lambda (example)
+           (define name (first example))
+           (define symbols (second example))
+           (define expression (third example))
+           (if (memq symbol symbols)
+             (list name (find-symbol symbol expression))
+             #f))
+         example-parsed-list)))
 
 
 ;;; Markdown-related procedures
 
 
-;; TODO: escaping markdown symbols if possible.
+;; TODO: escaping non-markdown characters if possible.
 
 (define (markdown-table headers rows)
   (define (make-row lst)
@@ -65,11 +78,17 @@
 (define (markdown-hyperlink name link)
   (sprintf "[~A](~A)" name link))
 
+(define (markdown-inline-codeblock string) (sprintf "`~A`" string))
+
+(define (markdown-codeblock string #!optional (language "scheme"))
+  (sprintf "```~A~%~A~%```" language string))
+
 
 ;;; Documentation generation
 
+;; TODO: add more generators.
 
-;; TODO: make the function format agnostic.
+;; TODO: make the function format agnostic and more general.
 ;; TODO: add support for more formats.
 (define (generate-documentation-function scheme-name c-name return-type argument-list description #!optional (header-level 2))
   (define argument-names (map second argument-list))
@@ -78,13 +97,17 @@
   (define subheader-level (+ 1 header-level))
   (define sections
     (filter identity
-      (list (markdown-section subheader-level "Original name" (->string c-name))
+      (list
+        (markdown-section subheader-level "Original name"
+          (markdown-inline-codeblock (->string c-name)))
         (markdown-section subheader-level "Syntax"
-          (->string (cons scheme-name argument-names)))
+          (markdown-codeblock (->string (cons scheme-name argument-names))))
         (if (null? argument-list)
           #f
           (markdown-section subheader-level "Function parameters"
-            (markdown-table '("Name" "Type") (map list argument-names argument-types))))
+            (markdown-table '("Name" "Type")
+              (map (compose (cut map markdown-inline-codeblock <>) list)
+                   argument-names argument-types))))
         (if (eq? return-type 'void)
           #f
           (markdown-section subheader-level "Return type" (->string return-type)))
@@ -92,8 +115,16 @@
         (if (null? found-examples)
           #f
           (markdown-section subheader-level "Examples"
-            (markdown-table '("Name")
-              (map (compose list (cut apply markdown-hyperlink <>)) found-examples)))))))
+            (markdown-table '("Usage" "Example")
+              (apply append
+                     (map (lambda (x)
+                            (define filename (first x))
+                            (define expressions (second x))
+                            (define link (markdown-hyperlink filename filename))
+                            (map (cut list <> link)
+                                 (map (compose markdown-inline-codeblock (cut sprintf "~S" <>)) ;; sprintf prevents strings unquoting
+                                      expressions)))
+                          found-examples))))))))
 
   (markdown-section header-level (->string scheme-name)
     (string-intersperse sections "\n")))
