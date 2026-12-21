@@ -13,37 +13,30 @@
 
 (define (transform-type type)
   ;; Types that can be unsigned:
-  (define types1
+  (define types
     '(("char" char)
       ("short" short)
       ("int" integer)
       ("int32_t" integer32)
       ("int64_t" integer64)
-      ("long" long)))
-  ;; The other types:
-  (define types2
-    '(("bool" bool)
+      ("long" long)
+      ("unsigned char" unsigned-char)
+      ("unsigned short" unsigned-short)
+      ("unsigned int" unsigned-integer)
+      ("unsigned int32_t" unsigned-integer32)
+      ("unsigned int64_t" unsigned-integer64)
+      ("unsigned long" unsigned-long)
+      ("bool" bool)
       ("float" float)
       ("double complex" complex)
       ("double" double)
       ("void" void)))
 
   (define (token-parser tokens) (comparse:any-of (map comparse:char-seq tokens)))
-  (define primitive-type-unsigned
-    (comparse:preceded-by
-      (comparse:char-seq "unsigned ")
-      (comparse:lift
-        (o (cut symbol-append 'unsigned- <>) second (cut assoc <> types1))
-        (token-parser (map first types1)))))
-  (define primitive-type-signed
+  (define primitive-type
     (comparse:lift
-      (o second (cut assoc <> types1))
-      (token-parser (map first types1))))
-  (define primitive-type2
-    (comparse:lift
-      (o second (cut assoc <> types2))
-      (token-parser (map first types2))))
-  (define primitive-type (comparse:any-of primitive-type-unsigned primitive-type-signed primitive-type2))
+      (o second (cut assoc <> types))
+      (token-parser (map first types))))
   (define struct-type
     (comparse:lift
       (cut list 'struct <>)
