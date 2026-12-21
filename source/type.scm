@@ -83,3 +83,15 @@
   (if found
     (second found)
     type))
+
+;; Second pass for return types.
+(define (transform-return-type type)
+  (define found
+    (assoc type
+           '(
+             ;; this is the only one so far
+             ((c-pointer char) c-string)
+             )))
+  (if found
+    (second found)
+    type))
