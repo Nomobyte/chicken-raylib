@@ -31,7 +31,7 @@
      (list (list (second special-type) (string->symbol name)) (sprintf "*((~A*)~A)" type name)))
     ((struct-type? (transform-type type))
      ;; convert struct parameters to pointers and dereference them in the body
-     (list (list (list 'c-pointer (transform-type type)) (string->symbol name)) (sprintf "*~A" type name)))
+     (list (list (list 'c-pointer (transform-type type)) (string->symbol name)) (sprintf "*~A" type)))
     (else
      ;; unmodified
      (list (list (transform-param-type (transform-type type)) (string->symbol name)) name))))
