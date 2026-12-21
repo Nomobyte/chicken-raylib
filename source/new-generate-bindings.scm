@@ -25,7 +25,7 @@
   (define name (second (assq 'name param)))
   (define special-type (assoc type special-types string=?))
   (if special-type
-    (list (list (second special-type) (string->symbol name)) (format "*((~A*)~A)" type name))
+    (list (list (second special-type) (string->symbol name)) (sprintf "*((~A*)~A)" type name))
     (list (list (transform-param-type (transform-type type)) (string->symbol name)) name)))
 
 (define (transform-function f)
@@ -33,14 +33,14 @@
     `(foreign-lambda*
        ,(transform-type return-type)
        ,(map first transformed-params)
-       ,(format "~A(~A);" c-name (string-intersperse (map second transformed-params) ", "))))
+       ,(sprintf "~A(~A);" c-name (string-intersperse (map second transformed-params) ", "))))
   (define (make-special-body c-name special-return-type transformed-params)
     `(lambda ,(map car transformed-params)
        (let ((out (,(symbol-append 'make- (second special-return-type)) ,(third special-return-type))))
          ((foreign-lambda*
             void
             ,(cons (list (second special-return-type) 'out) (map first transformed-params))
-            ,(format "*((~A*)out) = ~A(~A);"
+            ,(sprintf "*((~A*)out) = ~A(~A);"
                      (first special-return-type)
                      c-name
                      (string-intersperse (map second transformed-params) ", ")))
