@@ -1,13 +1,14 @@
-(import chicken.pretty-print)
-(import chicken.string)
-(import chicken.format)
-(import srfi-1)
+(import chicken.format
+        chicken.irregex
+        chicken.pretty-print
+        chicken.string
+        scheme.char
+        srfi-1
+        )
 
-(import chicken.irregex)
-(import scheme.char)
-
-(include "rename.scm")
-(include "type.scm")
+(include "rename.scm"
+         "type.scm"
+         )
 
 (define (transform-function-name name) (string->kebab-case name 'title-case))
 

@@ -1,6 +1,7 @@
-(import chicken.irregex)
-(import chicken.string)
-(import scheme.char)
+(import chicken.irregex
+        chicken.string
+        scheme.char
+        )
 
 ;; The function parses a string to a list of words.
 (define (parse-case str string-case)

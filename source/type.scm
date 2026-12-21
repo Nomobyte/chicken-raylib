@@ -1,4 +1,5 @@
-(import (prefix comparse comparse:))
+(import (prefix comparse comparse:)
+        )
 
 (define special-types
   '(("Vector2" f32vector 2)

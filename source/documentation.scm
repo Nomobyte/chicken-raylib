@@ -1,9 +1,10 @@
-(import chicken.file)
-(import chicken.format)
-(import chicken.irregex)
-(import chicken.number-vector)
-(import chicken.string)
-(import srfi-1)
+(import chicken.file
+        chicken.format
+        chicken.irregex
+        chicken.number-vector
+        chicken.string
+        srfi-1
+        )
 
 
 ;;; File functions.
