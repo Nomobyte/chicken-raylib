@@ -13,7 +13,7 @@
 ;;; Wrappers
 
 
-(define (transform-function-name name) (string->kebab-case name 'title-case))
+(define (transform-function-name c-name) (string->kebab-case c-name 'title-case))
 
 
 ;;; Generators
@@ -29,29 +29,37 @@
     (list (list (transform-param-type (transform-type type)) (string->symbol name)) name)))
 
 (define (transform-function f)
-  (define name (first (cdr (assq 'name f))))
+  (define (make-default-body c-name return-type transformed-params)
+    `(foreign-lambda*
+       ,(transform-type return-type)
+       ,(map first transformed-params)
+       ,(format "~A(~A);" c-name (string-intersperse (map second transformed-params) ", "))))
+  (define (make-special-body c-name special-return-type transformed-params)
+    `(lambda ,(map car transformed-params)
+       (let ((out (,(symbol-append 'make- (second special-return-type)) ,(third special-return-type))))
+         ((foreign-lambda*
+            void
+            ,(cons (list (second special-return-type) 'out) (map first transformed-params))
+            ,(format "*((~A*)out) = ~A(~A);"
+                     (first special-return-type)
+                     c-name
+                     (string-intersperse (map second transformed-params) ", ")))
+          ,(cons 'out (map car transformed-params))))))
+
+  (define c-name (first (cdr (assq 'name f))))
   (define return-type (first (cdr (assq 'return-type f))))
   (define params (cdr (or (assq 'params f) '(params))))
   (define transformed-params (map transform-param params))
-  (define special-return-type (assoc return-type special-types string=?))
 
-  (if special-return-type
-    `(define ,(string->symbol (transform-function-name name))
-       (lambda ,(map car transformed-params)
-         (let ((out (,(symbol-append 'make- (second special-return-type)) ,(third special-return-type))))
-           ((foreign-lambda*
-               void
-               ,(cons (list (second special-return-type) 'out) (map first transformed-params))
-               ,(format "*((~A*)out) = ~A(~A);"
-                        (first special-return-type)
-                        name
-                        (string-intersperse (map second transformed-params) ", ")))
-            ,(cons 'out (map car transformed-params))))))
-    `(define ,(string->symbol (transform-function-name name))
-       (foreign-lambda*
-         ,(transform-type return-type)
-         ,(map first transformed-params)
-         ,(format "~A(~A);" name (string-intersperse (map second transformed-params) ", "))))))
+  (define special-return-type (assoc return-type special-types string=?))
+  (define scheme-name (string->symbol (transform-function-name c-name)))
+
+  (define function-body
+    (if special-return-type
+      (make-special-body c-name special-return-type transformed-params)
+      (make-default-body c-name return-type transformed-params)))
+
+  `(define ,scheme-name ,function-body))
 
 
 ;;; Specification
