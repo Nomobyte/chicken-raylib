@@ -21,8 +21,8 @@
 
 ;; The function returns the form: ((type name) body).
 (define (transform-param param)
-  (define type (second (first param)))
-  (define name (second (second param)))
+  (define type (second (assq 'type param)))
+  (define name (second (assq 'name param)))
   (define special-type (assoc type special-types string=?))
   (if special-type
     (list (list (second special-type) (string->symbol name)) (format "*((~A*)~A)" type name))
