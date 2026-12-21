@@ -12,7 +12,6 @@
     ("Rectangle" f32vector 4)))
 
 (define (transform-type type)
-  ;; Types that can be unsigned:
   (define types
     '(("char" char)
       ("short" short)
@@ -51,6 +50,9 @@
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
 
+        ;; Maybe wrap a c-array tag
+        (when (fourth x) (set! out (list 'c-array out)))
+
         ;; Maybe wrap a const tag (I don't think we need it)
         ;(when (first x) (set! out (list 'const out)))
 
@@ -60,8 +62,10 @@
         base-type
         (comparse:maybe
           (comparse:preceded-by
-            (comparse:is #\space)
+            (comparse:char-seq " ")
             (comparse:one-or-more (comparse:char-seq "*"))))
+        (comparse:maybe
+          (comparse:char-seq-match "\\[[0-9]*\\]"))
         comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 

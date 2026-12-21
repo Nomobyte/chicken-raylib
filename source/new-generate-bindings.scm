@@ -14,6 +14,8 @@
 
 
 (define (transform-function-name c-name) (string->kebab-case c-name 'title-case))
+(define (transform-struct-name c-name) (string->kebab-case c-name 'title-case))
+(define (transform-field-name c-name) (string->kebab-case c-name 'camel-case))
 
 
 ;;; Generators
@@ -70,8 +72,8 @@
                       (string-intersperse (map second transformed-params) ", ")))
           ,(cons 'out (map car transformed-params))))))
 
-  (define c-name (first (cdr (assq 'name f))))
-  (define return-type (first (cdr (assq 'return-type f))))
+  (define c-name (second (assq 'name f)))
+  (define return-type (second (assq 'return-type f)))
   (define params (cdr (or (assq 'params f) '(params))))
   (define transformed-params (map transform-param params))
 
@@ -91,12 +93,47 @@
 
   `(define ,scheme-name ,function-body))
 
+(define (transform-struct struct)
+  (define c-name (second (assq 'name struct)))
+  (define scheme-name (string->symbol (transform-struct-name c-name)))
+  (define fields (cdr (assq 'fields struct)))
+  (define transformed-fields (map transform-param fields))
+  (define (field-c-name field) (second (assq 'name field)))
+  (define (field-type transformed-field) (first transformed-field))
+  (define (field-body transformed-field) (second transformed-field))
+  (define (make-field-accessor field transformed-field)
+    `(define ,(symbol-append scheme-name '- (string->symbol (transform-field-name (field-c-name field))))
+       (getter-with-setter
+         ;; TODO: add implementation here
+         ;; TODO: use code from transform-function to handle all the special return logic and param type stuff
+         )))
+  `(begin
+     ;; define constructor
+     (define ,(symbol-append 'make- scheme-name)
+       (foreign-lambda*
+         void
+         ,(map field-type transformed-fields)
+         ,(string-append
+            (sprintf "~A * tmp = (~A *) C_malloc(sizeof(~A));\n" c-name c-name c-name)
+            (apply
+              string-append
+              (map
+                (cut sprintf "tmp->~A = ~A;\n" <> <>)
+                (map field-c-name fields)
+                (map field-body transformed-fields)))
+            "return(tmp);")))
+     ;; define field accessors
+     ,@(map make-field-accessor fields transformed-fields))
+  )
 
 ;;; Specification
 
 
 (define (parse-specification filename)
   (with-input-from-file filename read))
+
+(define (specification-structs specification)
+  (cdr (assq 'structs specification)))
 
 (define (specification-functions specification)
   (cdr (assq 'functions specification)))
@@ -108,4 +145,5 @@
 (define specification (parse-specification "../specs/raylib_api.sexpr"))
 
 (pp (map transform-function (specification-functions specification)))
+(pp (map transform-struct (specification-structs specification)))
 
