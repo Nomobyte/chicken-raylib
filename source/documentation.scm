@@ -30,7 +30,7 @@
   (sre->irregex '(: bos (+ any) ".scm" eos)))
 
 (define example-list
-  (find-files "examples" test: example-regex)) 
+  (find-files "../examples" test: example-regex)) 
 
 (define example-symbol-alist
   (map (lambda (filename) (cons filename (file->symbol-list filename))) example-list))
