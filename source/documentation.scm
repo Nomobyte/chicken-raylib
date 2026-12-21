@@ -69,6 +69,8 @@
 ;;; Documentation generation.
 
 
+;; TODO: make the function format agnostic.
+;; TODO: add support for more formats.
 (define (generate-documentation-function scheme-name c-name return-type argument-list description #!optional (header-level 2))
   (define argument-names (map second argument-list))
   (define argument-types (map first argument-list))
