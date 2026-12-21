@@ -1,6 +1,7 @@
 (import (prefix comparse comparse:)
         )
 
+
 (define special-types
   '(("Vector2" f32vector 2)
     ("Vector3" f32vector 3)
@@ -11,7 +12,7 @@
     ("Rectangle" f32vector 4)))
 
 (define (transform-type type)
-  ;; types that can be unsigned
+  ;; Types that can be unsigned:
   (define types1
     '(("char" char)
       ("short" short)
@@ -19,7 +20,7 @@
       ("int32_t" integer32)
       ("int64_t" integer64)
       ("long" long)))
-  ;; the other types
+  ;; The other types:
   (define types2
     '(("bool" bool)
       ("float" float)
@@ -52,11 +53,14 @@
     (comparse:lift
       (lambda (x)
         (define out (second x))
-        ;; wrap N c-pointer tags
+
+        ;; Wrap N c-pointer tags.
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
-        ;; maybe wrap a const tag (i dont think we need it)
+
+        ;; Maybe wrap a const tag (I don't think we need it)
         ;(when (first x) (set! out (list 'const out)))
+
         out)
       (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))
@@ -68,7 +72,7 @@
         comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
-;; second pass for param types
+;; Second pass for param types.
 (define (transform-param-type type)
   (define found
     (assoc type

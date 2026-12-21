@@ -19,7 +19,7 @@
 ;;; Generators
 
 
-;; returns the form: ((type name) body)
+;; The function returns the form: ((type name) body).
 (define (transform-param param)
   (define type (second (first param)))
   (define name (second (second param)))

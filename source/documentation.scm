@@ -7,7 +7,7 @@
         )
 
 
-;;; File functions.
+;;; File functions
 
 
 (define (read-file filename)
@@ -24,7 +24,7 @@
   (flatten (read-file filename)))
 
 
-;;; Examples finding.
+;;; Examples finding
 
 
 (define example-regex
@@ -36,13 +36,13 @@
 (define example-symbol-alist
   (map (lambda (filename) (cons filename (file->symbol-list filename))) example-list))
 
-;; TODO: example names.
+;; TODO: example names
 (define (find-examples symbol)
   (map (lambda (example) (list (car example) (car example)))
     (filter (compose (cut memq symbol <>) cdr) example-symbol-alist)))
 
 
-;;; Markdown-related procedures.
+;;; Markdown-related procedures
 
 
 ;; TODO: escaping markdown symbols if possible.
@@ -66,7 +66,7 @@
   (sprintf "[~A](~A)" name link))
 
 
-;;; Documentation generation.
+;;; Documentation generation
 
 
 ;; TODO: make the function format agnostic.
