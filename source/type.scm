@@ -3,6 +3,9 @@
         )
 
 
+;;; Structs
+
+
 ;; (struct-name vector-type vector-length)
 (define special-types
   '(("Vector2" f32vector 2)
@@ -15,27 +18,28 @@
 
 (define (vector-type-definition struct-name vector-type vector-length)
   (define constructor (list (symbol-append 'make- vector-type) vector-length))
-  (define struct-type `(struct ,struct-name))
+  (define struct-type `(struct (,struct-name)))
 
   (define vector-return-convert
-    `(let ((out ,constructor))
-       (cut (foreign-lambda* ,vector-type ((,vector-type out) (,struct-type s)) 
-              ,(sprintf "*((~A*) out) = s;~%C_return(out);" struct-name))
-            out
-            <>)))
+    `(lambda (s)
+       (let ((out ,constructor))
+         ((foreign-lambda* void ((,vector-type out) (,struct-type s))
+            ,(sprintf "*((~A*) out) = s;" struct-name))
+          out s)
+         out)))
 
   (define vector-argument-convert
     `(foreign-lambda* ,struct-type ((,vector-type v))
        ,(sprintf "C_return(*((~A*) v));" struct-name)))
 
   `(define-foreign-type ,(string->symbol struct-name)
-     ,vector-type
+     ,struct-type
      ,vector-argument-convert
      ,vector-return-convert))
 
 (define (struct-type-definition struct-name)
-  (define struct-type `(struct ,struct-name))
-  (define struct-pointer-type `(c-pointer (struct ,struct-name)))
+  (define struct-type `(struct (,struct-name)))
+  (define struct-pointer-type `(c-pointer (struct (,struct-name))))
 
   (define argument-convert
     `(foreign-lambda* ,struct-type ((,struct-pointer-type s))
@@ -54,6 +58,17 @@
 
 (define special-type-definitions
   (map (cut apply vector-type-definition <>) special-types))
+
+(define (struct-type? transformed-type)
+  (and (list? transformed-type)
+       (eq? (car transformed-type) 'struct)))
+
+(define (special-type? type)
+  (assoc type special-types string=?))
+
+
+;;; Ordinary types
+
 
 (define (transform-type type)
   (define types
@@ -113,8 +128,11 @@
         comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
 
-;; Second pass for param types.
-(define (transform-param-type type)
+
+;;; Other
+
+;; Second pass for argument types.
+(define (transform-argument-type type)
   (define found
     (assoc type
            '(((c-pointer char) c-string)
@@ -136,3 +154,15 @@
   (if found
     (second found)
     type))
+
+(define (transform-type* type position)
+  (define transformed (transform-type type))
+
+  (cond ((special-type? type) (string->symbol type))
+        ((struct-type? transformed) (string->symbol type))
+        (else
+          ((case position
+             ((return) transform-return-type)
+             ((argument) transform-argument-type)
+             (else (error 'transform-type* "Invalid type position" position)))
+           transformed))))
