@@ -1,7 +1,9 @@
 (import (prefix comparse comparse:)
+        (chicken.format)
         )
 
 
+;; (struct-name vector-type vector-length)
 (define special-types
   '(("Vector2" f32vector 2)
     ("Vector3" f32vector 3)
@@ -10,6 +12,48 @@
     ("Matrix" f32vector 16)
     ("Color" u8vector 4)
     ("Rectangle" f32vector 4)))
+
+(define (vector-type-definition struct-name vector-type vector-length)
+  (define constructor (list (symbol-append 'make- vector-type) vector-length))
+  (define struct-type `(struct ,struct-name))
+
+  (define vector-return-convert
+    `(let ((out ,constructor))
+       (cut (foreign-lambda* ,vector-type ((,vector-type out) (,struct-type s)) 
+              ,(sprintf "*((~A*) out) = s;~%C_return(out);" struct-name))
+            out
+            <>)))
+
+  (define vector-argument-convert
+    `(foreign-lambda* ,struct-type ((,vector-type v))
+       ,(sprintf "C_return(*((~A*) v));" struct-name)))
+
+  `(define-foreign-type ,(string->symbol struct-name)
+     ,vector-type
+     ,vector-argument-convert
+     ,vector-return-convert))
+
+(define (struct-type-definition struct-name)
+  (define struct-type `(struct ,struct-name))
+  (define struct-pointer-type `(c-pointer (struct ,struct-name)))
+
+  (define argument-convert
+    `(foreign-lambda* ,struct-type ((,struct-pointer-type s))
+       ,(sprintf "C_return(*s);")))
+
+  (define return-convert
+    `(foreign-lambda ,struct-pointer-type ((,struct-type s))
+       ,(sprintf "struct ~A *tmp = C_malloc(sizeof(~A));~%*tmp = s;~%C_return(tmp);"
+                 struct-name
+                 struct-name)))
+
+  `(define-foreign-type ,(string->symbol struct-name)
+     ,struct-pointer-type
+     ,argument-convert
+     ,return-convert))
+
+(define special-type-definitions
+  (map (cut apply vector-type-definition <>) special-types))
 
 (define (transform-type type)
   (define types
