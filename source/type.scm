@@ -1,23 +1,25 @@
 (import (prefix comparse comparse:)
-        (chicken.format)
+        chicken.format
+        srfi-1
         )
+
+(include "rename.scm")
 
 
 ;;; Structs
 
 
-;; (struct-name vector-type vector-length)
-(define special-types
-  '(("Vector2" f32vector 2)
-    ("Vector3" f32vector 3)
-    ("Vector4" f32vector 4)
-    ("Quaternion" f32vector 4)
-    ("Matrix" f32vector 16)
-    ("Color" u8vector 4)
-    ("Rectangle" f32vector 4)))
+(define (vector-type-constructor vector-type vector-length)
+  (list (symbol-append 'make- vector-type) vector-length))
+
+(define (vector-type-ref vector-type)
+  (symbol-append vector-type '-ref))
+
+(define (vector-type-set vector-type)
+  (symbol-append vector-type '-set!))
 
 (define (vector-type-definition struct-name vector-type vector-length)
-  (define constructor (list (symbol-append 'make- vector-type) vector-length))
+  (define constructor (vector-type-constructor vector-type vector-length))
   (define struct-type `(struct (,struct-name)))
 
   (define vector-return-convert
@@ -32,7 +34,7 @@
     `(foreign-lambda* ,struct-type ((,vector-type v))
        ,(sprintf "C_return(*((~A*) v));" struct-name)))
 
-  `(define-foreign-type ,(string->symbol struct-name)
+  `(define-foreign-type ,(transform-struct-name struct-name)
      ,struct-type
      ,vector-argument-convert
      ,vector-return-convert))
@@ -51,20 +53,14 @@
                  struct-name
                  struct-name)))
 
-  `(define-foreign-type ,(string->symbol struct-name)
+  `(define-foreign-type ,(transform-struct-name struct-name)
      ,struct-type
      ,argument-convert
      ,return-convert))
 
-(define special-type-definitions
-  (map (cut apply vector-type-definition <>) special-types))
-
 (define (struct-type? transformed-type)
   (and (list? transformed-type)
        (eq? (car transformed-type) 'struct)))
-
-(define (special-type? type)
-  (assoc type special-types string=?))
 
 
 ;;; Ordinary types
@@ -112,6 +108,7 @@
         ;; Maybe wrap a c-array tag
         (when (fourth x) (set! out (list 'c-array out)))
 
+
         ;; Maybe wrap a const tag (I don't think we need it)
         ;(when (first x) (set! out (list 'const out)))
 
@@ -127,6 +124,31 @@
           (comparse:char-seq-match "\\[[0-9]*\\]"))
         comparse:end-of-input)))
   (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
+
+(define vector-types
+  '((char . s8vector)
+    (short . s16vector)
+    (integer . s16vector)
+    (integer32 . s32vector)
+    (integer64 . s64vector)
+    (long . s32vector)
+    (unsigned-char . u8vector)
+    (unsigned-short . u16vector)
+    (unsigned-integer . u16vector)
+    (unsigned-integer32 . u32vector)
+    (unsigned-integer64 . u64vector)
+    (unsigned-long . u32vector)
+    (float . f32vector)
+    (double . f64vector)))
+
+(define (vectorizable? transformed-types)
+  (and (assq (first transformed-types) vector-types)
+       (every (cute equal? (first transformed-types) <>)
+              (cdr transformed-types))))
+
+(define (vectorize transformed-types)
+  (define vector-type (cdr (assq (car transformed-types) vector-types)))
+  (values vector-type (length transformed-types)))
 
 
 ;;; Other
@@ -159,8 +181,7 @@
 (define (transform-type* type position)
   (define transformed (transform-type type))
 
-  (cond ((special-type? type) (string->symbol type))
-        ((struct-type? transformed) (string->symbol type))
+  (cond ((struct-type? transformed) (transform-struct-name type))
         (else
           ((case position
              ((return) transform-return-type)

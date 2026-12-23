@@ -12,7 +12,7 @@
           (look-ahead (or eos (: (or upper-case digit) (+ any)))))))
   (define camel-case-regex
     (sre->irregex
-      '(: (or lower-case upper-case) (+ (or lower-case digit))
+      '(: (or lower-case upper-case) (* (or lower-case digit))
           (look-ahead (or eos (: (or upper-case digit) (+ any)))))))
   (define all-caps-regex (sre->irregex `(: (+ (~ "_")))))
 
@@ -25,3 +25,10 @@
 
 (define (string->kebab-case str string-case)
   (string-downcase (string-intersperse (parse-case str string-case) "-")))
+
+(define (transform-function-name c-name)
+  (string->symbol (string->kebab-case c-name 'title-case)))
+(define (transform-struct-name c-name)
+  (string->symbol (string->kebab-case c-name 'title-case)))
+(define (transform-field-name c-name)
+  (string->symbol (string->kebab-case c-name 'camel-case)))
