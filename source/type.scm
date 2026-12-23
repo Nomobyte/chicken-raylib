@@ -52,7 +52,7 @@
                  struct-name)))
 
   `(define-foreign-type ,(string->symbol struct-name)
-     ,struct-pointer-type
+     ,struct-type
      ,argument-convert
      ,return-convert))
 
