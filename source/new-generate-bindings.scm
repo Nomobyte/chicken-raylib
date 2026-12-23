@@ -37,41 +37,6 @@
   `(define ,scheme-name
      (foreign-lambda ,new-return-type ,c-name ,@new-param-types)))
 
-#|
-(define (transform-struct struct)
-  (define c-name (second (assq 'name struct)))
-  (define scheme-name (string->symbol (transform-struct-name c-name)))
-  (define fields (cdr (assq 'fields struct)))
-  (define transformed-fields (map transform-param fields))
-  (define (field-c-name field) (second (assq 'name field)))
-  (define (field-type transformed-field) (first transformed-field))
-  (define (field-body transformed-field) (second transformed-field))
-  (define (make-field-accessor field transformed-field)
-    `(define ,(symbol-append scheme-name '- (string->symbol (transform-field-name (field-c-name field))))
-       (getter-with-setter
-         ;; TODO: add implementation here
-         ;; TODO: use code from transform-function to handle all the special return logic and param type stuff
-         )))
-  `(begin
-     ;; define constructor
-     (define ,(symbol-append 'make- scheme-name)
-       (foreign-lambda*
-         void
-         ,(map field-type transformed-fields)
-         ,(string-append
-            (sprintf "~A * tmp = (~A *) C_malloc(sizeof(~A));\n" c-name c-name c-name)
-            (apply
-              string-append
-              (map
-                (cut sprintf "tmp->~A = ~A;\n" <> <>)
-                (map field-c-name fields)
-                (map field-body transformed-fields)))
-            "return(tmp);")))
-     ;; define field accessors
-     ,@(map make-field-accessor fields transformed-fields))
-  )
-|#
-
 
 ;;; Specification
 
