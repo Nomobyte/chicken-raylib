@@ -53,7 +53,6 @@
 
 ;;; Example
 
-
 (define specification (parse-specification "../specs/raylib_api.sexpr"))
 
 (pp (map transform-function (specification-functions specification)))

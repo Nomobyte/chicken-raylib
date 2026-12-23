@@ -3,12 +3,12 @@
         scheme.char
         )
 
-;; The function parses a string to a list of words.
+;; The function parses a string to a list of words
 (define (parse-case str string-case)
   (define title-case-regex
     (sre->irregex
-      '(: (or (: (+ (or upper-case digit))) ; Acronyms (e.g. FPS and 2D).
-              (: upper-case (+ (or lower-case digit)))) ; Normal words (e.g. Draw and Vector2).
+      '(: (or (: (+ (or upper-case digit))) ; Acronyms (e.g. FPS and 2D)
+              (: upper-case (+ (or lower-case digit)))) ; Normal words (e.g. Draw and Vector2)
           (look-ahead (or eos (: (or upper-case digit) (+ any)))))))
   (define camel-case-regex
     (sre->irregex

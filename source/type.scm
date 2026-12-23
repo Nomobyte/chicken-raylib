@@ -105,7 +105,7 @@
       (lambda (x)
         (define out (second x))
 
-        ;; Wrap N c-pointer tags.
+        ;; Wrap N c-pointer tags
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
 
@@ -131,7 +131,8 @@
 
 ;;; Other
 
-;; Second pass for argument types.
+
+;; Second pass for argument types
 (define (transform-argument-type type)
   (define found
     (assoc type
@@ -143,7 +144,7 @@
     (second found)
     type))
 
-;; Second pass for return types.
+;; Second pass for return types
 (define (transform-return-type type)
   (define found
     (assoc type

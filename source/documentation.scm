@@ -29,14 +29,14 @@
 (define example-list
   (find-files "../examples" test: example-regex))
 
-;; TODO: deduplication of symbols.
+;; TODO: deduplication of symbols
 (define example-parsed-list
   (map (lambda (filename)
          (define lst (read-file filename))
          (list filename (flatten lst) lst))
        example-list))
 
-;; The function is recursive.
+;; The function is recursive
 (define (find-symbol symbol expression)
   (cond ((atom? expression) '())
         ((memq symbol expression) (list expression))
@@ -58,7 +58,7 @@
 ;;; Markdown-related procedures
 
 
-;; TODO: escaping non-markdown characters if possible.
+;; TODO: escaping non-markdown characters if possible
 
 (define (markdown-table headers rows)
   (define (make-row lst)
@@ -86,10 +86,10 @@
 
 ;;; Documentation generation
 
-;; TODO: add more generators.
+;; TODO: add more generators
 
-;; TODO: make the function format agnostic and more general.
-;; TODO: add support for more formats.
+;; TODO: make the function format agnostic and more general
+;; TODO: add support for more formats
 (define (generate-documentation-function scheme-name c-name return-type argument-list description #!optional (header-level 2))
   (define argument-names (map second argument-list))
   (define argument-types (map first argument-list))
