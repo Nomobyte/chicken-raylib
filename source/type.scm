@@ -43,20 +43,8 @@
   (define struct-type `(struct (,struct-name)))
   (define struct-pointer-type `(c-pointer (struct (,struct-name))))
 
-  (define argument-convert
-    `(foreign-lambda* ,struct-type ((,struct-pointer-type s))
-       ,(sprintf "C_return(*s);")))
-
-  (define return-convert
-    `(foreign-lambda ,struct-pointer-type ((,struct-type s))
-       ,(sprintf "struct ~A *tmp = C_malloc(sizeof(~A));~%*tmp = s;~%C_return(tmp);"
-                 struct-name
-                 struct-name)))
-
   `(define-foreign-type ,(transform-struct-name struct-name)
-     ,struct-type
-     ,argument-convert
-     ,return-convert))
+     ,struct-type))
 
 (define (struct-type? transformed-type)
   (and (list? transformed-type)
@@ -93,25 +81,21 @@
       (token-parser (map first types))))
   (define struct-type
     (comparse:lift
-      (cut list 'struct <>)
+      ;; e.g. outputs (struct (Vector2)), using typedef notation
+      (o (cut list 'struct <>) list)
       (comparse:char-seq-match "[A-Z][a-zA-Z0-9]*")))
   (define base-type (comparse:any-of primitive-type struct-type))
   (define compound-type
     (comparse:lift
       (lambda (x)
         (define out (second x))
-
         ;; Wrap N c-pointer tags
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
-
-        ;; Maybe wrap a c-array tag
-        (when (fourth x) (set! out (list 'c-array out)))
-
-
+        ;; Maybe wrap a c-pointer tag for an array
+        (when (fourth x) (set! out (list 'c-pointer out)))
         ;; Maybe wrap a const tag (I don't think we need it)
         ;(when (first x) (set! out (list 'const out)))
-
         out)
       (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))

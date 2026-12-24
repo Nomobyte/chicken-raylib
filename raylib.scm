@@ -6,71 +6,8 @@
   (import srfi-4)
   (foreign-declare "#include <raylib.h>")
 
-
-  ;; write fixed-size array fields by hand (not many of them). these have no setters because 
-  ;; of their nature and are not included in the constructors.
-  ;;
-  ;; Example:
-  ;;  (define x (make-f32vector 4))
-  ;;  (move-memory! (material-params mat) x 16) ;; move 16 bytes (4 floats) from the struct to x
-  ;;  (move-memory! x (material-params mat) 16) ;; move 16 bytes (4 floats) from x to the struct
-
-  (define material-params
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "Material")) s))
-      "return(s->params);"))
-  (define bone-info-name
-    (foreign-lambda* (c-pointer char)
-      (((c-pointer (struct "BoneInfo")) s))
-      "return(s->name);"))
-  (define model-animation-name
-    (foreign-lambda* (c-pointer char)
-      (((c-pointer (struct "ModelAnimation")) s))
-      "return(s->name);"))
-  (define vr-device-info-lens-distortion-values
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrDeviceInfo")) s))
-      "return(s->lensDistortionValues);"))
-  (define vr-device-info-chroma-ab-correction
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrDeviceInfo")) s))
-      "return(s->chromaAbCorrection);"))
-  (define vr-stereo-config-projection
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return((float*)s->projection);"))
-  (define vr-stereo-config-view-offset
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return((float*)s->viewOffset);"))
-  (define vr-stereo-config-left-lens-center
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->leftLensCenter);"))
-  (define vr-stereo-config-right-lens-center
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->rightLensCenter);"))
-  (define vr-stereo-config-left-screen-center
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->leftScreenCenter);"))
-  (define vr-stereo-config-right-screen-center
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->rightScreenCenter);"))
-  (define vr-stereo-config-scale
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->scale);"))
-  (define vr-stereo-config-scale-in
-    (foreign-lambda* (c-pointer float)
-      (((c-pointer (struct "VrStereoConfig")) s))
-      "return(s->scaleIn);"))
-  (define automation-event-params
-    (foreign-lambda* (c-pointer int)
-      (((c-pointer (struct "AutomationEvent")) s))
-      "return(s->params);"))
+  ;; audio stream contains a callback, so lets create a fully opaque AudioStream struct
+  (define-foreign-type audio-stream (struct ("AudioStream")))
 
   ;; put colors here because `bind` would have too much trouble doing this
 

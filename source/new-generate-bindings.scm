@@ -43,13 +43,14 @@
 
   (define scheme-name (transform-struct-name c-name))
   (define struct-constructor-name (symbol-append 'make- scheme-name))
-  (define transformed-types (map (cut transform-type* <> 'argument) field-types))
+  (define transformed-types-as-args (map (cut transform-type* <> 'argument) field-types))
+  (define transformed-types-as-returns (map (cut transform-type* <> 'return) field-types))
   (define transformed-names (map transform-field-name field-names))
 
   (define (struct-accessor-name transformed-name)
     (symbol-append scheme-name '- transformed-name))
   (define (vectorized-struct)
-    (define-values (vector-type vector-length) (vectorize transformed-types))
+    (define-values (vector-type vector-length) (vectorize transformed-types-as-args))
     (define struct-constructor
       `(define (,struct-constructor-name ,@transformed-names)
          (,vector-type ,@transformed-names)))
@@ -72,24 +73,27 @@
 
   (define (general-struct)
     (define struct-constructor
-      (let ((struct-constructor-arguments (map list transformed-types field-names)))
+      (let ((struct-constructor-arguments (map list transformed-types-as-args (map string->symbol field-names))))
         `(define ,struct-constructor-name
            (foreign-lambda* ,scheme-name ,struct-constructor-arguments
-             ,(sprintf "~A _tmp = { ~A };~%C_return(_tmp);"
+             ,(sprintf "~A _tmp = { 0 };~A~%C_return(_tmp);"
                        c-name
-                       (string-intersperse field-names ", "))))))
-    (define (struct-accessor field-type field-name transformed-type transformed-name)
+                       (apply
+                         string-append
+                         (map (cut sprintf "memcpy(&_tmp.~A, &~A, sizeof(_tmp.~A));~%" <> <> <>) field-names field-names field-names)))))))
+    (define (struct-accessor field-type field-name transformed-type-as-arg transformed-type-as-return transformed-name)
       `(define ,(struct-accessor-name transformed-name)
          (getter-with-setter
-           (foreign-lambda* ,transformed-type ((,scheme-name _tmp))
-             ,(sprintf "~A _value = _tmp->~A;~%C_return(_value);"
-                field-type field-name))
-           (foreign-lambda* void ((,scheme-name _tmp) (,transformed-type _value))
-             ,(sprintf "_tmp->~A = _value;"
+           (foreign-lambda* ,transformed-type-as-return ((,scheme-name _tmp))
+             ,(sprintf "~%C_return(_tmp.~A);"
+                field-name))
+           (foreign-lambda* void ((,scheme-name _tmp) (,transformed-type-as-arg _value))
+             ,(sprintf "memcpy(&_tmp.~A, &_value, sizeof(_tmp.~A));"
+                field-name
                 field-name)))))
 
     (define struct-accessors
-      (map struct-accessor field-types field-names transformed-types transformed-names))
+      (map struct-accessor field-types field-names transformed-types-as-args transformed-types-as-returns transformed-names))
 
     `(begin
        ,(struct-type-definition c-name)
@@ -98,10 +102,16 @@
 
 
 
-  (if (vectorizable? transformed-types)
+  (if (vectorizable? transformed-types-as-args)
     (vectorized-struct)
     (general-struct)))
 
+(define (transform-alias a)
+  (define c-name (second (assq 'name a)))
+  (define c-type (second (assq 'type a)))
+
+  `(define-foreign-type ,(transform-struct-name c-name)
+     ,(transform-type c-type)))
 
 
 ;;; Specification
@@ -116,6 +126,9 @@
 (define (specification-functions specification)
   (cdr (assq 'functions specification)))
 
+(define (specification-aliases specification)
+  (cdr (assq 'aliases specification)))
+
 
 ;;; Example
 
@@ -123,5 +136,26 @@
 (define specification (parse-specification "../specs/raylib_api.sexpr"))
 (define functions (specification-functions specification))
 (define structs (specification-structs specification))
+(define aliases (specification-aliases specification))
 
-(pp (map transform-struct structs))
+(define blacklist
+  '("TextFormat"
+    "TraceLog"
+    "SetTraceLogCallback"
+    "SetLoadFileDataCallback"
+    "SetSaveFileDataCallback"
+    "SetLoadFileTextCallback"
+    "SetSaveFileTextCallback"
+    "SetAudioStreamCallback"
+    "AttachAudioStreamProcessor"
+    "DetachAudioStreamProcessor"
+    "AttachAudioMixedProcessor"
+    "DetachAudioMixedProcessor"
+    "AudioStream"))
+
+(define blacklisted?
+  (o (cut member <> blacklist) second (cut assq 'name <>)))
+
+(for-each pp (map transform-alias (filter (complement blacklisted?) aliases)))
+(for-each pp (map transform-struct (filter (complement blacklisted?) structs)))
+(for-each pp (map transform-function (filter (complement blacklisted?) functions)))
