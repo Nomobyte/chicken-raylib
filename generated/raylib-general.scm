@@ -1,8 +1,8 @@
-(define-foreign-type quaternion (struct ("Vector4")))
-(define-foreign-type texture-2d (struct ("Texture")))
-(define-foreign-type texture-cubemap (struct ("Texture")))
-(define-foreign-type render-texture-2d (struct ("RenderTexture")))
-(define-foreign-type camera (struct ("Camera3D")))
+(define-foreign-type quaternion vector4)
+(define-foreign-type texture-2d texture)
+(define-foreign-type texture-cubemap texture)
+(define-foreign-type render-texture-2d render-texture)
+(define-foreign-type camera camera-3d)
 (define-foreign-type model-anim-pose (c-pointer (struct ("Transform"))))
 (begin
   (define-foreign-type

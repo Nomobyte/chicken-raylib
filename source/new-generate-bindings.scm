@@ -24,8 +24,8 @@
   (define param-types (map param-type params))
 
   (define scheme-name (transform-function-name c-name))
-  (define new-return-type (transform-type* return-type 'return))
-  (define new-param-types (map (cut transform-type* <> 'argument) param-types))
+  (define new-return-type (transform-return-type (transform-type return-type)))
+  (define new-param-types (map (o transform-argument-type transform-type) param-types))
 
   `(define ,scheme-name
      (foreign-lambda ,new-return-type ,c-name ,@new-param-types)))
@@ -44,8 +44,8 @@
   (define scheme-name (transform-struct-name c-name))
   (define struct-constructor-name (symbol-append 'make- scheme-name))
   (define transformed-types (map transform-type field-types))
-  (define transformed-types-as-args (map (cut transform-type* <> 'argument) field-types))
-  (define transformed-types-as-returns (map (cut transform-type* <> 'return) field-types))
+  (define transformed-types-as-args (map transform-argument-type transformed-types))
+  (define transformed-types-as-returns (map transform-return-type transformed-types))
   (define transformed-names (map transform-field-name field-names))
 
   (define (struct-accessor-name transformed-name)
@@ -124,23 +124,16 @@
 (define (parse-specification filename)
   (with-input-from-file filename read))
 
-(define (specification-structs specification)
-  (cdr (assq 'structs specification)))
-
-(define (specification-functions specification)
-  (cdr (assq 'functions specification)))
-
-(define (specification-aliases specification)
-  (cdr (assq 'aliases specification)))
-
+(define (specification-listing specification name)
+  (cdr (assq name specification)))
 
 ;;; Example
 
 
 (define specification (parse-specification "../specs/raylib_api.sexpr"))
-(define functions (specification-functions specification))
-(define structs (specification-structs specification))
-(define aliases (specification-aliases specification))
+(define functions (specification-listing specification 'functions))
+(define structs (specification-listing specification 'structs))
+(define aliases (specification-listing specification 'aliases))
 
 (define blacklist
   '("TextFormat"
@@ -160,6 +153,6 @@
 (define blacklisted?
   (o (cut member <> blacklist) second (cut assq 'name <>)))
 
-(for-each (o pp transform-alias) (filter (complement blacklisted?) aliases))
-(for-each (o pp transform-struct) (filter (complement blacklisted?) structs))
-(for-each (o pp transform-function) (filter (complement blacklisted?) functions))
+(for-each (o pp transform-alias) (remove blacklisted? aliases))
+(for-each (o pp transform-struct) (remove blacklisted? structs))
+(for-each (o pp transform-function) (remove blacklisted? functions))

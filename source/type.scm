@@ -111,7 +111,11 @@
         (comparse:maybe
           (comparse:char-seq-match "\\[[0-9]*\\]"))
         comparse:end-of-input)))
-  (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
+  (define out (or (comparse:parse compound-type type) (string-append "UNHANDLED TYPE: " type)))
+  ;; use declared foreign type for structs
+  (if (struct-type? out)
+    (transform-struct-name type)
+    out))
 
 (define vector-types
   '((char . s8vector)
@@ -144,41 +148,32 @@
 
 ;; Second pass for argument types
 (define (transform-argument-type type)
+  (define decayed (c-array->c-pointer type))
   (define found
-    (assoc type
+    (assoc decayed
            '(((c-pointer char) c-string)
              ((c-pointer integer) s32vector)
              ((c-pointer unsigned-integer) u32vector)
              ((c-pointer float) f32vector))))
   (if found
     (second found)
-    type))
+    decayed))
 
 ;; Second pass for return types
 (define (transform-return-type type)
+  (define decayed (c-array->c-pointer type))
   (define found
-    (assoc type
+    (assoc decayed
            '(
              ;; this is the only one so far
              ((c-pointer char) c-string)
              )))
   (if found
     (second found)
-    type))
+    decayed))
 
 ;; decay arrays to pointer (c-array isnt a real chicken.foreign type specifier)
 (define (c-array->c-pointer t)
   (if (and (list? t) (eq? (first t) 'c-array))
     (list 'c-pointer (second t))
     t))
-
-(define (transform-type* type position)
-  (define transformed (c-array->c-pointer (transform-type type)))
-
-  (cond ((struct-type? transformed) (transform-struct-name type))
-        (else
-          ((case position
-             ((return) transform-return-type)
-             ((argument) transform-argument-type)
-             (else (error 'transform-type* "Invalid type position" position)))
-           transformed))))
