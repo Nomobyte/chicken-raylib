@@ -91,16 +91,19 @@
   (define base-type (comparse:any-of primitive-type struct-type))
   (define compound-type
     (comparse:lift
-      (lambda (x)
-        (define out (second x))
-        ;; Wrap N c-pointer tags
-        (when (third x)
-          (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
-        ;; Maybe wrap a c-array tag for an array
-        (when (fourth x) (set! out (list 'c-array out)))
-        ;; Maybe wrap a const tag (I don't think we need it)
-        ;(when (first x) (set! out (list 'const out)))
-        out)
+      (cut
+        apply
+        (lambda (const? base pointer-list array? eoi)
+          (define out base)
+          ;; Wrap N c-pointer tags
+          (when pointer-list
+            (for-each (lambda (_) (set! out (list 'c-pointer out))) pointer-list))
+          ;; Maybe wrap a c-array tag for an array
+          (when array? (set! out (list 'c-array out)))
+          ;; Maybe wrap a const tag (I don't think we need it)
+          ;(when (first x) (set! out (list 'const out)))
+          out)
+        <>)
       (comparse:sequence
         (comparse:maybe (comparse:char-seq "const "))
         base-type
@@ -145,6 +148,11 @@
 
 ;;; Other
 
+;; decay arrays to pointer (c-array isnt a real chicken.foreign type specifier)
+(define (c-array->c-pointer t)
+  (if (and (list? t) (eq? (first t) 'c-array))
+    (list 'c-pointer (second t))
+    t))
 
 ;; Second pass for argument types
 (define (transform-argument-type type)
@@ -171,9 +179,3 @@
   (if found
     (second found)
     decayed))
-
-;; decay arrays to pointer (c-array isnt a real chicken.foreign type specifier)
-(define (c-array->c-pointer t)
-  (if (and (list? t) (eq? (first t) 'c-array))
-    (list 'c-pointer (second t))
-    t))
