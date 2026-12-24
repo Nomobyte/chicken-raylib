@@ -255,7 +255,7 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Image _tmp = { 0 };memcpy(&_tmp.data, &data, sizeof(_tmp.data));\nmemcpy(&_tmp.width, &width, sizeof(_tmp.width));\nmemcpy(&_tmp.height, &height, sizeof(_tmp.height));\nmemcpy(&_tmp.mipmaps, &mipmaps, sizeof(_tmp.mipmaps));\nmemcpy(&_tmp.format, &format, sizeof(_tmp.format));\n\nC_return(_tmp);"))
+      "Image _tmp = { 0 };_tmp.data = data;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
   (define image-data
     (getter-with-setter
       (foreign-lambda*
@@ -265,35 +265,35 @@
       (foreign-lambda*
         void
         ((image _tmp) ((c-pointer void) _value))
-        "memcpy(&_tmp.data, &_value, sizeof(_tmp.data));")))
+        "_tmp.data = _value;")))
   (define image-width
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.width);")
       (foreign-lambda*
         void
         ((image _tmp) (integer _value))
-        "memcpy(&_tmp.width, &_value, sizeof(_tmp.width));")))
+        "_tmp.width = _value;")))
   (define image-height
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.height);")
       (foreign-lambda*
         void
         ((image _tmp) (integer _value))
-        "memcpy(&_tmp.height, &_value, sizeof(_tmp.height));")))
+        "_tmp.height = _value;")))
   (define image-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.mipmaps);")
       (foreign-lambda*
         void
         ((image _tmp) (integer _value))
-        "memcpy(&_tmp.mipmaps, &_value, sizeof(_tmp.mipmaps));")))
+        "_tmp.mipmaps = _value;")))
   (define image-format
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.format);")
       (foreign-lambda*
         void
         ((image _tmp) (integer _value))
-        "memcpy(&_tmp.format, &_value, sizeof(_tmp.format));"))))
+        "_tmp.format = _value;"))))
 (begin
   (define-foreign-type texture (struct ("Texture")))
   (define make-texture
@@ -304,7 +304,7 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Texture _tmp = { 0 };memcpy(&_tmp.id, &id, sizeof(_tmp.id));\nmemcpy(&_tmp.width, &width, sizeof(_tmp.width));\nmemcpy(&_tmp.height, &height, sizeof(_tmp.height));\nmemcpy(&_tmp.mipmaps, &mipmaps, sizeof(_tmp.mipmaps));\nmemcpy(&_tmp.format, &format, sizeof(_tmp.format));\n\nC_return(_tmp);"))
+      "Texture _tmp = { 0 };_tmp.id = id;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
   (define texture-id
     (getter-with-setter
       (foreign-lambda*
@@ -314,42 +314,42 @@
       (foreign-lambda*
         void
         ((texture _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.id, &_value, sizeof(_tmp.id));")))
+        "_tmp.id = _value;")))
   (define texture-width
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.width);")
       (foreign-lambda*
         void
         ((texture _tmp) (integer _value))
-        "memcpy(&_tmp.width, &_value, sizeof(_tmp.width));")))
+        "_tmp.width = _value;")))
   (define texture-height
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.height);")
       (foreign-lambda*
         void
         ((texture _tmp) (integer _value))
-        "memcpy(&_tmp.height, &_value, sizeof(_tmp.height));")))
+        "_tmp.height = _value;")))
   (define texture-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.mipmaps);")
       (foreign-lambda*
         void
         ((texture _tmp) (integer _value))
-        "memcpy(&_tmp.mipmaps, &_value, sizeof(_tmp.mipmaps));")))
+        "_tmp.mipmaps = _value;")))
   (define texture-format
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.format);")
       (foreign-lambda*
         void
         ((texture _tmp) (integer _value))
-        "memcpy(&_tmp.format, &_value, sizeof(_tmp.format));"))))
+        "_tmp.format = _value;"))))
 (begin
   (define-foreign-type render-texture (struct ("RenderTexture")))
   (define make-render-texture
     (foreign-lambda*
       render-texture
       ((unsigned-integer id) (texture texture) (texture depth))
-      "RenderTexture _tmp = { 0 };memcpy(&_tmp.id, &id, sizeof(_tmp.id));\nmemcpy(&_tmp.texture, &texture, sizeof(_tmp.texture));\nmemcpy(&_tmp.depth, &depth, sizeof(_tmp.depth));\n\nC_return(_tmp);"))
+      "RenderTexture _tmp = { 0 };_tmp.id = id;_tmp.texture = texture;_tmp.depth = depth;\nC_return(_tmp);"))
   (define render-texture-id
     (getter-with-setter
       (foreign-lambda*
@@ -359,7 +359,7 @@
       (foreign-lambda*
         void
         ((render-texture _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.id, &_value, sizeof(_tmp.id));")))
+        "_tmp.id = _value;")))
   (define render-texture-texture
     (getter-with-setter
       (foreign-lambda*
@@ -369,7 +369,7 @@
       (foreign-lambda*
         void
         ((render-texture _tmp) (texture _value))
-        "memcpy(&_tmp.texture, &_value, sizeof(_tmp.texture));")))
+        "_tmp.texture = _value;")))
   (define render-texture-depth
     (getter-with-setter
       (foreign-lambda*
@@ -379,7 +379,7 @@
       (foreign-lambda*
         void
         ((render-texture _tmp) (texture _value))
-        "memcpy(&_tmp.depth, &_value, sizeof(_tmp.depth));"))))
+        "_tmp.depth = _value;"))))
 (begin
   (define-foreign-type n-patch-info (struct ("NPatchInfo")))
   (define make-n-patch-info
@@ -391,7 +391,7 @@
        (integer right)
        (integer bottom)
        (integer layout))
-      "NPatchInfo _tmp = { 0 };memcpy(&_tmp.source, &source, sizeof(_tmp.source));\nmemcpy(&_tmp.left, &left, sizeof(_tmp.left));\nmemcpy(&_tmp.top, &top, sizeof(_tmp.top));\nmemcpy(&_tmp.right, &right, sizeof(_tmp.right));\nmemcpy(&_tmp.bottom, &bottom, sizeof(_tmp.bottom));\nmemcpy(&_tmp.layout, &layout, sizeof(_tmp.layout));\n\nC_return(_tmp);"))
+      "NPatchInfo _tmp = { 0 };_tmp.source = source;_tmp.left = left;_tmp.top = top;_tmp.right = right;_tmp.bottom = bottom;_tmp.layout = layout;\nC_return(_tmp);"))
   (define n-patch-info-source
     (getter-with-setter
       (foreign-lambda*
@@ -401,28 +401,28 @@
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (rectangle _value))
-        "memcpy(&_tmp.source, &_value, sizeof(_tmp.source));")))
+        "_tmp.source = _value;")))
   (define n-patch-info-left
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.left);")
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (integer _value))
-        "memcpy(&_tmp.left, &_value, sizeof(_tmp.left));")))
+        "_tmp.left = _value;")))
   (define n-patch-info-top
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.top);")
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (integer _value))
-        "memcpy(&_tmp.top, &_value, sizeof(_tmp.top));")))
+        "_tmp.top = _value;")))
   (define n-patch-info-right
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.right);")
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (integer _value))
-        "memcpy(&_tmp.right, &_value, sizeof(_tmp.right));")))
+        "_tmp.right = _value;")))
   (define n-patch-info-bottom
     (getter-with-setter
       (foreign-lambda*
@@ -432,7 +432,7 @@
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (integer _value))
-        "memcpy(&_tmp.bottom, &_value, sizeof(_tmp.bottom));")))
+        "_tmp.bottom = _value;")))
   (define n-patch-info-layout
     (getter-with-setter
       (foreign-lambda*
@@ -442,7 +442,7 @@
       (foreign-lambda*
         void
         ((n-patch-info _tmp) (integer _value))
-        "memcpy(&_tmp.layout, &_value, sizeof(_tmp.layout));"))))
+        "_tmp.layout = _value;"))))
 (begin
   (define-foreign-type glyph-info (struct ("GlyphInfo")))
   (define make-glyph-info
@@ -453,28 +453,28 @@
        (integer offsetY)
        (integer advanceX)
        (image image))
-      "GlyphInfo _tmp = { 0 };memcpy(&_tmp.value, &value, sizeof(_tmp.value));\nmemcpy(&_tmp.offsetX, &offsetX, sizeof(_tmp.offsetX));\nmemcpy(&_tmp.offsetY, &offsetY, sizeof(_tmp.offsetY));\nmemcpy(&_tmp.advanceX, &advanceX, sizeof(_tmp.advanceX));\nmemcpy(&_tmp.image, &image, sizeof(_tmp.image));\n\nC_return(_tmp);"))
+      "GlyphInfo _tmp = { 0 };_tmp.value = value;_tmp.offsetX = offsetX;_tmp.offsetY = offsetY;_tmp.advanceX = advanceX;_tmp.image = image;\nC_return(_tmp);"))
   (define glyph-info-value
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.value);")
       (foreign-lambda*
         void
         ((glyph-info _tmp) (integer _value))
-        "memcpy(&_tmp.value, &_value, sizeof(_tmp.value));")))
+        "_tmp.value = _value;")))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetX);")
       (foreign-lambda*
         void
         ((glyph-info _tmp) (integer _value))
-        "memcpy(&_tmp.offsetX, &_value, sizeof(_tmp.offsetX));")))
+        "_tmp.offsetX = _value;")))
   (define glyph-info-y
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetY);")
       (foreign-lambda*
         void
         ((glyph-info _tmp) (integer _value))
-        "memcpy(&_tmp.offsetY, &_value, sizeof(_tmp.offsetY));")))
+        "_tmp.offsetY = _value;")))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda*
@@ -484,14 +484,14 @@
       (foreign-lambda*
         void
         ((glyph-info _tmp) (integer _value))
-        "memcpy(&_tmp.advanceX, &_value, sizeof(_tmp.advanceX));")))
+        "_tmp.advanceX = _value;")))
   (define glyph-info-image
     (getter-with-setter
       (foreign-lambda* image ((glyph-info _tmp)) "\nC_return(_tmp.image);")
       (foreign-lambda*
         void
         ((glyph-info _tmp) (image _value))
-        "memcpy(&_tmp.image, &_value, sizeof(_tmp.image));"))))
+        "_tmp.image = _value;"))))
 (begin
   (define-foreign-type font (struct ("Font")))
   (define make-font
@@ -503,35 +503,35 @@
        (texture-2d texture)
        ((c-pointer (struct ("Rectangle"))) recs)
        ((c-pointer (struct ("GlyphInfo"))) glyphs))
-      "Font _tmp = { 0 };memcpy(&_tmp.baseSize, &baseSize, sizeof(_tmp.baseSize));\nmemcpy(&_tmp.glyphCount, &glyphCount, sizeof(_tmp.glyphCount));\nmemcpy(&_tmp.glyphPadding, &glyphPadding, sizeof(_tmp.glyphPadding));\nmemcpy(&_tmp.texture, &texture, sizeof(_tmp.texture));\nmemcpy(&_tmp.recs, &recs, sizeof(_tmp.recs));\nmemcpy(&_tmp.glyphs, &glyphs, sizeof(_tmp.glyphs));\n\nC_return(_tmp);"))
+      "Font _tmp = { 0 };_tmp.baseSize = baseSize;_tmp.glyphCount = glyphCount;_tmp.glyphPadding = glyphPadding;_tmp.texture = texture;_tmp.recs = recs;_tmp.glyphs = glyphs;\nC_return(_tmp);"))
   (define font-base-size
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.baseSize);")
       (foreign-lambda*
         void
         ((font _tmp) (integer _value))
-        "memcpy(&_tmp.baseSize, &_value, sizeof(_tmp.baseSize));")))
+        "_tmp.baseSize = _value;")))
   (define font-glyph-count
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphCount);")
       (foreign-lambda*
         void
         ((font _tmp) (integer _value))
-        "memcpy(&_tmp.glyphCount, &_value, sizeof(_tmp.glyphCount));")))
+        "_tmp.glyphCount = _value;")))
   (define font-glyph-padding
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphPadding);")
       (foreign-lambda*
         void
         ((font _tmp) (integer _value))
-        "memcpy(&_tmp.glyphPadding, &_value, sizeof(_tmp.glyphPadding));")))
+        "_tmp.glyphPadding = _value;")))
   (define font-texture
     (getter-with-setter
       (foreign-lambda* texture-2d ((font _tmp)) "\nC_return(_tmp.texture);")
       (foreign-lambda*
         void
         ((font _tmp) (texture-2d _value))
-        "memcpy(&_tmp.texture, &_value, sizeof(_tmp.texture));")))
+        "_tmp.texture = _value;")))
   (define font-recs
     (getter-with-setter
       (foreign-lambda*
@@ -541,7 +541,7 @@
       (foreign-lambda*
         void
         ((font _tmp) ((c-pointer (struct ("Rectangle"))) _value))
-        "memcpy(&_tmp.recs, &_value, sizeof(_tmp.recs));")))
+        "_tmp.recs = _value;")))
   (define font-glyphs
     (getter-with-setter
       (foreign-lambda*
@@ -551,7 +551,7 @@
       (foreign-lambda*
         void
         ((font _tmp) ((c-pointer (struct ("GlyphInfo"))) _value))
-        "memcpy(&_tmp.glyphs, &_value, sizeof(_tmp.glyphs));"))))
+        "_tmp.glyphs = _value;"))))
 (begin
   (define-foreign-type camera-3d (struct ("Camera3D")))
   (define make-camera-3d
@@ -562,35 +562,35 @@
        (vector3 up)
        (float fovy)
        (integer projection))
-      "Camera3D _tmp = { 0 };memcpy(&_tmp.position, &position, sizeof(_tmp.position));\nmemcpy(&_tmp.target, &target, sizeof(_tmp.target));\nmemcpy(&_tmp.up, &up, sizeof(_tmp.up));\nmemcpy(&_tmp.fovy, &fovy, sizeof(_tmp.fovy));\nmemcpy(&_tmp.projection, &projection, sizeof(_tmp.projection));\n\nC_return(_tmp);"))
+      "Camera3D _tmp = { 0 };_tmp.position = position;_tmp.target = target;_tmp.up = up;_tmp.fovy = fovy;_tmp.projection = projection;\nC_return(_tmp);"))
   (define camera-3d-position
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.position);")
       (foreign-lambda*
         void
         ((camera-3d _tmp) (vector3 _value))
-        "memcpy(&_tmp.position, &_value, sizeof(_tmp.position));")))
+        "_tmp.position = _value;")))
   (define camera-3d-target
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.target);")
       (foreign-lambda*
         void
         ((camera-3d _tmp) (vector3 _value))
-        "memcpy(&_tmp.target, &_value, sizeof(_tmp.target));")))
+        "_tmp.target = _value;")))
   (define camera-3d-up
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.up);")
       (foreign-lambda*
         void
         ((camera-3d _tmp) (vector3 _value))
-        "memcpy(&_tmp.up, &_value, sizeof(_tmp.up));")))
+        "_tmp.up = _value;")))
   (define camera-3d-fovy
     (getter-with-setter
       (foreign-lambda* float ((camera-3d _tmp)) "\nC_return(_tmp.fovy);")
       (foreign-lambda*
         void
         ((camera-3d _tmp) (float _value))
-        "memcpy(&_tmp.fovy, &_value, sizeof(_tmp.fovy));")))
+        "_tmp.fovy = _value;")))
   (define camera-3d-projection
     (getter-with-setter
       (foreign-lambda*
@@ -600,42 +600,42 @@
       (foreign-lambda*
         void
         ((camera-3d _tmp) (integer _value))
-        "memcpy(&_tmp.projection, &_value, sizeof(_tmp.projection));"))))
+        "_tmp.projection = _value;"))))
 (begin
   (define-foreign-type camera-2d (struct ("Camera2D")))
   (define make-camera-2d
     (foreign-lambda*
       camera-2d
       ((vector2 offset) (vector2 target) (float rotation) (float zoom))
-      "Camera2D _tmp = { 0 };memcpy(&_tmp.offset, &offset, sizeof(_tmp.offset));\nmemcpy(&_tmp.target, &target, sizeof(_tmp.target));\nmemcpy(&_tmp.rotation, &rotation, sizeof(_tmp.rotation));\nmemcpy(&_tmp.zoom, &zoom, sizeof(_tmp.zoom));\n\nC_return(_tmp);"))
+      "Camera2D _tmp = { 0 };_tmp.offset = offset;_tmp.target = target;_tmp.rotation = rotation;_tmp.zoom = zoom;\nC_return(_tmp);"))
   (define camera-2d-offset
     (getter-with-setter
       (foreign-lambda* vector2 ((camera-2d _tmp)) "\nC_return(_tmp.offset);")
       (foreign-lambda*
         void
         ((camera-2d _tmp) (vector2 _value))
-        "memcpy(&_tmp.offset, &_value, sizeof(_tmp.offset));")))
+        "_tmp.offset = _value;")))
   (define camera-2d-target
     (getter-with-setter
       (foreign-lambda* vector2 ((camera-2d _tmp)) "\nC_return(_tmp.target);")
       (foreign-lambda*
         void
         ((camera-2d _tmp) (vector2 _value))
-        "memcpy(&_tmp.target, &_value, sizeof(_tmp.target));")))
+        "_tmp.target = _value;")))
   (define camera-2d-rotation
     (getter-with-setter
       (foreign-lambda* float ((camera-2d _tmp)) "\nC_return(_tmp.rotation);")
       (foreign-lambda*
         void
         ((camera-2d _tmp) (float _value))
-        "memcpy(&_tmp.rotation, &_value, sizeof(_tmp.rotation));")))
+        "_tmp.rotation = _value;")))
   (define camera-2d-zoom
     (getter-with-setter
       (foreign-lambda* float ((camera-2d _tmp)) "\nC_return(_tmp.zoom);")
       (foreign-lambda*
         void
         ((camera-2d _tmp) (float _value))
-        "memcpy(&_tmp.zoom, &_value, sizeof(_tmp.zoom));"))))
+        "_tmp.zoom = _value;"))))
 (begin
   (define-foreign-type mesh (struct ("Mesh")))
   (define make-mesh
@@ -657,21 +657,21 @@
        (f32vector animNormals)
        (unsigned-integer vaoId)
        (u32vector vboId))
-      "Mesh _tmp = { 0 };memcpy(&_tmp.vertexCount, &vertexCount, sizeof(_tmp.vertexCount));\nmemcpy(&_tmp.triangleCount, &triangleCount, sizeof(_tmp.triangleCount));\nmemcpy(&_tmp.vertices, &vertices, sizeof(_tmp.vertices));\nmemcpy(&_tmp.texcoords, &texcoords, sizeof(_tmp.texcoords));\nmemcpy(&_tmp.texcoords2, &texcoords2, sizeof(_tmp.texcoords2));\nmemcpy(&_tmp.normals, &normals, sizeof(_tmp.normals));\nmemcpy(&_tmp.tangents, &tangents, sizeof(_tmp.tangents));\nmemcpy(&_tmp.colors, &colors, sizeof(_tmp.colors));\nmemcpy(&_tmp.indices, &indices, sizeof(_tmp.indices));\nmemcpy(&_tmp.boneCount, &boneCount, sizeof(_tmp.boneCount));\nmemcpy(&_tmp.boneIndices, &boneIndices, sizeof(_tmp.boneIndices));\nmemcpy(&_tmp.boneWeights, &boneWeights, sizeof(_tmp.boneWeights));\nmemcpy(&_tmp.animVertices, &animVertices, sizeof(_tmp.animVertices));\nmemcpy(&_tmp.animNormals, &animNormals, sizeof(_tmp.animNormals));\nmemcpy(&_tmp.vaoId, &vaoId, sizeof(_tmp.vaoId));\nmemcpy(&_tmp.vboId, &vboId, sizeof(_tmp.vboId));\n\nC_return(_tmp);"))
+      "Mesh _tmp = { 0 };_tmp.vertexCount = vertexCount;_tmp.triangleCount = triangleCount;_tmp.vertices = vertices;_tmp.texcoords = texcoords;_tmp.texcoords2 = texcoords2;_tmp.normals = normals;_tmp.tangents = tangents;_tmp.colors = colors;_tmp.indices = indices;_tmp.boneCount = boneCount;_tmp.boneIndices = boneIndices;_tmp.boneWeights = boneWeights;_tmp.animVertices = animVertices;_tmp.animNormals = animNormals;_tmp.vaoId = vaoId;_tmp.vboId = vboId;\nC_return(_tmp);"))
   (define mesh-vertex-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.vertexCount);")
       (foreign-lambda*
         void
         ((mesh _tmp) (integer _value))
-        "memcpy(&_tmp.vertexCount, &_value, sizeof(_tmp.vertexCount));")))
+        "_tmp.vertexCount = _value;")))
   (define mesh-triangle-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.triangleCount);")
       (foreign-lambda*
         void
         ((mesh _tmp) (integer _value))
-        "memcpy(&_tmp.triangleCount, &_value, sizeof(_tmp.triangleCount));")))
+        "_tmp.triangleCount = _value;")))
   (define mesh-vertices
     (getter-with-setter
       (foreign-lambda*
@@ -681,7 +681,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.vertices, &_value, sizeof(_tmp.vertices));")))
+        "_tmp.vertices = _value;")))
   (define mesh-texcoords
     (getter-with-setter
       (foreign-lambda*
@@ -691,7 +691,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.texcoords, &_value, sizeof(_tmp.texcoords));")))
+        "_tmp.texcoords = _value;")))
   (define mesh-texcoords2
     (getter-with-setter
       (foreign-lambda*
@@ -701,7 +701,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.texcoords2, &_value, sizeof(_tmp.texcoords2));")))
+        "_tmp.texcoords2 = _value;")))
   (define mesh-normals
     (getter-with-setter
       (foreign-lambda*
@@ -711,7 +711,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.normals, &_value, sizeof(_tmp.normals));")))
+        "_tmp.normals = _value;")))
   (define mesh-tangents
     (getter-with-setter
       (foreign-lambda*
@@ -721,7 +721,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.tangents, &_value, sizeof(_tmp.tangents));")))
+        "_tmp.tangents = _value;")))
   (define mesh-colors
     (getter-with-setter
       (foreign-lambda*
@@ -731,7 +731,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) ((c-pointer unsigned-char) _value))
-        "memcpy(&_tmp.colors, &_value, sizeof(_tmp.colors));")))
+        "_tmp.colors = _value;")))
   (define mesh-indices
     (getter-with-setter
       (foreign-lambda*
@@ -741,14 +741,14 @@
       (foreign-lambda*
         void
         ((mesh _tmp) ((c-pointer unsigned-short) _value))
-        "memcpy(&_tmp.indices, &_value, sizeof(_tmp.indices));")))
+        "_tmp.indices = _value;")))
   (define mesh-bone-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.boneCount);")
       (foreign-lambda*
         void
         ((mesh _tmp) (integer _value))
-        "memcpy(&_tmp.boneCount, &_value, sizeof(_tmp.boneCount));")))
+        "_tmp.boneCount = _value;")))
   (define mesh-bone-indices
     (getter-with-setter
       (foreign-lambda*
@@ -758,7 +758,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) ((c-pointer unsigned-char) _value))
-        "memcpy(&_tmp.boneIndices, &_value, sizeof(_tmp.boneIndices));")))
+        "_tmp.boneIndices = _value;")))
   (define mesh-bone-weights
     (getter-with-setter
       (foreign-lambda*
@@ -768,7 +768,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.boneWeights, &_value, sizeof(_tmp.boneWeights));")))
+        "_tmp.boneWeights = _value;")))
   (define mesh-anim-vertices
     (getter-with-setter
       (foreign-lambda*
@@ -778,7 +778,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.animVertices, &_value, sizeof(_tmp.animVertices));")))
+        "_tmp.animVertices = _value;")))
   (define mesh-anim-normals
     (getter-with-setter
       (foreign-lambda*
@@ -788,7 +788,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (f32vector _value))
-        "memcpy(&_tmp.animNormals, &_value, sizeof(_tmp.animNormals));")))
+        "_tmp.animNormals = _value;")))
   (define mesh-vao-id
     (getter-with-setter
       (foreign-lambda*
@@ -798,7 +798,7 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.vaoId, &_value, sizeof(_tmp.vaoId));")))
+        "_tmp.vaoId = _value;")))
   (define mesh-vbo-id
     (getter-with-setter
       (foreign-lambda*
@@ -808,21 +808,21 @@
       (foreign-lambda*
         void
         ((mesh _tmp) (u32vector _value))
-        "memcpy(&_tmp.vboId, &_value, sizeof(_tmp.vboId));"))))
+        "_tmp.vboId = _value;"))))
 (begin
   (define-foreign-type shader (struct ("Shader")))
   (define make-shader
     (foreign-lambda*
       shader
       ((unsigned-integer id) (s32vector locs))
-      "Shader _tmp = { 0 };memcpy(&_tmp.id, &id, sizeof(_tmp.id));\nmemcpy(&_tmp.locs, &locs, sizeof(_tmp.locs));\n\nC_return(_tmp);"))
+      "Shader _tmp = { 0 };_tmp.id = id;_tmp.locs = locs;\nC_return(_tmp);"))
   (define shader-id
     (getter-with-setter
       (foreign-lambda* unsigned-integer ((shader _tmp)) "\nC_return(_tmp.id);")
       (foreign-lambda*
         void
         ((shader _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.id, &_value, sizeof(_tmp.id));")))
+        "_tmp.id = _value;")))
   (define shader-locs
     (getter-with-setter
       (foreign-lambda*
@@ -832,14 +832,14 @@
       (foreign-lambda*
         void
         ((shader _tmp) (s32vector _value))
-        "memcpy(&_tmp.locs, &_value, sizeof(_tmp.locs));"))))
+        "_tmp.locs = _value;"))))
 (begin
   (define-foreign-type material-map (struct ("MaterialMap")))
   (define make-material-map
     (foreign-lambda*
       material-map
       ((texture-2d texture) (color color) (float value))
-      "MaterialMap _tmp = { 0 };memcpy(&_tmp.texture, &texture, sizeof(_tmp.texture));\nmemcpy(&_tmp.color, &color, sizeof(_tmp.color));\nmemcpy(&_tmp.value, &value, sizeof(_tmp.value));\n\nC_return(_tmp);"))
+      "MaterialMap _tmp = { 0 };_tmp.texture = texture;_tmp.color = color;_tmp.value = value;\nC_return(_tmp);"))
   (define material-map-texture
     (getter-with-setter
       (foreign-lambda*
@@ -849,21 +849,21 @@
       (foreign-lambda*
         void
         ((material-map _tmp) (texture-2d _value))
-        "memcpy(&_tmp.texture, &_value, sizeof(_tmp.texture));")))
+        "_tmp.texture = _value;")))
   (define material-map-color
     (getter-with-setter
       (foreign-lambda* color ((material-map _tmp)) "\nC_return(_tmp.color);")
       (foreign-lambda*
         void
         ((material-map _tmp) (color _value))
-        "memcpy(&_tmp.color, &_value, sizeof(_tmp.color));")))
+        "_tmp.color = _value;")))
   (define material-map-value
     (getter-with-setter
       (foreign-lambda* float ((material-map _tmp)) "\nC_return(_tmp.value);")
       (foreign-lambda*
         void
         ((material-map _tmp) (float _value))
-        "memcpy(&_tmp.value, &_value, sizeof(_tmp.value));"))))
+        "_tmp.value = _value;"))))
 (begin
   (define-foreign-type material (struct ("Material")))
   (define make-material
@@ -872,14 +872,14 @@
       ((shader shader)
        ((c-pointer (struct ("MaterialMap"))) maps)
        (f32vector params))
-      "Material _tmp = { 0 };memcpy(&_tmp.shader, &shader, sizeof(_tmp.shader));\nmemcpy(&_tmp.maps, &maps, sizeof(_tmp.maps));\nmemcpy(&_tmp.params, &params, sizeof(_tmp.params));\n\nC_return(_tmp);"))
+      "Material _tmp = { 0 };_tmp.shader = shader;_tmp.maps = maps;memcpy(_tmp.params, params, sizeof(_tmp.params));\nC_return(_tmp);"))
   (define material-shader
     (getter-with-setter
       (foreign-lambda* shader ((material _tmp)) "\nC_return(_tmp.shader);")
       (foreign-lambda*
         void
         ((material _tmp) (shader _value))
-        "memcpy(&_tmp.shader, &_value, sizeof(_tmp.shader));")))
+        "_tmp.shader = _value;")))
   (define material-maps
     (getter-with-setter
       (foreign-lambda*
@@ -889,7 +889,7 @@
       (foreign-lambda*
         void
         ((material _tmp) ((c-pointer (struct ("MaterialMap"))) _value))
-        "memcpy(&_tmp.maps, &_value, sizeof(_tmp.maps));")))
+        "_tmp.maps = _value;")))
   (define material-params
     (getter-with-setter
       (foreign-lambda*
@@ -899,14 +899,14 @@
       (foreign-lambda*
         void
         ((material _tmp) (f32vector _value))
-        "memcpy(&_tmp.params, &_value, sizeof(_tmp.params));"))))
+        "memcpy(_tmp.params, _value, sizeof(_tmp.params));"))))
 (begin
   (define-foreign-type transform (struct ("Transform")))
   (define make-transform
     (foreign-lambda*
       transform
       ((vector3 translation) (quaternion rotation) (vector3 scale))
-      "Transform _tmp = { 0 };memcpy(&_tmp.translation, &translation, sizeof(_tmp.translation));\nmemcpy(&_tmp.rotation, &rotation, sizeof(_tmp.rotation));\nmemcpy(&_tmp.scale, &scale, sizeof(_tmp.scale));\n\nC_return(_tmp);"))
+      "Transform _tmp = { 0 };_tmp.translation = translation;_tmp.rotation = rotation;_tmp.scale = scale;\nC_return(_tmp);"))
   (define transform-translation
     (getter-with-setter
       (foreign-lambda*
@@ -916,7 +916,7 @@
       (foreign-lambda*
         void
         ((transform _tmp) (vector3 _value))
-        "memcpy(&_tmp.translation, &_value, sizeof(_tmp.translation));")))
+        "_tmp.translation = _value;")))
   (define transform-rotation
     (getter-with-setter
       (foreign-lambda*
@@ -926,35 +926,35 @@
       (foreign-lambda*
         void
         ((transform _tmp) (quaternion _value))
-        "memcpy(&_tmp.rotation, &_value, sizeof(_tmp.rotation));")))
+        "_tmp.rotation = _value;")))
   (define transform-scale
     (getter-with-setter
       (foreign-lambda* vector3 ((transform _tmp)) "\nC_return(_tmp.scale);")
       (foreign-lambda*
         void
         ((transform _tmp) (vector3 _value))
-        "memcpy(&_tmp.scale, &_value, sizeof(_tmp.scale));"))))
+        "_tmp.scale = _value;"))))
 (begin
   (define-foreign-type bone-info (struct ("BoneInfo")))
   (define make-bone-info
     (foreign-lambda*
       bone-info
       ((c-string name) (integer parent))
-      "BoneInfo _tmp = { 0 };memcpy(&_tmp.name, &name, sizeof(_tmp.name));\nmemcpy(&_tmp.parent, &parent, sizeof(_tmp.parent));\n\nC_return(_tmp);"))
+      "BoneInfo _tmp = { 0 };memcpy(_tmp.name, name, sizeof(_tmp.name));_tmp.parent = parent;\nC_return(_tmp);"))
   (define bone-info-name
     (getter-with-setter
       (foreign-lambda* c-string ((bone-info _tmp)) "\nC_return(_tmp.name);")
       (foreign-lambda*
         void
         ((bone-info _tmp) (c-string _value))
-        "memcpy(&_tmp.name, &_value, sizeof(_tmp.name));")))
+        "memcpy(_tmp.name, _value, sizeof(_tmp.name));")))
   (define bone-info-parent
     (getter-with-setter
       (foreign-lambda* integer ((bone-info _tmp)) "\nC_return(_tmp.parent);")
       (foreign-lambda*
         void
         ((bone-info _tmp) (integer _value))
-        "memcpy(&_tmp.parent, &_value, sizeof(_tmp.parent));"))))
+        "_tmp.parent = _value;"))))
 (begin
   (define-foreign-type model-skeleton (struct ("ModelSkeleton")))
   (define make-model-skeleton
@@ -963,7 +963,7 @@
       ((unsigned-integer boneCount)
        ((c-pointer (struct ("BoneInfo"))) bones)
        (model-anim-pose bindPose))
-      "ModelSkeleton _tmp = { 0 };memcpy(&_tmp.boneCount, &boneCount, sizeof(_tmp.boneCount));\nmemcpy(&_tmp.bones, &bones, sizeof(_tmp.bones));\nmemcpy(&_tmp.bindPose, &bindPose, sizeof(_tmp.bindPose));\n\nC_return(_tmp);"))
+      "ModelSkeleton _tmp = { 0 };_tmp.boneCount = boneCount;_tmp.bones = bones;_tmp.bindPose = bindPose;\nC_return(_tmp);"))
   (define model-skeleton-bone-count
     (getter-with-setter
       (foreign-lambda*
@@ -973,7 +973,7 @@
       (foreign-lambda*
         void
         ((model-skeleton _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.boneCount, &_value, sizeof(_tmp.boneCount));")))
+        "_tmp.boneCount = _value;")))
   (define model-skeleton-bones
     (getter-with-setter
       (foreign-lambda*
@@ -983,7 +983,7 @@
       (foreign-lambda*
         void
         ((model-skeleton _tmp) ((c-pointer (struct ("BoneInfo"))) _value))
-        "memcpy(&_tmp.bones, &_value, sizeof(_tmp.bones));")))
+        "_tmp.bones = _value;")))
   (define model-skeleton-bind-pose
     (getter-with-setter
       (foreign-lambda*
@@ -993,7 +993,7 @@
       (foreign-lambda*
         void
         ((model-skeleton _tmp) (model-anim-pose _value))
-        "memcpy(&_tmp.bindPose, &_value, sizeof(_tmp.bindPose));"))))
+        "_tmp.bindPose = _value;"))))
 (begin
   (define-foreign-type model (struct ("Model")))
   (define make-model
@@ -1008,21 +1008,21 @@
        (model-skeleton skeleton)
        (model-anim-pose currentPose)
        ((c-pointer (struct ("Matrix"))) boneMatrices))
-      "Model _tmp = { 0 };memcpy(&_tmp.transform, &transform, sizeof(_tmp.transform));\nmemcpy(&_tmp.meshCount, &meshCount, sizeof(_tmp.meshCount));\nmemcpy(&_tmp.materialCount, &materialCount, sizeof(_tmp.materialCount));\nmemcpy(&_tmp.meshes, &meshes, sizeof(_tmp.meshes));\nmemcpy(&_tmp.materials, &materials, sizeof(_tmp.materials));\nmemcpy(&_tmp.meshMaterial, &meshMaterial, sizeof(_tmp.meshMaterial));\nmemcpy(&_tmp.skeleton, &skeleton, sizeof(_tmp.skeleton));\nmemcpy(&_tmp.currentPose, &currentPose, sizeof(_tmp.currentPose));\nmemcpy(&_tmp.boneMatrices, &boneMatrices, sizeof(_tmp.boneMatrices));\n\nC_return(_tmp);"))
+      "Model _tmp = { 0 };_tmp.transform = transform;_tmp.meshCount = meshCount;_tmp.materialCount = materialCount;_tmp.meshes = meshes;_tmp.materials = materials;_tmp.meshMaterial = meshMaterial;_tmp.skeleton = skeleton;_tmp.currentPose = currentPose;_tmp.boneMatrices = boneMatrices;\nC_return(_tmp);"))
   (define model-transform
     (getter-with-setter
       (foreign-lambda* matrix ((model _tmp)) "\nC_return(_tmp.transform);")
       (foreign-lambda*
         void
         ((model _tmp) (matrix _value))
-        "memcpy(&_tmp.transform, &_value, sizeof(_tmp.transform));")))
+        "_tmp.transform = _value;")))
   (define model-mesh-count
     (getter-with-setter
       (foreign-lambda* integer ((model _tmp)) "\nC_return(_tmp.meshCount);")
       (foreign-lambda*
         void
         ((model _tmp) (integer _value))
-        "memcpy(&_tmp.meshCount, &_value, sizeof(_tmp.meshCount));")))
+        "_tmp.meshCount = _value;")))
   (define model-material-count
     (getter-with-setter
       (foreign-lambda*
@@ -1032,7 +1032,7 @@
       (foreign-lambda*
         void
         ((model _tmp) (integer _value))
-        "memcpy(&_tmp.materialCount, &_value, sizeof(_tmp.materialCount));")))
+        "_tmp.materialCount = _value;")))
   (define model-meshes
     (getter-with-setter
       (foreign-lambda*
@@ -1042,7 +1042,7 @@
       (foreign-lambda*
         void
         ((model _tmp) ((c-pointer (struct ("Mesh"))) _value))
-        "memcpy(&_tmp.meshes, &_value, sizeof(_tmp.meshes));")))
+        "_tmp.meshes = _value;")))
   (define model-materials
     (getter-with-setter
       (foreign-lambda*
@@ -1052,7 +1052,7 @@
       (foreign-lambda*
         void
         ((model _tmp) ((c-pointer (struct ("Material"))) _value))
-        "memcpy(&_tmp.materials, &_value, sizeof(_tmp.materials));")))
+        "_tmp.materials = _value;")))
   (define model-mesh-material
     (getter-with-setter
       (foreign-lambda*
@@ -1062,7 +1062,7 @@
       (foreign-lambda*
         void
         ((model _tmp) (s32vector _value))
-        "memcpy(&_tmp.meshMaterial, &_value, sizeof(_tmp.meshMaterial));")))
+        "_tmp.meshMaterial = _value;")))
   (define model-skeleton
     (getter-with-setter
       (foreign-lambda*
@@ -1072,7 +1072,7 @@
       (foreign-lambda*
         void
         ((model _tmp) (model-skeleton _value))
-        "memcpy(&_tmp.skeleton, &_value, sizeof(_tmp.skeleton));")))
+        "_tmp.skeleton = _value;")))
   (define model-current-pose
     (getter-with-setter
       (foreign-lambda*
@@ -1082,7 +1082,7 @@
       (foreign-lambda*
         void
         ((model _tmp) (model-anim-pose _value))
-        "memcpy(&_tmp.currentPose, &_value, sizeof(_tmp.currentPose));")))
+        "_tmp.currentPose = _value;")))
   (define model-bone-matrices
     (getter-with-setter
       (foreign-lambda*
@@ -1092,7 +1092,7 @@
       (foreign-lambda*
         void
         ((model _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "memcpy(&_tmp.boneMatrices, &_value, sizeof(_tmp.boneMatrices));"))))
+        "_tmp.boneMatrices = _value;"))))
 (begin
   (define-foreign-type model-animation (struct ("ModelAnimation")))
   (define make-model-animation
@@ -1102,7 +1102,7 @@
        (unsigned-integer boneCount)
        (integer keyframeCount)
        ((c-pointer (struct ("ModelAnimPose"))) keyframePoses))
-      "ModelAnimation _tmp = { 0 };memcpy(&_tmp.name, &name, sizeof(_tmp.name));\nmemcpy(&_tmp.boneCount, &boneCount, sizeof(_tmp.boneCount));\nmemcpy(&_tmp.keyframeCount, &keyframeCount, sizeof(_tmp.keyframeCount));\nmemcpy(&_tmp.keyframePoses, &keyframePoses, sizeof(_tmp.keyframePoses));\n\nC_return(_tmp);"))
+      "ModelAnimation _tmp = { 0 };memcpy(_tmp.name, name, sizeof(_tmp.name));_tmp.boneCount = boneCount;_tmp.keyframeCount = keyframeCount;_tmp.keyframePoses = keyframePoses;\nC_return(_tmp);"))
   (define model-animation-name
     (getter-with-setter
       (foreign-lambda*
@@ -1112,7 +1112,7 @@
       (foreign-lambda*
         void
         ((model-animation _tmp) (c-string _value))
-        "memcpy(&_tmp.name, &_value, sizeof(_tmp.name));")))
+        "memcpy(_tmp.name, _value, sizeof(_tmp.name));")))
   (define model-animation-bone-count
     (getter-with-setter
       (foreign-lambda*
@@ -1122,7 +1122,7 @@
       (foreign-lambda*
         void
         ((model-animation _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.boneCount, &_value, sizeof(_tmp.boneCount));")))
+        "_tmp.boneCount = _value;")))
   (define model-animation-keyframe-count
     (getter-with-setter
       (foreign-lambda*
@@ -1132,7 +1132,7 @@
       (foreign-lambda*
         void
         ((model-animation _tmp) (integer _value))
-        "memcpy(&_tmp.keyframeCount, &_value, sizeof(_tmp.keyframeCount));")))
+        "_tmp.keyframeCount = _value;")))
   (define model-animation-keyframe-poses
     (getter-with-setter
       (foreign-lambda*
@@ -1143,42 +1143,42 @@
         void
         ((model-animation _tmp)
          ((c-pointer (struct ("ModelAnimPose"))) _value))
-        "memcpy(&_tmp.keyframePoses, &_value, sizeof(_tmp.keyframePoses));"))))
+        "_tmp.keyframePoses = _value;"))))
 (begin
   (define-foreign-type ray (struct ("Ray")))
   (define make-ray
     (foreign-lambda*
       ray
       ((vector3 position) (vector3 direction))
-      "Ray _tmp = { 0 };memcpy(&_tmp.position, &position, sizeof(_tmp.position));\nmemcpy(&_tmp.direction, &direction, sizeof(_tmp.direction));\n\nC_return(_tmp);"))
+      "Ray _tmp = { 0 };_tmp.position = position;_tmp.direction = direction;\nC_return(_tmp);"))
   (define ray-position
     (getter-with-setter
       (foreign-lambda* vector3 ((ray _tmp)) "\nC_return(_tmp.position);")
       (foreign-lambda*
         void
         ((ray _tmp) (vector3 _value))
-        "memcpy(&_tmp.position, &_value, sizeof(_tmp.position));")))
+        "_tmp.position = _value;")))
   (define ray-direction
     (getter-with-setter
       (foreign-lambda* vector3 ((ray _tmp)) "\nC_return(_tmp.direction);")
       (foreign-lambda*
         void
         ((ray _tmp) (vector3 _value))
-        "memcpy(&_tmp.direction, &_value, sizeof(_tmp.direction));"))))
+        "_tmp.direction = _value;"))))
 (begin
   (define-foreign-type ray-collision (struct ("RayCollision")))
   (define make-ray-collision
     (foreign-lambda*
       ray-collision
       ((bool hit) (float distance) (vector3 point) (vector3 normal))
-      "RayCollision _tmp = { 0 };memcpy(&_tmp.hit, &hit, sizeof(_tmp.hit));\nmemcpy(&_tmp.distance, &distance, sizeof(_tmp.distance));\nmemcpy(&_tmp.point, &point, sizeof(_tmp.point));\nmemcpy(&_tmp.normal, &normal, sizeof(_tmp.normal));\n\nC_return(_tmp);"))
+      "RayCollision _tmp = { 0 };_tmp.hit = hit;_tmp.distance = distance;_tmp.point = point;_tmp.normal = normal;\nC_return(_tmp);"))
   (define ray-collision-hit
     (getter-with-setter
       (foreign-lambda* bool ((ray-collision _tmp)) "\nC_return(_tmp.hit);")
       (foreign-lambda*
         void
         ((ray-collision _tmp) (bool _value))
-        "memcpy(&_tmp.hit, &_value, sizeof(_tmp.hit));")))
+        "_tmp.hit = _value;")))
   (define ray-collision-distance
     (getter-with-setter
       (foreign-lambda*
@@ -1188,7 +1188,7 @@
       (foreign-lambda*
         void
         ((ray-collision _tmp) (float _value))
-        "memcpy(&_tmp.distance, &_value, sizeof(_tmp.distance));")))
+        "_tmp.distance = _value;")))
   (define ray-collision-point
     (getter-with-setter
       (foreign-lambda*
@@ -1198,7 +1198,7 @@
       (foreign-lambda*
         void
         ((ray-collision _tmp) (vector3 _value))
-        "memcpy(&_tmp.point, &_value, sizeof(_tmp.point));")))
+        "_tmp.point = _value;")))
   (define ray-collision-normal
     (getter-with-setter
       (foreign-lambda*
@@ -1208,28 +1208,28 @@
       (foreign-lambda*
         void
         ((ray-collision _tmp) (vector3 _value))
-        "memcpy(&_tmp.normal, &_value, sizeof(_tmp.normal));"))))
+        "_tmp.normal = _value;"))))
 (begin
   (define-foreign-type bounding-box (struct ("BoundingBox")))
   (define make-bounding-box
     (foreign-lambda*
       bounding-box
       ((vector3 min) (vector3 max))
-      "BoundingBox _tmp = { 0 };memcpy(&_tmp.min, &min, sizeof(_tmp.min));\nmemcpy(&_tmp.max, &max, sizeof(_tmp.max));\n\nC_return(_tmp);"))
+      "BoundingBox _tmp = { 0 };_tmp.min = min;_tmp.max = max;\nC_return(_tmp);"))
   (define bounding-box-min
     (getter-with-setter
       (foreign-lambda* vector3 ((bounding-box _tmp)) "\nC_return(_tmp.min);")
       (foreign-lambda*
         void
         ((bounding-box _tmp) (vector3 _value))
-        "memcpy(&_tmp.min, &_value, sizeof(_tmp.min));")))
+        "_tmp.min = _value;")))
   (define bounding-box-max
     (getter-with-setter
       (foreign-lambda* vector3 ((bounding-box _tmp)) "\nC_return(_tmp.max);")
       (foreign-lambda*
         void
         ((bounding-box _tmp) (vector3 _value))
-        "memcpy(&_tmp.max, &_value, sizeof(_tmp.max));"))))
+        "_tmp.max = _value;"))))
 (begin
   (define-foreign-type wave (struct ("Wave")))
   (define make-wave
@@ -1240,7 +1240,7 @@
        (unsigned-integer sampleSize)
        (unsigned-integer channels)
        ((c-pointer void) data))
-      "Wave _tmp = { 0 };memcpy(&_tmp.frameCount, &frameCount, sizeof(_tmp.frameCount));\nmemcpy(&_tmp.sampleRate, &sampleRate, sizeof(_tmp.sampleRate));\nmemcpy(&_tmp.sampleSize, &sampleSize, sizeof(_tmp.sampleSize));\nmemcpy(&_tmp.channels, &channels, sizeof(_tmp.channels));\nmemcpy(&_tmp.data, &data, sizeof(_tmp.data));\n\nC_return(_tmp);"))
+      "Wave _tmp = { 0 };_tmp.frameCount = frameCount;_tmp.sampleRate = sampleRate;_tmp.sampleSize = sampleSize;_tmp.channels = channels;_tmp.data = data;\nC_return(_tmp);"))
   (define wave-frame-count
     (getter-with-setter
       (foreign-lambda*
@@ -1250,7 +1250,7 @@
       (foreign-lambda*
         void
         ((wave _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.frameCount, &_value, sizeof(_tmp.frameCount));")))
+        "_tmp.frameCount = _value;")))
   (define wave-sample-rate
     (getter-with-setter
       (foreign-lambda*
@@ -1260,7 +1260,7 @@
       (foreign-lambda*
         void
         ((wave _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.sampleRate, &_value, sizeof(_tmp.sampleRate));")))
+        "_tmp.sampleRate = _value;")))
   (define wave-sample-size
     (getter-with-setter
       (foreign-lambda*
@@ -1270,7 +1270,7 @@
       (foreign-lambda*
         void
         ((wave _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.sampleSize, &_value, sizeof(_tmp.sampleSize));")))
+        "_tmp.sampleSize = _value;")))
   (define wave-channels
     (getter-with-setter
       (foreign-lambda*
@@ -1280,28 +1280,28 @@
       (foreign-lambda*
         void
         ((wave _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.channels, &_value, sizeof(_tmp.channels));")))
+        "_tmp.channels = _value;")))
   (define wave-data
     (getter-with-setter
       (foreign-lambda* (c-pointer void) ((wave _tmp)) "\nC_return(_tmp.data);")
       (foreign-lambda*
         void
         ((wave _tmp) ((c-pointer void) _value))
-        "memcpy(&_tmp.data, &_value, sizeof(_tmp.data));"))))
+        "_tmp.data = _value;"))))
 (begin
   (define-foreign-type sound (struct ("Sound")))
   (define make-sound
     (foreign-lambda*
       sound
       ((audio-stream stream) (unsigned-integer frameCount))
-      "Sound _tmp = { 0 };memcpy(&_tmp.stream, &stream, sizeof(_tmp.stream));\nmemcpy(&_tmp.frameCount, &frameCount, sizeof(_tmp.frameCount));\n\nC_return(_tmp);"))
+      "Sound _tmp = { 0 };_tmp.stream = stream;_tmp.frameCount = frameCount;\nC_return(_tmp);"))
   (define sound-stream
     (getter-with-setter
       (foreign-lambda* audio-stream ((sound _tmp)) "\nC_return(_tmp.stream);")
       (foreign-lambda*
         void
         ((sound _tmp) (audio-stream _value))
-        "memcpy(&_tmp.stream, &_value, sizeof(_tmp.stream));")))
+        "_tmp.stream = _value;")))
   (define sound-frame-count
     (getter-with-setter
       (foreign-lambda*
@@ -1311,7 +1311,7 @@
       (foreign-lambda*
         void
         ((sound _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.frameCount, &_value, sizeof(_tmp.frameCount));"))))
+        "_tmp.frameCount = _value;"))))
 (begin
   (define-foreign-type music (struct ("Music")))
   (define make-music
@@ -1322,14 +1322,14 @@
        (bool looping)
        (integer ctxType)
        ((c-pointer void) ctxData))
-      "Music _tmp = { 0 };memcpy(&_tmp.stream, &stream, sizeof(_tmp.stream));\nmemcpy(&_tmp.frameCount, &frameCount, sizeof(_tmp.frameCount));\nmemcpy(&_tmp.looping, &looping, sizeof(_tmp.looping));\nmemcpy(&_tmp.ctxType, &ctxType, sizeof(_tmp.ctxType));\nmemcpy(&_tmp.ctxData, &ctxData, sizeof(_tmp.ctxData));\n\nC_return(_tmp);"))
+      "Music _tmp = { 0 };_tmp.stream = stream;_tmp.frameCount = frameCount;_tmp.looping = looping;_tmp.ctxType = ctxType;_tmp.ctxData = ctxData;\nC_return(_tmp);"))
   (define music-stream
     (getter-with-setter
       (foreign-lambda* audio-stream ((music _tmp)) "\nC_return(_tmp.stream);")
       (foreign-lambda*
         void
         ((music _tmp) (audio-stream _value))
-        "memcpy(&_tmp.stream, &_value, sizeof(_tmp.stream));")))
+        "_tmp.stream = _value;")))
   (define music-frame-count
     (getter-with-setter
       (foreign-lambda*
@@ -1339,21 +1339,21 @@
       (foreign-lambda*
         void
         ((music _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.frameCount, &_value, sizeof(_tmp.frameCount));")))
+        "_tmp.frameCount = _value;")))
   (define music-looping
     (getter-with-setter
       (foreign-lambda* bool ((music _tmp)) "\nC_return(_tmp.looping);")
       (foreign-lambda*
         void
         ((music _tmp) (bool _value))
-        "memcpy(&_tmp.looping, &_value, sizeof(_tmp.looping));")))
+        "_tmp.looping = _value;")))
   (define music-ctx-type
     (getter-with-setter
       (foreign-lambda* integer ((music _tmp)) "\nC_return(_tmp.ctxType);")
       (foreign-lambda*
         void
         ((music _tmp) (integer _value))
-        "memcpy(&_tmp.ctxType, &_value, sizeof(_tmp.ctxType));")))
+        "_tmp.ctxType = _value;")))
   (define music-ctx-data
     (getter-with-setter
       (foreign-lambda*
@@ -1363,7 +1363,7 @@
       (foreign-lambda*
         void
         ((music _tmp) ((c-pointer void) _value))
-        "memcpy(&_tmp.ctxData, &_value, sizeof(_tmp.ctxData));"))))
+        "_tmp.ctxData = _value;"))))
 (begin
   (define-foreign-type vr-device-info (struct ("VrDeviceInfo")))
   (define make-vr-device-info
@@ -1378,7 +1378,7 @@
        (float interpupillaryDistance)
        (f32vector lensDistortionValues)
        (f32vector chromaAbCorrection))
-      "VrDeviceInfo _tmp = { 0 };memcpy(&_tmp.hResolution, &hResolution, sizeof(_tmp.hResolution));\nmemcpy(&_tmp.vResolution, &vResolution, sizeof(_tmp.vResolution));\nmemcpy(&_tmp.hScreenSize, &hScreenSize, sizeof(_tmp.hScreenSize));\nmemcpy(&_tmp.vScreenSize, &vScreenSize, sizeof(_tmp.vScreenSize));\nmemcpy(&_tmp.eyeToScreenDistance, &eyeToScreenDistance, sizeof(_tmp.eyeToScreenDistance));\nmemcpy(&_tmp.lensSeparationDistance, &lensSeparationDistance, sizeof(_tmp.lensSeparationDistance));\nmemcpy(&_tmp.interpupillaryDistance, &interpupillaryDistance, sizeof(_tmp.interpupillaryDistance));\nmemcpy(&_tmp.lensDistortionValues, &lensDistortionValues, sizeof(_tmp.lensDistortionValues));\nmemcpy(&_tmp.chromaAbCorrection, &chromaAbCorrection, sizeof(_tmp.chromaAbCorrection));\n\nC_return(_tmp);"))
+      "VrDeviceInfo _tmp = { 0 };_tmp.hResolution = hResolution;_tmp.vResolution = vResolution;_tmp.hScreenSize = hScreenSize;_tmp.vScreenSize = vScreenSize;_tmp.eyeToScreenDistance = eyeToScreenDistance;_tmp.lensSeparationDistance = lensSeparationDistance;_tmp.interpupillaryDistance = interpupillaryDistance;memcpy(_tmp.lensDistortionValues, lensDistortionValues, sizeof(_tmp.lensDistortionValues));memcpy(_tmp.chromaAbCorrection, chromaAbCorrection, sizeof(_tmp.chromaAbCorrection));\nC_return(_tmp);"))
   (define vr-device-info-h-resolution
     (getter-with-setter
       (foreign-lambda*
@@ -1388,7 +1388,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (integer _value))
-        "memcpy(&_tmp.hResolution, &_value, sizeof(_tmp.hResolution));")))
+        "_tmp.hResolution = _value;")))
   (define vr-device-info-v-resolution
     (getter-with-setter
       (foreign-lambda*
@@ -1398,7 +1398,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (integer _value))
-        "memcpy(&_tmp.vResolution, &_value, sizeof(_tmp.vResolution));")))
+        "_tmp.vResolution = _value;")))
   (define vr-device-info-h-screen-size
     (getter-with-setter
       (foreign-lambda*
@@ -1408,7 +1408,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (float _value))
-        "memcpy(&_tmp.hScreenSize, &_value, sizeof(_tmp.hScreenSize));")))
+        "_tmp.hScreenSize = _value;")))
   (define vr-device-info-v-screen-size
     (getter-with-setter
       (foreign-lambda*
@@ -1418,7 +1418,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (float _value))
-        "memcpy(&_tmp.vScreenSize, &_value, sizeof(_tmp.vScreenSize));")))
+        "_tmp.vScreenSize = _value;")))
   (define vr-device-info-eye-to-screen-distance
     (getter-with-setter
       (foreign-lambda*
@@ -1428,7 +1428,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (float _value))
-        "memcpy(&_tmp.eyeToScreenDistance, &_value, sizeof(_tmp.eyeToScreenDistance));")))
+        "_tmp.eyeToScreenDistance = _value;")))
   (define vr-device-info-lens-separation-distance
     (getter-with-setter
       (foreign-lambda*
@@ -1438,7 +1438,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (float _value))
-        "memcpy(&_tmp.lensSeparationDistance, &_value, sizeof(_tmp.lensSeparationDistance));")))
+        "_tmp.lensSeparationDistance = _value;")))
   (define vr-device-info-interpupillary-distance
     (getter-with-setter
       (foreign-lambda*
@@ -1448,7 +1448,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (float _value))
-        "memcpy(&_tmp.interpupillaryDistance, &_value, sizeof(_tmp.interpupillaryDistance));")))
+        "_tmp.interpupillaryDistance = _value;")))
   (define vr-device-info-lens-distortion-values
     (getter-with-setter
       (foreign-lambda*
@@ -1458,7 +1458,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (f32vector _value))
-        "memcpy(&_tmp.lensDistortionValues, &_value, sizeof(_tmp.lensDistortionValues));")))
+        "memcpy(_tmp.lensDistortionValues, _value, sizeof(_tmp.lensDistortionValues));")))
   (define vr-device-info-chroma-ab-correction
     (getter-with-setter
       (foreign-lambda*
@@ -1468,7 +1468,7 @@
       (foreign-lambda*
         void
         ((vr-device-info _tmp) (f32vector _value))
-        "memcpy(&_tmp.chromaAbCorrection, &_value, sizeof(_tmp.chromaAbCorrection));"))))
+        "memcpy(_tmp.chromaAbCorrection, _value, sizeof(_tmp.chromaAbCorrection));"))))
 (begin
   (define-foreign-type vr-stereo-config (struct ("VrStereoConfig")))
   (define make-vr-stereo-config
@@ -1482,7 +1482,7 @@
        (f32vector rightScreenCenter)
        (f32vector scale)
        (f32vector scaleIn))
-      "VrStereoConfig _tmp = { 0 };memcpy(&_tmp.projection, &projection, sizeof(_tmp.projection));\nmemcpy(&_tmp.viewOffset, &viewOffset, sizeof(_tmp.viewOffset));\nmemcpy(&_tmp.leftLensCenter, &leftLensCenter, sizeof(_tmp.leftLensCenter));\nmemcpy(&_tmp.rightLensCenter, &rightLensCenter, sizeof(_tmp.rightLensCenter));\nmemcpy(&_tmp.leftScreenCenter, &leftScreenCenter, sizeof(_tmp.leftScreenCenter));\nmemcpy(&_tmp.rightScreenCenter, &rightScreenCenter, sizeof(_tmp.rightScreenCenter));\nmemcpy(&_tmp.scale, &scale, sizeof(_tmp.scale));\nmemcpy(&_tmp.scaleIn, &scaleIn, sizeof(_tmp.scaleIn));\n\nC_return(_tmp);"))
+      "VrStereoConfig _tmp = { 0 };memcpy(_tmp.projection, projection, sizeof(_tmp.projection));memcpy(_tmp.viewOffset, viewOffset, sizeof(_tmp.viewOffset));memcpy(_tmp.leftLensCenter, leftLensCenter, sizeof(_tmp.leftLensCenter));memcpy(_tmp.rightLensCenter, rightLensCenter, sizeof(_tmp.rightLensCenter));memcpy(_tmp.leftScreenCenter, leftScreenCenter, sizeof(_tmp.leftScreenCenter));memcpy(_tmp.rightScreenCenter, rightScreenCenter, sizeof(_tmp.rightScreenCenter));memcpy(_tmp.scale, scale, sizeof(_tmp.scale));memcpy(_tmp.scaleIn, scaleIn, sizeof(_tmp.scaleIn));\nC_return(_tmp);"))
   (define vr-stereo-config-projection
     (getter-with-setter
       (foreign-lambda*
@@ -1492,7 +1492,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "memcpy(&_tmp.projection, &_value, sizeof(_tmp.projection));")))
+        "memcpy(_tmp.projection, _value, sizeof(_tmp.projection));")))
   (define vr-stereo-config-view-offset
     (getter-with-setter
       (foreign-lambda*
@@ -1502,7 +1502,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "memcpy(&_tmp.viewOffset, &_value, sizeof(_tmp.viewOffset));")))
+        "memcpy(_tmp.viewOffset, _value, sizeof(_tmp.viewOffset));")))
   (define vr-stereo-config-left-lens-center
     (getter-with-setter
       (foreign-lambda*
@@ -1512,7 +1512,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.leftLensCenter, &_value, sizeof(_tmp.leftLensCenter));")))
+        "memcpy(_tmp.leftLensCenter, _value, sizeof(_tmp.leftLensCenter));")))
   (define vr-stereo-config-right-lens-center
     (getter-with-setter
       (foreign-lambda*
@@ -1522,7 +1522,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.rightLensCenter, &_value, sizeof(_tmp.rightLensCenter));")))
+        "memcpy(_tmp.rightLensCenter, _value, sizeof(_tmp.rightLensCenter));")))
   (define vr-stereo-config-left-screen-center
     (getter-with-setter
       (foreign-lambda*
@@ -1532,7 +1532,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.leftScreenCenter, &_value, sizeof(_tmp.leftScreenCenter));")))
+        "memcpy(_tmp.leftScreenCenter, _value, sizeof(_tmp.leftScreenCenter));")))
   (define vr-stereo-config-right-screen-center
     (getter-with-setter
       (foreign-lambda*
@@ -1542,7 +1542,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.rightScreenCenter, &_value, sizeof(_tmp.rightScreenCenter));")))
+        "memcpy(_tmp.rightScreenCenter, _value, sizeof(_tmp.rightScreenCenter));")))
   (define vr-stereo-config-scale
     (getter-with-setter
       (foreign-lambda*
@@ -1552,7 +1552,7 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.scale, &_value, sizeof(_tmp.scale));")))
+        "memcpy(_tmp.scale, _value, sizeof(_tmp.scale));")))
   (define vr-stereo-config-scale-in
     (getter-with-setter
       (foreign-lambda*
@@ -1562,14 +1562,14 @@
       (foreign-lambda*
         void
         ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(&_tmp.scaleIn, &_value, sizeof(_tmp.scaleIn));"))))
+        "memcpy(_tmp.scaleIn, _value, sizeof(_tmp.scaleIn));"))))
 (begin
   (define-foreign-type file-path-list (struct ("FilePathList")))
   (define make-file-path-list
     (foreign-lambda*
       file-path-list
       ((unsigned-integer count) ((c-pointer (c-pointer char)) paths))
-      "FilePathList _tmp = { 0 };memcpy(&_tmp.count, &count, sizeof(_tmp.count));\nmemcpy(&_tmp.paths, &paths, sizeof(_tmp.paths));\n\nC_return(_tmp);"))
+      "FilePathList _tmp = { 0 };_tmp.count = count;_tmp.paths = paths;\nC_return(_tmp);"))
   (define file-path-list-count
     (getter-with-setter
       (foreign-lambda*
@@ -1579,7 +1579,7 @@
       (foreign-lambda*
         void
         ((file-path-list _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.count, &_value, sizeof(_tmp.count));")))
+        "_tmp.count = _value;")))
   (define file-path-list-paths
     (getter-with-setter
       (foreign-lambda*
@@ -1589,14 +1589,14 @@
       (foreign-lambda*
         void
         ((file-path-list _tmp) ((c-pointer (c-pointer char)) _value))
-        "memcpy(&_tmp.paths, &_value, sizeof(_tmp.paths));"))))
+        "_tmp.paths = _value;"))))
 (begin
   (define-foreign-type automation-event (struct ("AutomationEvent")))
   (define make-automation-event
     (foreign-lambda*
       automation-event
       ((unsigned-integer frame) (unsigned-integer type) (s32vector params))
-      "AutomationEvent _tmp = { 0 };memcpy(&_tmp.frame, &frame, sizeof(_tmp.frame));\nmemcpy(&_tmp.type, &type, sizeof(_tmp.type));\nmemcpy(&_tmp.params, &params, sizeof(_tmp.params));\n\nC_return(_tmp);"))
+      "AutomationEvent _tmp = { 0 };_tmp.frame = frame;_tmp.type = type;memcpy(_tmp.params, params, sizeof(_tmp.params));\nC_return(_tmp);"))
   (define automation-event-frame
     (getter-with-setter
       (foreign-lambda*
@@ -1606,7 +1606,7 @@
       (foreign-lambda*
         void
         ((automation-event _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.frame, &_value, sizeof(_tmp.frame));")))
+        "_tmp.frame = _value;")))
   (define automation-event-type
     (getter-with-setter
       (foreign-lambda*
@@ -1616,7 +1616,7 @@
       (foreign-lambda*
         void
         ((automation-event _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.type, &_value, sizeof(_tmp.type));")))
+        "_tmp.type = _value;")))
   (define automation-event-params
     (getter-with-setter
       (foreign-lambda*
@@ -1626,7 +1626,7 @@
       (foreign-lambda*
         void
         ((automation-event _tmp) (s32vector _value))
-        "memcpy(&_tmp.params, &_value, sizeof(_tmp.params));"))))
+        "memcpy(_tmp.params, _value, sizeof(_tmp.params));"))))
 (begin
   (define-foreign-type automation-event-list (struct ("AutomationEventList")))
   (define make-automation-event-list
@@ -1635,7 +1635,7 @@
       ((unsigned-integer capacity)
        (unsigned-integer count)
        ((c-pointer (struct ("AutomationEvent"))) events))
-      "AutomationEventList _tmp = { 0 };memcpy(&_tmp.capacity, &capacity, sizeof(_tmp.capacity));\nmemcpy(&_tmp.count, &count, sizeof(_tmp.count));\nmemcpy(&_tmp.events, &events, sizeof(_tmp.events));\n\nC_return(_tmp);"))
+      "AutomationEventList _tmp = { 0 };_tmp.capacity = capacity;_tmp.count = count;_tmp.events = events;\nC_return(_tmp);"))
   (define automation-event-list-capacity
     (getter-with-setter
       (foreign-lambda*
@@ -1645,7 +1645,7 @@
       (foreign-lambda*
         void
         ((automation-event-list _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.capacity, &_value, sizeof(_tmp.capacity));")))
+        "_tmp.capacity = _value;")))
   (define automation-event-list-count
     (getter-with-setter
       (foreign-lambda*
@@ -1655,7 +1655,7 @@
       (foreign-lambda*
         void
         ((automation-event-list _tmp) (unsigned-integer _value))
-        "memcpy(&_tmp.count, &_value, sizeof(_tmp.count));")))
+        "_tmp.count = _value;")))
   (define automation-event-list-events
     (getter-with-setter
       (foreign-lambda*
@@ -1666,7 +1666,7 @@
         void
         ((automation-event-list _tmp)
          ((c-pointer (struct ("AutomationEvent"))) _value))
-        "memcpy(&_tmp.events, &_value, sizeof(_tmp.events));"))))
+        "_tmp.events = _value;"))))
 (define init-window
   (foreign-lambda void "InitWindow" integer integer c-string))
 (define close-window (foreign-lambda void "CloseWindow"))

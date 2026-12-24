@@ -43,6 +43,7 @@
 
   (define scheme-name (transform-struct-name c-name))
   (define struct-constructor-name (symbol-append 'make- scheme-name))
+  (define transformed-types (map transform-type field-types))
   (define transformed-types-as-args (map (cut transform-type* <> 'argument) field-types))
   (define transformed-types-as-returns (map (cut transform-type* <> 'return) field-types))
   (define transformed-names (map transform-field-name field-names))
@@ -71,6 +72,11 @@
        ,struct-constructor
        ,@struct-accessors))
 
+  (define (struct-setter field-name transformed-type arg-name)
+    (if (c-array-type? transformed-type)
+      (sprintf "memcpy(_tmp.~A, ~A, sizeof(_tmp.~A));" field-name arg-name field-name)
+      (sprintf "_tmp.~A = ~A;" field-name arg-name)))
+
   (define (general-struct)
     (define struct-constructor
       (let ((struct-constructor-arguments (map list transformed-types-as-args (map string->symbol field-names))))
@@ -80,20 +86,18 @@
                        c-name
                        (apply
                          string-append
-                         (map (cut sprintf "memcpy(&_tmp.~A, &~A, sizeof(_tmp.~A));~%" <> <> <>) field-names field-names field-names)))))))
-    (define (struct-accessor field-type field-name transformed-type-as-arg transformed-type-as-return transformed-name)
+                         (map struct-setter field-names transformed-types field-names)))))))
+    (define (struct-accessor field-name transformed-type transformed-type-as-arg transformed-type-as-return transformed-name)
       `(define ,(struct-accessor-name transformed-name)
          (getter-with-setter
            (foreign-lambda* ,transformed-type-as-return ((,scheme-name _tmp))
              ,(sprintf "~%C_return(_tmp.~A);"
                 field-name))
            (foreign-lambda* void ((,scheme-name _tmp) (,transformed-type-as-arg _value))
-             ,(sprintf "memcpy(&_tmp.~A, &_value, sizeof(_tmp.~A));"
-                field-name
-                field-name)))))
+             ,(struct-setter field-name transformed-type "_value")))))
 
     (define struct-accessors
-      (map struct-accessor field-types field-names transformed-types-as-args transformed-types-as-returns transformed-names))
+      (map struct-accessor field-names transformed-types transformed-types-as-args transformed-types-as-returns transformed-names))
 
     `(begin
        ,(struct-type-definition c-name)
@@ -156,6 +160,6 @@
 (define blacklisted?
   (o (cut member <> blacklist) second (cut assq 'name <>)))
 
-(for-each pp (map transform-alias (filter (complement blacklisted?) aliases)))
-(for-each pp (map transform-struct (filter (complement blacklisted?) structs)))
-(for-each pp (map transform-function (filter (complement blacklisted?) functions)))
+(for-each (o pp transform-alias) (filter (complement blacklisted?) aliases))
+(for-each (o pp transform-struct) (filter (complement blacklisted?) structs))
+(for-each (o pp transform-function) (filter (complement blacklisted?) functions))

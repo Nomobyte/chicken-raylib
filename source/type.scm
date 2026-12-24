@@ -50,6 +50,10 @@
   (and (list? transformed-type)
        (eq? (car transformed-type) 'struct)))
 
+(define (c-array-type? transformed-type)
+  (and (list? transformed-type)
+       (eq? (car transformed-type) 'c-array)))
+
 
 ;;; Ordinary types
 
@@ -92,8 +96,8 @@
         ;; Wrap N c-pointer tags
         (when (third x)
           (for-each (lambda (_) (set! out (list 'c-pointer out))) (third x)))
-        ;; Maybe wrap a c-pointer tag for an array
-        (when (fourth x) (set! out (list 'c-pointer out)))
+        ;; Maybe wrap a c-array tag for an array
+        (when (fourth x) (set! out (list 'c-array out)))
         ;; Maybe wrap a const tag (I don't think we need it)
         ;(when (first x) (set! out (list 'const out)))
         out)
@@ -162,8 +166,14 @@
     (second found)
     type))
 
+;; decay arrays to pointer (c-array isnt a real chicken.foreign type specifier)
+(define (c-array->c-pointer t)
+  (if (and (list? t) (eq? (first t) 'c-array))
+    (list 'c-pointer (second t))
+    t))
+
 (define (transform-type* type position)
-  (define transformed (transform-type type))
+  (define transformed (c-array->c-pointer (transform-type type)))
 
   (cond ((struct-type? transformed) (transform-struct-name type))
         (else
