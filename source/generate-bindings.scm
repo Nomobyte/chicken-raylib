@@ -2,6 +2,7 @@
         chicken.irregex
         chicken.pretty-print
         chicken.string
+        chicken.process-context
         scheme.char
         srfi-1
         )
@@ -130,7 +131,7 @@
 ;;; Example
 
 
-(define specification (parse-specification "../specs/raylib_api.sexpr"))
+(define specification (parse-specification (first (command-line-arguments))))
 (define functions (specification-listing specification 'functions))
 (define structs (specification-listing specification 'structs))
 (define aliases (specification-listing specification 'aliases))
