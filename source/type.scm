@@ -101,7 +101,7 @@
           ;; Maybe wrap a c-array tag for an array
           (when array? (set! out (list 'c-array out)))
           ;; Maybe wrap a const tag (I don't think we need it)
-          ;(when (first x) (set! out (list 'const out)))
+          ;(when const? (set! out (list 'const out)))
           out)
         <>)
       (comparse:sequence
