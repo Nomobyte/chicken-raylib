@@ -18,6 +18,7 @@
 (define (vector-type-set vector-type)
   (symbol-append vector-type '-set!))
 
+;; NOTE: This code is incorrect but works for raylib structures
 (define (vector-type-definition struct-name vector-type vector-length)
   (define constructor (vector-type-constructor vector-type vector-length))
   (define struct-type `(struct (,struct-name)))
