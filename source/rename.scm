@@ -28,7 +28,9 @@
 
 (define (transform-function-name c-name)
   (string->symbol (string->kebab-case c-name 'title-case)))
+
 (define (transform-struct-name c-name)
   (string->symbol (string->kebab-case c-name 'title-case)))
+
 (define (transform-field-name c-name)
   (string->symbol (string->kebab-case c-name 'camel-case)))
