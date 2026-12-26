@@ -41,6 +41,5 @@
   ;; bind text-format to chicken.format (we cant bind variadic functions anyway)
   (define text-format format)
 
-  (include "generated/raylib-constants.scm")
-  (include "generated/raylib-general.scm")
+  (include "generated/raylib-bindings.scm")
   )

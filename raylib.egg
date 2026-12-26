@@ -6,17 +6,17 @@
  (components
    (extension raylib
      (custom-build "build.sh")
-     (source-dependencies "generated/raylib-constants.scm" "generated/raylib-general.scm"))
+     (source-dependencies "generated/raylib-bindings.scm"))
    (extension rlgl
      (custom-build "build.sh")
-     (source-dependencies "generated/rlgl-constants.scm" "generated/rlgl-general.scm"))
+     (source-dependencies "generated/rlgl-bindings.scm"))
    (extension raymath
      (custom-build "build.sh")
-     (source-dependencies "generated/raymath-general.scm"))
+     (source-dependencies "generated/raymath-bindings.scm"))
    (extension rcamera
      (custom-build "build.sh")
-     (source-dependencies "generated/rcamera-general.scm"))
+     (source-dependencies "generated/rcamera-bindings.scm"))
    (extension raygui
      (custom-build "build.sh")
-     (source-dependencies "generated/raygui-constants.scm" "generated/raygui-general.scm"))
+     (source-dependencies "generated/raygui-bindings.scm"))
    ))

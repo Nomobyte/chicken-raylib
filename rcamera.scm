@@ -7,5 +7,5 @@
   (foreign-declare "#include <raylib.h>")
   (foreign-declare "#include <rcamera.h>")
 
-  (include "generated/rcamera-general.scm")
+  (include "generated/rcamera-bindings.scm")
   )

@@ -6,5 +6,5 @@
   (foreign-declare "#define BUILD_LIBTYPE_SHARED")
   (foreign-declare "#include <raymath.h>")
 
-  (include "generated/raymath-general.scm")
+  (include "generated/raymath-bindings.scm")
   )
