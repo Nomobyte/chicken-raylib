@@ -163,20 +163,21 @@ typedef struct Matrix {
 #define RL_MATRIX_TYPE
 #endif
 
+// CHICKEN: we dont need these, these types are already float arrays in chicken
 // NOTE: Helper types to be used instead of array return types for *ToFloat functions
-#if !defined(RL_FLOAT3_TYPE)
-typedef struct float3 {
-    float v[3];
-} float3;
-#define RL_FLOAT3_TYPE
-#endif
+//#if !defined(RL_FLOAT3_TYPE)
+//typedef struct float3 {
+//    float v[3];
+//} float3;
+//#define RL_FLOAT3_TYPE
+//#endif
 
-#if !defined(RL_FLOAT16_TYPE)
-typedef struct float16 {
-    float v[16];
-} float16;
-#define RL_FLOAT16_TYPE
-#endif
+//#if !defined(RL_FLOAT16_TYPE)
+//typedef struct float16 {
+//    float v[16];
+//} float16;
+//#define RL_FLOAT16_TYPE
+//#endif
 
 #include <math.h>       // Required for: sinf(), cosf(), tan(), atan2f(), sqrtf(), floor(), fminf(), fmaxf(), fabsf()
 
@@ -1166,16 +1167,16 @@ RMAPI Vector3 Vector3Unproject(Vector3 source, Matrix projection, Matrix view)
 }
 
 // Get Vector3 as float array
-RMAPI float3 Vector3ToFloatV(Vector3 v)
-{
-    float3 buffer = { 0 };
-
-    buffer.v[0] = v.x;
-    buffer.v[1] = v.y;
-    buffer.v[2] = v.z;
-
-    return buffer;
-}
+// RMAPI float3 Vector3ToFloatV(Vector3 v)
+// {
+//     float3 buffer = { 0 };
+// 
+//     buffer.v[0] = v.x;
+//     buffer.v[1] = v.y;
+//     buffer.v[2] = v.z;
+// 
+//     return buffer;
+// }
 
 // Invert the given vector
 RMAPI Vector3 Vector3Invert(Vector3 v)
@@ -2113,29 +2114,29 @@ RMAPI Matrix MatrixLookAt(Vector3 eye, Vector3 target, Vector3 up)
 }
 
 // Get float array of matrix data
-RMAPI float16 MatrixToFloatV(Matrix mat)
-{
-    float16 result = { 0 };
-
-    result.v[0] = mat.m0;
-    result.v[1] = mat.m1;
-    result.v[2] = mat.m2;
-    result.v[3] = mat.m3;
-    result.v[4] = mat.m4;
-    result.v[5] = mat.m5;
-    result.v[6] = mat.m6;
-    result.v[7] = mat.m7;
-    result.v[8] = mat.m8;
-    result.v[9] = mat.m9;
-    result.v[10] = mat.m10;
-    result.v[11] = mat.m11;
-    result.v[12] = mat.m12;
-    result.v[13] = mat.m13;
-    result.v[14] = mat.m14;
-    result.v[15] = mat.m15;
-
-    return result;
-}
+//RMAPI float16 MatrixToFloatV(Matrix mat)
+//{
+//    float16 result = { 0 };
+//
+//    result.v[0] = mat.m0;
+//    result.v[1] = mat.m1;
+//    result.v[2] = mat.m2;
+//    result.v[3] = mat.m3;
+//    result.v[4] = mat.m4;
+//    result.v[5] = mat.m5;
+//    result.v[6] = mat.m6;
+//    result.v[7] = mat.m7;
+//    result.v[8] = mat.m8;
+//    result.v[9] = mat.m9;
+//    result.v[10] = mat.m10;
+//    result.v[11] = mat.m11;
+//    result.v[12] = mat.m12;
+//    result.v[13] = mat.m13;
+//    result.v[14] = mat.m14;
+//    result.v[15] = mat.m15;
+//
+//    return result;
+//}
 
 //----------------------------------------------------------------------------------
 // Module Functions Definition - Quaternion math

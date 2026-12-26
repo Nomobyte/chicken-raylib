@@ -51,14 +51,6 @@
     (type "GUARD")
     (value "")
     (description ""))
-   ((name "RL_FLOAT3_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
-   ((name "RL_FLOAT16_TYPE")
-    (type "GUARD")
-    (value "")
-    (description ""))
    ((name "RAYMATH_SSE42_ENABLED")
     (type "GUARD")
     (value "")
@@ -174,21 +166,7 @@
        (description "Matrix fourth row (4 components)"))
       ((type "float")
        (name "m15")
-       (description "Matrix fourth row (4 components)"))))
-
-   ((name "float3")
-    (description "")
-    (fields 
-      ((type "float[3]")
-       (name "v")
-       (description ""))))
-
-   ((name "float16")
-    (description "")
-    (fields 
-      ((type "float[16]")
-       (name "v")
-       (description "")))))
+       (description "Matrix fourth row (4 components)")))))
 
   (aliases
     ((type "Vector4")
@@ -691,12 +669,6 @@
        ((type "Matrix") (name "projection"))
        ((type "Matrix") (name "view"))))
 
-    ((name "Vector3ToFloatV")
-     (description "")
-     (return-type "float3")
-     (params
-       ((type "Vector3") (name "v"))))
-
     ((name "Vector3Invert")
      (description "")
      (return-type "Vector3")
@@ -1026,12 +998,6 @@
        ((type "Vector3") (name "eye"))
        ((type "Vector3") (name "target"))
        ((type "Vector3") (name "up"))))
-
-    ((name "MatrixToFloatV")
-     (description "")
-     (return-type "float16")
-     (params
-       ((type "Matrix") (name "mat"))))
 
     ((name "QuaternionAdd")
      (description "")

@@ -172,34 +172,6 @@
     (getter-with-setter
       (lambda (matrix) (f32vector-ref matrix 15))
       (lambda (matrix m15) (f32vector-set! matrix 15 m15)))))
-(begin
-  (define-foreign-type |3| (struct ("float3")))
-  (define make-3
-    (foreign-lambda*
-      |3|
-      ((f32vector v))
-      "float3 _tmp = { 0 };memcpy(_tmp.v, v, sizeof(_tmp.v));\nC_return(_tmp);"))
-  (define |3-v|
-    (getter-with-setter
-      (foreign-lambda* (c-pointer float) ((|3| _tmp)) "\nC_return(_tmp.v);")
-      (foreign-lambda*
-        void
-        ((|3| _tmp) (f32vector _value))
-        "memcpy(_tmp.v, _value, sizeof(_tmp.v));"))))
-(begin
-  (define-foreign-type |16| (struct ("float16")))
-  (define make-16
-    (foreign-lambda*
-      |16|
-      ((f32vector v))
-      "float16 _tmp = { 0 };memcpy(_tmp.v, v, sizeof(_tmp.v));\nC_return(_tmp);"))
-  (define |16-v|
-    (getter-with-setter
-      (foreign-lambda* (c-pointer float) ((|16| _tmp)) "\nC_return(_tmp.v);")
-      (foreign-lambda*
-        void
-        ((|16| _tmp) (f32vector _value))
-        "memcpy(_tmp.v, _value, sizeof(_tmp.v));"))))
 (define clamp (foreign-lambda float "Clamp" float float float))
 (define lerp (foreign-lambda float "Lerp" float float float))
 (define normalize (foreign-lambda float "Normalize" float float float))
@@ -321,8 +293,6 @@
   (foreign-lambda vector3 "Vector3Barycenter" vector3 vector3 vector3 vector3))
 (define vector3-unproject
   (foreign-lambda vector3 "Vector3Unproject" vector3 matrix matrix))
-(define vector3-to-v
-  (foreign-lambda "UNHANDLED TYPE: float3" "Vector3ToFloatV" vector3))
 (define vector3-invert (foreign-lambda vector3 "Vector3Invert" vector3))
 (define vector3-clamp
   (foreign-lambda vector3 "Vector3Clamp" vector3 vector3 vector3))
@@ -408,8 +378,6 @@
     double))
 (define matrix-look-at
   (foreign-lambda matrix "MatrixLookAt" vector3 vector3 vector3))
-(define matrix-to-v
-  (foreign-lambda "UNHANDLED TYPE: float16" "MatrixToFloatV" matrix))
 (define quaternion-add
   (foreign-lambda quaternion "QuaternionAdd" quaternion quaternion))
 (define quaternion-add-value
