@@ -19,7 +19,7 @@
   (/ (pseudo-random-integer 4096) 4096.0))
 
 (define (get-random-value a b)
-  (+ a (* (get-random-float) 
+  (+ a (* (get-random-float)
           (- b a))))
 
 (define (rect-add-vec2 r v)
@@ -30,7 +30,7 @@
     (f32vector-ref r 3)))
 
 (define (fade color opacity)
-  (u8vector 
+  (u8vector
     (u8vector-ref color 0)
     (u8vector-ref color 1)
     (u8vector-ref color 2)
@@ -51,21 +51,21 @@
 (define MAX_BUILDINGS 100)
 (define player #f32(400 280 40 40))
 
-(define buildings 
+(define buildings
   (let* ([widths (list-tabulate MAX_BUILDINGS (lambda (i) (get-random-value 50 200)))]
          [xs (fold (lambda (x l) (cons (+ x (car l)) l)) (list -6000) widths)]) ;; accumulate widths
-    (map 
+    (map
       (lambda (x w)
         (let ([h (get-random-value 100 800)])
-          (f32vector 
+          (f32vector
             x
-            (- (- screen-height 130) h) 
-            w h))) 
+            (- (- screen-height 130) h)
+            w h)))
       (reverse xs) widths)))
 
 (define build-colors
-  (list-tabulate 
-    MAX_BUILDINGS 
+  (list-tabulate
+    MAX_BUILDINGS
     (lambda (i)
       (u8vector
         (float->int (get-random-value 200 240))
@@ -73,8 +73,8 @@
         (float->int (get-random-value 200 250))
         255))))
 
-(define camera 
-  (make-camera2d
+(define camera
+  (make-camera-2d
     (f32vector (+ 20 (vec-x player)) (+ 20 (vec-y player)))
     (f32vector (/ screen-width 2) (/ screen-height 2))
     0
@@ -95,51 +95,51 @@
     (modify! player (cut rect-add-vec2 <> #f32(-2 0))))
 
   ; Camera target follows player
-  (set! (camera2d-target camera) (f32vector (+ 20 (vec-x player)) (+ 20 (vec-y player))))
+  (set! (camera-2d-target camera) (f32vector (+ 20 (vec-x player)) (+ 20 (vec-y player))))
 
   ; Camera rotation controls
   (when (is-key-down KEY_A)
-    (modify! (camera2d-rotation camera) sub1))
+    (modify! (camera-2d-rotation camera) sub1))
   (when (is-key-down KEY_S)
-    (modify! (camera2d-rotation camera) add1))
+    (modify! (camera-2d-rotation camera) add1))
 
   ; Limit camera rotation to 80 degrees (-40 to 40)
-  (modify! (camera2d-rotation camera) (cut clamp <> -40 40))
+  (modify! (camera-2d-rotation camera) (cut clamp <> -40 40))
 
   ; Camera zoom controls
   ; Uses log scaling to provide consistent zoom speed
-  (modify! (camera2d-zoom camera) (lambda (z) (exp (+ (log z) (* (get-mouse-wheel-move) 0.1)))))
+  (modify! (camera-2d-zoom camera) (lambda (z) (exp (+ (log z) (* (get-mouse-wheel-move) 0.1)))))
 
   ; Camera reset (zoom and rotation)
-  (when (is-key-pressed KEY_R) 
-    (set! (camera2d-rotation camera) 0) 
-    (set! (camera2d-zoom camera) 1))
+  (when (is-key-pressed KEY_R)
+    (set! (camera-2d-rotation camera) 0)
+    (set! (camera-2d-zoom camera) 1))
 
   ; Draw
   ; --------------------------------------------------------------------------------------
   (clear-background RAYWHITE)
 
   (begin-drawing)
-  (begin-mode2d camera)
+  (begin-mode-2d camera)
   (draw-rectangle -6000 320 13000 8000 DARKGRAY)
 
   (for-each draw-rectangle-rec buildings build-colors)
 
   (draw-rectangle-rec player RED)
 
-  (draw-line 
-    (float->int (vec-x (camera2d-target camera)))
+  (draw-line
+    (float->int (vec-x (camera-2d-target camera)))
     (float->int (* screen-height -10))
-    (float->int (vec-x (camera2d-target camera)))
+    (float->int (vec-x (camera-2d-target camera)))
     (float->int (* screen-height 10))
     GREEN)
   (draw-line
     (float->int (* screen-width -10))
-    (float->int (vec-y (camera2d-target camera)))
+    (float->int (vec-y (camera-2d-target camera)))
     (float->int (* screen-width 10))
-    (float->int (vec-y (camera2d-target camera)))
+    (float->int (vec-y (camera-2d-target camera)))
     GREEN)
-  (end-mode2d)
+  (end-mode-2d)
 
   (draw-fps 0 0)
   (draw-text "SCREEN AREA" 640 10 20 RED)
