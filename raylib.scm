@@ -1,5 +1,6 @@
 (module raylib *
   (import scheme)
+  (import chicken.locative)
   (import chicken.foreign)
   (import chicken.base)
   (import chicken.format)

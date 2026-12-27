@@ -75,15 +75,16 @@
 
   (define (struct-setter field-name transformed-type arg-name)
     (if (c-array-type? transformed-type)
-      (sprintf "memcpy(_tmp.~A, ~A, sizeof(_tmp.~A));" field-name arg-name field-name)
-      (sprintf "_tmp.~A = ~A;" field-name arg-name)))
+      (sprintf "memcpy(_tmp->~A, ~A, sizeof(_tmp->~A));" field-name arg-name field-name)
+      (sprintf "_tmp->~A = ~A;" field-name arg-name)))
 
   (define (general-struct)
     (define struct-constructor
       (let ((struct-constructor-arguments (map list transformed-types-as-args (map string->symbol field-names))))
         `(define ,struct-constructor-name
            (foreign-lambda* ,scheme-name ,struct-constructor-arguments
-             ,(sprintf "~A _tmp = { 0 };~A~%C_return(_tmp);"
+             ,(sprintf "~A _tmpp = { 0 };\n~A * _tmp = &_tmpp;\n~A\nC_return(_tmpp);"
+                       c-name
                        c-name
                        (apply
                          string-append
@@ -94,8 +95,10 @@
            (foreign-lambda* ,transformed-type-as-return ((,scheme-name _tmp))
              ,(sprintf "~%C_return(_tmp.~A);"
                 field-name))
-           (foreign-lambda* void ((,scheme-name _tmp) (,transformed-type-as-arg _value))
-             ,(struct-setter field-name transformed-type "_value")))))
+           (lambda (s v)
+             ((foreign-lambda* void (((c-pointer ,scheme-name) _tmp) (,transformed-type-as-arg _value))
+                               ,(struct-setter field-name transformed-type "_value"))
+              (make-locative s) v)))))
 
     (define struct-accessors
       (map struct-accessor field-names transformed-types transformed-types-as-args transformed-types-as-returns transformed-names))

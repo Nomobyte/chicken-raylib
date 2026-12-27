@@ -155,45 +155,60 @@
        (vector3 up)
        (float fovy)
        (integer projection))
-      "Camera3D _tmp = { 0 };_tmp.position = position;_tmp.target = target;_tmp.up = up;_tmp.fovy = fovy;_tmp.projection = projection;\nC_return(_tmp);"))
+      "Camera3D _tmpp = { 0 };\nCamera3D * _tmp = &_tmpp;\n_tmp->position = position;_tmp->target = target;_tmp->up = up;_tmp->fovy = fovy;_tmp->projection = projection;\nC_return(_tmpp);"))
   (define camera-3d-position
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.position);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.position = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->position = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-target
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.target);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.target = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->target = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-up
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.up);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.up = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->up = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-fovy
     (getter-with-setter
       (foreign-lambda* float ((camera-3d _tmp)) "\nC_return(_tmp.fovy);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (float _value))
-        "_tmp.fovy = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (float _value))
+           "_tmp->fovy = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-projection
     (getter-with-setter
       (foreign-lambda*
         integer
         ((camera-3d _tmp))
         "\nC_return(_tmp.projection);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (integer _value))
-        "_tmp.projection = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (integer _value))
+           "_tmp->projection = _value;")
+         (make-locative s)
+         v)))))
 (define get-camera-forward
   (foreign-lambda vector3 "GetCameraForward" (c-pointer (struct ("Camera")))))
 (define get-camera-up

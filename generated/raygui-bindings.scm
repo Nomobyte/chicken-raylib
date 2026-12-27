@@ -492,45 +492,60 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Texture _tmp = { 0 };_tmp.id = id;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
+      "Texture _tmpp = { 0 };\nTexture * _tmp = &_tmpp;\n_tmp->id = id;_tmp->width = width;_tmp->height = height;_tmp->mipmaps = mipmaps;_tmp->format = format;\nC_return(_tmpp);"))
   (define texture-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((texture _tmp))
         "\nC_return(_tmp.id);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (unsigned-integer _value))
-        "_tmp.id = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (unsigned-integer _value))
+           "_tmp->id = _value;")
+         (make-locative s)
+         v))))
   (define texture-width
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.width);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.width = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->width = _value;")
+         (make-locative s)
+         v))))
   (define texture-height
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.height);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.height = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->height = _value;")
+         (make-locative s)
+         v))))
   (define texture-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.mipmaps);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.mipmaps = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->mipmaps = _value;")
+         (make-locative s)
+         v))))
   (define texture-format
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.format);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.format = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->format = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type image (struct ("Image")))
   (define make-image
@@ -541,45 +556,60 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Image _tmp = { 0 };_tmp.data = data;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
+      "Image _tmpp = { 0 };\nImage * _tmp = &_tmpp;\n_tmp->data = data;_tmp->width = width;_tmp->height = height;_tmp->mipmaps = mipmaps;_tmp->format = format;\nC_return(_tmpp);"))
   (define image-data
     (getter-with-setter
       (foreign-lambda*
         (c-pointer void)
         ((image _tmp))
         "\nC_return(_tmp.data);")
-      (foreign-lambda*
-        void
-        ((image _tmp) ((c-pointer void) _value))
-        "_tmp.data = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) ((c-pointer void) _value))
+           "_tmp->data = _value;")
+         (make-locative s)
+         v))))
   (define image-width
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.width);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.width = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->width = _value;")
+         (make-locative s)
+         v))))
   (define image-height
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.height);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.height = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->height = _value;")
+         (make-locative s)
+         v))))
   (define image-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.mipmaps);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.mipmaps = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->mipmaps = _value;")
+         (make-locative s)
+         v))))
   (define image-format
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.format);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.format = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->format = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type glyph-info (struct ("GlyphInfo")))
   (define make-glyph-info
@@ -590,45 +620,60 @@
        (integer offsetY)
        (integer advanceX)
        (image image))
-      "GlyphInfo _tmp = { 0 };_tmp.value = value;_tmp.offsetX = offsetX;_tmp.offsetY = offsetY;_tmp.advanceX = advanceX;_tmp.image = image;\nC_return(_tmp);"))
+      "GlyphInfo _tmpp = { 0 };\nGlyphInfo * _tmp = &_tmpp;\n_tmp->value = value;_tmp->offsetX = offsetX;_tmp->offsetY = offsetY;_tmp->advanceX = advanceX;_tmp->image = image;\nC_return(_tmpp);"))
   (define glyph-info-value
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.value);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.value = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->value = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetX);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.offsetX = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->offsetX = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-y
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetY);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.offsetY = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->offsetY = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda*
         integer
         ((glyph-info _tmp))
         "\nC_return(_tmp.advanceX);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.advanceX = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->advanceX = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-image
     (getter-with-setter
       (foreign-lambda* image ((glyph-info _tmp)) "\nC_return(_tmp.image);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (image _value))
-        "_tmp.image = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (image _value))
+           "_tmp->image = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type font (struct ("Font")))
   (define make-font
@@ -640,55 +685,75 @@
        (texture-2d texture)
        ((c-pointer (struct ("Rectangle"))) recs)
        ((c-pointer (struct ("GlyphInfo"))) glyphs))
-      "Font _tmp = { 0 };_tmp.baseSize = baseSize;_tmp.glyphCount = glyphCount;_tmp.glyphPadding = glyphPadding;_tmp.texture = texture;_tmp.recs = recs;_tmp.glyphs = glyphs;\nC_return(_tmp);"))
+      "Font _tmpp = { 0 };\nFont * _tmp = &_tmpp;\n_tmp->baseSize = baseSize;_tmp->glyphCount = glyphCount;_tmp->glyphPadding = glyphPadding;_tmp->texture = texture;_tmp->recs = recs;_tmp->glyphs = glyphs;\nC_return(_tmpp);"))
   (define font-base-size
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.baseSize);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.baseSize = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->baseSize = _value;")
+         (make-locative s)
+         v))))
   (define font-glyph-count
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphCount);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.glyphCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->glyphCount = _value;")
+         (make-locative s)
+         v))))
   (define font-glyph-padding
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphPadding);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.glyphPadding = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->glyphPadding = _value;")
+         (make-locative s)
+         v))))
   (define font-texture
     (getter-with-setter
       (foreign-lambda* texture-2d ((font _tmp)) "\nC_return(_tmp.texture);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (texture-2d _value))
-        "_tmp.texture = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (texture-2d _value))
+           "_tmp->texture = _value;")
+         (make-locative s)
+         v))))
   (define font-recs
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Rectangle")))
         ((font _tmp))
         "\nC_return(_tmp.recs);")
-      (foreign-lambda*
-        void
-        ((font _tmp) ((c-pointer (struct ("Rectangle"))) _value))
-        "_tmp.recs = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp)
+            ((c-pointer (struct ("Rectangle"))) _value))
+           "_tmp->recs = _value;")
+         (make-locative s)
+         v))))
   (define font-glyphs
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("GlyphInfo")))
         ((font _tmp))
         "\nC_return(_tmp.glyphs);")
-      (foreign-lambda*
-        void
-        ((font _tmp) ((c-pointer (struct ("GlyphInfo"))) _value))
-        "_tmp.glyphs = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp)
+            ((c-pointer (struct ("GlyphInfo"))) _value))
+           "_tmp->glyphs = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type gui-style-prop (struct ("GuiStyleProp")))
   (define make-gui-style-prop
@@ -697,37 +762,46 @@
       ((unsigned-short controlId)
        (unsigned-short propertyId)
        (integer propertyValue))
-      "GuiStyleProp _tmp = { 0 };_tmp.controlId = controlId;_tmp.propertyId = propertyId;_tmp.propertyValue = propertyValue;\nC_return(_tmp);"))
+      "GuiStyleProp _tmpp = { 0 };\nGuiStyleProp * _tmp = &_tmpp;\n_tmp->controlId = controlId;_tmp->propertyId = propertyId;_tmp->propertyValue = propertyValue;\nC_return(_tmpp);"))
   (define gui-style-prop-control-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-short
         ((gui-style-prop _tmp))
         "\nC_return(_tmp.controlId);")
-      (foreign-lambda*
-        void
-        ((gui-style-prop _tmp) (unsigned-short _value))
-        "_tmp.controlId = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer gui-style-prop) _tmp) (unsigned-short _value))
+           "_tmp->controlId = _value;")
+         (make-locative s)
+         v))))
   (define gui-style-prop-property-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-short
         ((gui-style-prop _tmp))
         "\nC_return(_tmp.propertyId);")
-      (foreign-lambda*
-        void
-        ((gui-style-prop _tmp) (unsigned-short _value))
-        "_tmp.propertyId = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer gui-style-prop) _tmp) (unsigned-short _value))
+           "_tmp->propertyId = _value;")
+         (make-locative s)
+         v))))
   (define gui-style-prop-property-value
     (getter-with-setter
       (foreign-lambda*
         integer
         ((gui-style-prop _tmp))
         "\nC_return(_tmp.propertyValue);")
-      (foreign-lambda*
-        void
-        ((gui-style-prop _tmp) (integer _value))
-        "_tmp.propertyValue = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer gui-style-prop) _tmp) (integer _value))
+           "_tmp->propertyValue = _value;")
+         (make-locative s)
+         v)))))
 (define gui-enable (foreign-lambda void "GuiEnable"))
 (define gui-disable (foreign-lambda void "GuiDisable"))
 (define gui-lock (foreign-lambda void "GuiLock"))

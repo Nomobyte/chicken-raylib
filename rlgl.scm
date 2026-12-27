@@ -1,5 +1,6 @@
 (module rlgl *
   (import scheme)
+  (import chicken.locative)
   (import chicken.foreign)
   (import chicken.base)
   (import srfi-4)

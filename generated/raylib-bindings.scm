@@ -576,45 +576,60 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Image _tmp = { 0 };_tmp.data = data;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
+      "Image _tmpp = { 0 };\nImage * _tmp = &_tmpp;\n_tmp->data = data;_tmp->width = width;_tmp->height = height;_tmp->mipmaps = mipmaps;_tmp->format = format;\nC_return(_tmpp);"))
   (define image-data
     (getter-with-setter
       (foreign-lambda*
         (c-pointer void)
         ((image _tmp))
         "\nC_return(_tmp.data);")
-      (foreign-lambda*
-        void
-        ((image _tmp) ((c-pointer void) _value))
-        "_tmp.data = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) ((c-pointer void) _value))
+           "_tmp->data = _value;")
+         (make-locative s)
+         v))))
   (define image-width
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.width);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.width = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->width = _value;")
+         (make-locative s)
+         v))))
   (define image-height
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.height);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.height = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->height = _value;")
+         (make-locative s)
+         v))))
   (define image-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.mipmaps);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.mipmaps = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->mipmaps = _value;")
+         (make-locative s)
+         v))))
   (define image-format
     (getter-with-setter
       (foreign-lambda* integer ((image _tmp)) "\nC_return(_tmp.format);")
-      (foreign-lambda*
-        void
-        ((image _tmp) (integer _value))
-        "_tmp.format = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer image) _tmp) (integer _value))
+           "_tmp->format = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type texture (struct ("Texture")))
   (define make-texture
@@ -625,82 +640,106 @@
        (integer height)
        (integer mipmaps)
        (integer format))
-      "Texture _tmp = { 0 };_tmp.id = id;_tmp.width = width;_tmp.height = height;_tmp.mipmaps = mipmaps;_tmp.format = format;\nC_return(_tmp);"))
+      "Texture _tmpp = { 0 };\nTexture * _tmp = &_tmpp;\n_tmp->id = id;_tmp->width = width;_tmp->height = height;_tmp->mipmaps = mipmaps;_tmp->format = format;\nC_return(_tmpp);"))
   (define texture-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((texture _tmp))
         "\nC_return(_tmp.id);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (unsigned-integer _value))
-        "_tmp.id = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (unsigned-integer _value))
+           "_tmp->id = _value;")
+         (make-locative s)
+         v))))
   (define texture-width
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.width);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.width = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->width = _value;")
+         (make-locative s)
+         v))))
   (define texture-height
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.height);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.height = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->height = _value;")
+         (make-locative s)
+         v))))
   (define texture-mipmaps
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.mipmaps);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.mipmaps = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->mipmaps = _value;")
+         (make-locative s)
+         v))))
   (define texture-format
     (getter-with-setter
       (foreign-lambda* integer ((texture _tmp)) "\nC_return(_tmp.format);")
-      (foreign-lambda*
-        void
-        ((texture _tmp) (integer _value))
-        "_tmp.format = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer texture) _tmp) (integer _value))
+           "_tmp->format = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type render-texture (struct ("RenderTexture")))
   (define make-render-texture
     (foreign-lambda*
       render-texture
       ((unsigned-integer id) (texture texture) (texture depth))
-      "RenderTexture _tmp = { 0 };_tmp.id = id;_tmp.texture = texture;_tmp.depth = depth;\nC_return(_tmp);"))
+      "RenderTexture _tmpp = { 0 };\nRenderTexture * _tmp = &_tmpp;\n_tmp->id = id;_tmp->texture = texture;_tmp->depth = depth;\nC_return(_tmpp);"))
   (define render-texture-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((render-texture _tmp))
         "\nC_return(_tmp.id);")
-      (foreign-lambda*
-        void
-        ((render-texture _tmp) (unsigned-integer _value))
-        "_tmp.id = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer render-texture) _tmp) (unsigned-integer _value))
+           "_tmp->id = _value;")
+         (make-locative s)
+         v))))
   (define render-texture-texture
     (getter-with-setter
       (foreign-lambda*
         texture
         ((render-texture _tmp))
         "\nC_return(_tmp.texture);")
-      (foreign-lambda*
-        void
-        ((render-texture _tmp) (texture _value))
-        "_tmp.texture = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer render-texture) _tmp) (texture _value))
+           "_tmp->texture = _value;")
+         (make-locative s)
+         v))))
   (define render-texture-depth
     (getter-with-setter
       (foreign-lambda*
         texture
         ((render-texture _tmp))
         "\nC_return(_tmp.depth);")
-      (foreign-lambda*
-        void
-        ((render-texture _tmp) (texture _value))
-        "_tmp.depth = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer render-texture) _tmp) (texture _value))
+           "_tmp->depth = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type n-patch-info (struct ("NPatchInfo")))
   (define make-n-patch-info
@@ -712,58 +751,76 @@
        (integer right)
        (integer bottom)
        (integer layout))
-      "NPatchInfo _tmp = { 0 };_tmp.source = source;_tmp.left = left;_tmp.top = top;_tmp.right = right;_tmp.bottom = bottom;_tmp.layout = layout;\nC_return(_tmp);"))
+      "NPatchInfo _tmpp = { 0 };\nNPatchInfo * _tmp = &_tmpp;\n_tmp->source = source;_tmp->left = left;_tmp->top = top;_tmp->right = right;_tmp->bottom = bottom;_tmp->layout = layout;\nC_return(_tmpp);"))
   (define n-patch-info-source
     (getter-with-setter
       (foreign-lambda*
         rectangle
         ((n-patch-info _tmp))
         "\nC_return(_tmp.source);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (rectangle _value))
-        "_tmp.source = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (rectangle _value))
+           "_tmp->source = _value;")
+         (make-locative s)
+         v))))
   (define n-patch-info-left
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.left);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (integer _value))
-        "_tmp.left = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (integer _value))
+           "_tmp->left = _value;")
+         (make-locative s)
+         v))))
   (define n-patch-info-top
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.top);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (integer _value))
-        "_tmp.top = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (integer _value))
+           "_tmp->top = _value;")
+         (make-locative s)
+         v))))
   (define n-patch-info-right
     (getter-with-setter
       (foreign-lambda* integer ((n-patch-info _tmp)) "\nC_return(_tmp.right);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (integer _value))
-        "_tmp.right = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (integer _value))
+           "_tmp->right = _value;")
+         (make-locative s)
+         v))))
   (define n-patch-info-bottom
     (getter-with-setter
       (foreign-lambda*
         integer
         ((n-patch-info _tmp))
         "\nC_return(_tmp.bottom);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (integer _value))
-        "_tmp.bottom = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (integer _value))
+           "_tmp->bottom = _value;")
+         (make-locative s)
+         v))))
   (define n-patch-info-layout
     (getter-with-setter
       (foreign-lambda*
         integer
         ((n-patch-info _tmp))
         "\nC_return(_tmp.layout);")
-      (foreign-lambda*
-        void
-        ((n-patch-info _tmp) (integer _value))
-        "_tmp.layout = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer n-patch-info) _tmp) (integer _value))
+           "_tmp->layout = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type glyph-info (struct ("GlyphInfo")))
   (define make-glyph-info
@@ -774,45 +831,60 @@
        (integer offsetY)
        (integer advanceX)
        (image image))
-      "GlyphInfo _tmp = { 0 };_tmp.value = value;_tmp.offsetX = offsetX;_tmp.offsetY = offsetY;_tmp.advanceX = advanceX;_tmp.image = image;\nC_return(_tmp);"))
+      "GlyphInfo _tmpp = { 0 };\nGlyphInfo * _tmp = &_tmpp;\n_tmp->value = value;_tmp->offsetX = offsetX;_tmp->offsetY = offsetY;_tmp->advanceX = advanceX;_tmp->image = image;\nC_return(_tmpp);"))
   (define glyph-info-value
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.value);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.value = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->value = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetX);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.offsetX = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->offsetX = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-y
     (getter-with-setter
       (foreign-lambda* integer ((glyph-info _tmp)) "\nC_return(_tmp.offsetY);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.offsetY = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->offsetY = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-x
     (getter-with-setter
       (foreign-lambda*
         integer
         ((glyph-info _tmp))
         "\nC_return(_tmp.advanceX);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (integer _value))
-        "_tmp.advanceX = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (integer _value))
+           "_tmp->advanceX = _value;")
+         (make-locative s)
+         v))))
   (define glyph-info-image
     (getter-with-setter
       (foreign-lambda* image ((glyph-info _tmp)) "\nC_return(_tmp.image);")
-      (foreign-lambda*
-        void
-        ((glyph-info _tmp) (image _value))
-        "_tmp.image = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer glyph-info) _tmp) (image _value))
+           "_tmp->image = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type font (struct ("Font")))
   (define make-font
@@ -824,55 +896,75 @@
        (texture-2d texture)
        ((c-pointer (struct ("Rectangle"))) recs)
        ((c-pointer (struct ("GlyphInfo"))) glyphs))
-      "Font _tmp = { 0 };_tmp.baseSize = baseSize;_tmp.glyphCount = glyphCount;_tmp.glyphPadding = glyphPadding;_tmp.texture = texture;_tmp.recs = recs;_tmp.glyphs = glyphs;\nC_return(_tmp);"))
+      "Font _tmpp = { 0 };\nFont * _tmp = &_tmpp;\n_tmp->baseSize = baseSize;_tmp->glyphCount = glyphCount;_tmp->glyphPadding = glyphPadding;_tmp->texture = texture;_tmp->recs = recs;_tmp->glyphs = glyphs;\nC_return(_tmpp);"))
   (define font-base-size
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.baseSize);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.baseSize = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->baseSize = _value;")
+         (make-locative s)
+         v))))
   (define font-glyph-count
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphCount);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.glyphCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->glyphCount = _value;")
+         (make-locative s)
+         v))))
   (define font-glyph-padding
     (getter-with-setter
       (foreign-lambda* integer ((font _tmp)) "\nC_return(_tmp.glyphPadding);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (integer _value))
-        "_tmp.glyphPadding = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (integer _value))
+           "_tmp->glyphPadding = _value;")
+         (make-locative s)
+         v))))
   (define font-texture
     (getter-with-setter
       (foreign-lambda* texture-2d ((font _tmp)) "\nC_return(_tmp.texture);")
-      (foreign-lambda*
-        void
-        ((font _tmp) (texture-2d _value))
-        "_tmp.texture = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp) (texture-2d _value))
+           "_tmp->texture = _value;")
+         (make-locative s)
+         v))))
   (define font-recs
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Rectangle")))
         ((font _tmp))
         "\nC_return(_tmp.recs);")
-      (foreign-lambda*
-        void
-        ((font _tmp) ((c-pointer (struct ("Rectangle"))) _value))
-        "_tmp.recs = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp)
+            ((c-pointer (struct ("Rectangle"))) _value))
+           "_tmp->recs = _value;")
+         (make-locative s)
+         v))))
   (define font-glyphs
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("GlyphInfo")))
         ((font _tmp))
         "\nC_return(_tmp.glyphs);")
-      (foreign-lambda*
-        void
-        ((font _tmp) ((c-pointer (struct ("GlyphInfo"))) _value))
-        "_tmp.glyphs = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer font) _tmp)
+            ((c-pointer (struct ("GlyphInfo"))) _value))
+           "_tmp->glyphs = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type camera-3d (struct ("Camera3D")))
   (define make-camera-3d
@@ -883,80 +975,107 @@
        (vector3 up)
        (float fovy)
        (integer projection))
-      "Camera3D _tmp = { 0 };_tmp.position = position;_tmp.target = target;_tmp.up = up;_tmp.fovy = fovy;_tmp.projection = projection;\nC_return(_tmp);"))
+      "Camera3D _tmpp = { 0 };\nCamera3D * _tmp = &_tmpp;\n_tmp->position = position;_tmp->target = target;_tmp->up = up;_tmp->fovy = fovy;_tmp->projection = projection;\nC_return(_tmpp);"))
   (define camera-3d-position
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.position);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.position = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->position = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-target
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.target);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.target = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->target = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-up
     (getter-with-setter
       (foreign-lambda* vector3 ((camera-3d _tmp)) "\nC_return(_tmp.up);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (vector3 _value))
-        "_tmp.up = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (vector3 _value))
+           "_tmp->up = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-fovy
     (getter-with-setter
       (foreign-lambda* float ((camera-3d _tmp)) "\nC_return(_tmp.fovy);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (float _value))
-        "_tmp.fovy = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (float _value))
+           "_tmp->fovy = _value;")
+         (make-locative s)
+         v))))
   (define camera-3d-projection
     (getter-with-setter
       (foreign-lambda*
         integer
         ((camera-3d _tmp))
         "\nC_return(_tmp.projection);")
-      (foreign-lambda*
-        void
-        ((camera-3d _tmp) (integer _value))
-        "_tmp.projection = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-3d) _tmp) (integer _value))
+           "_tmp->projection = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type camera-2d (struct ("Camera2D")))
   (define make-camera-2d
     (foreign-lambda*
       camera-2d
       ((vector2 offset) (vector2 target) (float rotation) (float zoom))
-      "Camera2D _tmp = { 0 };_tmp.offset = offset;_tmp.target = target;_tmp.rotation = rotation;_tmp.zoom = zoom;\nC_return(_tmp);"))
+      "Camera2D _tmpp = { 0 };\nCamera2D * _tmp = &_tmpp;\n_tmp->offset = offset;_tmp->target = target;_tmp->rotation = rotation;_tmp->zoom = zoom;\nC_return(_tmpp);"))
   (define camera-2d-offset
     (getter-with-setter
       (foreign-lambda* vector2 ((camera-2d _tmp)) "\nC_return(_tmp.offset);")
-      (foreign-lambda*
-        void
-        ((camera-2d _tmp) (vector2 _value))
-        "_tmp.offset = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-2d) _tmp) (vector2 _value))
+           "_tmp->offset = _value;")
+         (make-locative s)
+         v))))
   (define camera-2d-target
     (getter-with-setter
       (foreign-lambda* vector2 ((camera-2d _tmp)) "\nC_return(_tmp.target);")
-      (foreign-lambda*
-        void
-        ((camera-2d _tmp) (vector2 _value))
-        "_tmp.target = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-2d) _tmp) (vector2 _value))
+           "_tmp->target = _value;")
+         (make-locative s)
+         v))))
   (define camera-2d-rotation
     (getter-with-setter
       (foreign-lambda* float ((camera-2d _tmp)) "\nC_return(_tmp.rotation);")
-      (foreign-lambda*
-        void
-        ((camera-2d _tmp) (float _value))
-        "_tmp.rotation = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-2d) _tmp) (float _value))
+           "_tmp->rotation = _value;")
+         (make-locative s)
+         v))))
   (define camera-2d-zoom
     (getter-with-setter
       (foreign-lambda* float ((camera-2d _tmp)) "\nC_return(_tmp.zoom);")
-      (foreign-lambda*
-        void
-        ((camera-2d _tmp) (float _value))
-        "_tmp.zoom = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer camera-2d) _tmp) (float _value))
+           "_tmp->zoom = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type mesh (struct ("Mesh")))
   (define make-mesh
@@ -978,213 +1097,276 @@
        (f32vector animNormals)
        (unsigned-integer vaoId)
        (u32vector vboId))
-      "Mesh _tmp = { 0 };_tmp.vertexCount = vertexCount;_tmp.triangleCount = triangleCount;_tmp.vertices = vertices;_tmp.texcoords = texcoords;_tmp.texcoords2 = texcoords2;_tmp.normals = normals;_tmp.tangents = tangents;_tmp.colors = colors;_tmp.indices = indices;_tmp.boneCount = boneCount;_tmp.boneIndices = boneIndices;_tmp.boneWeights = boneWeights;_tmp.animVertices = animVertices;_tmp.animNormals = animNormals;_tmp.vaoId = vaoId;_tmp.vboId = vboId;\nC_return(_tmp);"))
+      "Mesh _tmpp = { 0 };\nMesh * _tmp = &_tmpp;\n_tmp->vertexCount = vertexCount;_tmp->triangleCount = triangleCount;_tmp->vertices = vertices;_tmp->texcoords = texcoords;_tmp->texcoords2 = texcoords2;_tmp->normals = normals;_tmp->tangents = tangents;_tmp->colors = colors;_tmp->indices = indices;_tmp->boneCount = boneCount;_tmp->boneIndices = boneIndices;_tmp->boneWeights = boneWeights;_tmp->animVertices = animVertices;_tmp->animNormals = animNormals;_tmp->vaoId = vaoId;_tmp->vboId = vboId;\nC_return(_tmpp);"))
   (define mesh-vertex-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.vertexCount);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (integer _value))
-        "_tmp.vertexCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (integer _value))
+           "_tmp->vertexCount = _value;")
+         (make-locative s)
+         v))))
   (define mesh-triangle-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.triangleCount);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (integer _value))
-        "_tmp.triangleCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (integer _value))
+           "_tmp->triangleCount = _value;")
+         (make-locative s)
+         v))))
   (define mesh-vertices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.vertices);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.vertices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->vertices = _value;")
+         (make-locative s)
+         v))))
   (define mesh-texcoords
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.texcoords);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.texcoords = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->texcoords = _value;")
+         (make-locative s)
+         v))))
   (define mesh-texcoords2
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.texcoords2);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.texcoords2 = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->texcoords2 = _value;")
+         (make-locative s)
+         v))))
   (define mesh-normals
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.normals);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.normals = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->normals = _value;")
+         (make-locative s)
+         v))))
   (define mesh-tangents
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.tangents);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.tangents = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->tangents = _value;")
+         (make-locative s)
+         v))))
   (define mesh-colors
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-char)
         ((mesh _tmp))
         "\nC_return(_tmp.colors);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) ((c-pointer unsigned-char) _value))
-        "_tmp.colors = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) ((c-pointer unsigned-char) _value))
+           "_tmp->colors = _value;")
+         (make-locative s)
+         v))))
   (define mesh-indices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-short)
         ((mesh _tmp))
         "\nC_return(_tmp.indices);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) ((c-pointer unsigned-short) _value))
-        "_tmp.indices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) ((c-pointer unsigned-short) _value))
+           "_tmp->indices = _value;")
+         (make-locative s)
+         v))))
   (define mesh-bone-count
     (getter-with-setter
       (foreign-lambda* integer ((mesh _tmp)) "\nC_return(_tmp.boneCount);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (integer _value))
-        "_tmp.boneCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (integer _value))
+           "_tmp->boneCount = _value;")
+         (make-locative s)
+         v))))
   (define mesh-bone-indices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-char)
         ((mesh _tmp))
         "\nC_return(_tmp.boneIndices);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) ((c-pointer unsigned-char) _value))
-        "_tmp.boneIndices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) ((c-pointer unsigned-char) _value))
+           "_tmp->boneIndices = _value;")
+         (make-locative s)
+         v))))
   (define mesh-bone-weights
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.boneWeights);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.boneWeights = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->boneWeights = _value;")
+         (make-locative s)
+         v))))
   (define mesh-anim-vertices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.animVertices);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.animVertices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->animVertices = _value;")
+         (make-locative s)
+         v))))
   (define mesh-anim-normals
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((mesh _tmp))
         "\nC_return(_tmp.animNormals);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (f32vector _value))
-        "_tmp.animNormals = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (f32vector _value))
+           "_tmp->animNormals = _value;")
+         (make-locative s)
+         v))))
   (define mesh-vao-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((mesh _tmp))
         "\nC_return(_tmp.vaoId);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (unsigned-integer _value))
-        "_tmp.vaoId = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (unsigned-integer _value))
+           "_tmp->vaoId = _value;")
+         (make-locative s)
+         v))))
   (define mesh-vbo-id
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-integer)
         ((mesh _tmp))
         "\nC_return(_tmp.vboId);")
-      (foreign-lambda*
-        void
-        ((mesh _tmp) (u32vector _value))
-        "_tmp.vboId = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer mesh) _tmp) (u32vector _value))
+           "_tmp->vboId = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type shader (struct ("Shader")))
   (define make-shader
     (foreign-lambda*
       shader
       ((unsigned-integer id) (s32vector locs))
-      "Shader _tmp = { 0 };_tmp.id = id;_tmp.locs = locs;\nC_return(_tmp);"))
+      "Shader _tmpp = { 0 };\nShader * _tmp = &_tmpp;\n_tmp->id = id;_tmp->locs = locs;\nC_return(_tmpp);"))
   (define shader-id
     (getter-with-setter
       (foreign-lambda* unsigned-integer ((shader _tmp)) "\nC_return(_tmp.id);")
-      (foreign-lambda*
-        void
-        ((shader _tmp) (unsigned-integer _value))
-        "_tmp.id = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer shader) _tmp) (unsigned-integer _value))
+           "_tmp->id = _value;")
+         (make-locative s)
+         v))))
   (define shader-locs
     (getter-with-setter
       (foreign-lambda*
         (c-pointer integer)
         ((shader _tmp))
         "\nC_return(_tmp.locs);")
-      (foreign-lambda*
-        void
-        ((shader _tmp) (s32vector _value))
-        "_tmp.locs = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer shader) _tmp) (s32vector _value))
+           "_tmp->locs = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type material-map (struct ("MaterialMap")))
   (define make-material-map
     (foreign-lambda*
       material-map
       ((texture-2d texture) (color color) (float value))
-      "MaterialMap _tmp = { 0 };_tmp.texture = texture;_tmp.color = color;_tmp.value = value;\nC_return(_tmp);"))
+      "MaterialMap _tmpp = { 0 };\nMaterialMap * _tmp = &_tmpp;\n_tmp->texture = texture;_tmp->color = color;_tmp->value = value;\nC_return(_tmpp);"))
   (define material-map-texture
     (getter-with-setter
       (foreign-lambda*
         texture-2d
         ((material-map _tmp))
         "\nC_return(_tmp.texture);")
-      (foreign-lambda*
-        void
-        ((material-map _tmp) (texture-2d _value))
-        "_tmp.texture = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material-map) _tmp) (texture-2d _value))
+           "_tmp->texture = _value;")
+         (make-locative s)
+         v))))
   (define material-map-color
     (getter-with-setter
       (foreign-lambda* color ((material-map _tmp)) "\nC_return(_tmp.color);")
-      (foreign-lambda*
-        void
-        ((material-map _tmp) (color _value))
-        "_tmp.color = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material-map) _tmp) (color _value))
+           "_tmp->color = _value;")
+         (make-locative s)
+         v))))
   (define material-map-value
     (getter-with-setter
       (foreign-lambda* float ((material-map _tmp)) "\nC_return(_tmp.value);")
-      (foreign-lambda*
-        void
-        ((material-map _tmp) (float _value))
-        "_tmp.value = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material-map) _tmp) (float _value))
+           "_tmp->value = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type material (struct ("Material")))
   (define make-material
@@ -1193,89 +1375,114 @@
       ((shader shader)
        ((c-pointer (struct ("MaterialMap"))) maps)
        (f32vector params))
-      "Material _tmp = { 0 };_tmp.shader = shader;_tmp.maps = maps;memcpy(_tmp.params, params, sizeof(_tmp.params));\nC_return(_tmp);"))
+      "Material _tmpp = { 0 };\nMaterial * _tmp = &_tmpp;\n_tmp->shader = shader;_tmp->maps = maps;memcpy(_tmp->params, params, sizeof(_tmp->params));\nC_return(_tmpp);"))
   (define material-shader
     (getter-with-setter
       (foreign-lambda* shader ((material _tmp)) "\nC_return(_tmp.shader);")
-      (foreign-lambda*
-        void
-        ((material _tmp) (shader _value))
-        "_tmp.shader = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material) _tmp) (shader _value))
+           "_tmp->shader = _value;")
+         (make-locative s)
+         v))))
   (define material-maps
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("MaterialMap")))
         ((material _tmp))
         "\nC_return(_tmp.maps);")
-      (foreign-lambda*
-        void
-        ((material _tmp) ((c-pointer (struct ("MaterialMap"))) _value))
-        "_tmp.maps = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material) _tmp)
+            ((c-pointer (struct ("MaterialMap"))) _value))
+           "_tmp->maps = _value;")
+         (make-locative s)
+         v))))
   (define material-params
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((material _tmp))
         "\nC_return(_tmp.params);")
-      (foreign-lambda*
-        void
-        ((material _tmp) (f32vector _value))
-        "memcpy(_tmp.params, _value, sizeof(_tmp.params));"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer material) _tmp) (f32vector _value))
+           "memcpy(_tmp->params, _value, sizeof(_tmp->params));")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type transform (struct ("Transform")))
   (define make-transform
     (foreign-lambda*
       transform
       ((vector3 translation) (quaternion rotation) (vector3 scale))
-      "Transform _tmp = { 0 };_tmp.translation = translation;_tmp.rotation = rotation;_tmp.scale = scale;\nC_return(_tmp);"))
+      "Transform _tmpp = { 0 };\nTransform * _tmp = &_tmpp;\n_tmp->translation = translation;_tmp->rotation = rotation;_tmp->scale = scale;\nC_return(_tmpp);"))
   (define transform-translation
     (getter-with-setter
       (foreign-lambda*
         vector3
         ((transform _tmp))
         "\nC_return(_tmp.translation);")
-      (foreign-lambda*
-        void
-        ((transform _tmp) (vector3 _value))
-        "_tmp.translation = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer transform) _tmp) (vector3 _value))
+           "_tmp->translation = _value;")
+         (make-locative s)
+         v))))
   (define transform-rotation
     (getter-with-setter
       (foreign-lambda*
         quaternion
         ((transform _tmp))
         "\nC_return(_tmp.rotation);")
-      (foreign-lambda*
-        void
-        ((transform _tmp) (quaternion _value))
-        "_tmp.rotation = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer transform) _tmp) (quaternion _value))
+           "_tmp->rotation = _value;")
+         (make-locative s)
+         v))))
   (define transform-scale
     (getter-with-setter
       (foreign-lambda* vector3 ((transform _tmp)) "\nC_return(_tmp.scale);")
-      (foreign-lambda*
-        void
-        ((transform _tmp) (vector3 _value))
-        "_tmp.scale = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer transform) _tmp) (vector3 _value))
+           "_tmp->scale = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type bone-info (struct ("BoneInfo")))
   (define make-bone-info
     (foreign-lambda*
       bone-info
       ((c-string name) (integer parent))
-      "BoneInfo _tmp = { 0 };memcpy(_tmp.name, name, sizeof(_tmp.name));_tmp.parent = parent;\nC_return(_tmp);"))
+      "BoneInfo _tmpp = { 0 };\nBoneInfo * _tmp = &_tmpp;\nmemcpy(_tmp->name, name, sizeof(_tmp->name));_tmp->parent = parent;\nC_return(_tmpp);"))
   (define bone-info-name
     (getter-with-setter
       (foreign-lambda* c-string ((bone-info _tmp)) "\nC_return(_tmp.name);")
-      (foreign-lambda*
-        void
-        ((bone-info _tmp) (c-string _value))
-        "memcpy(_tmp.name, _value, sizeof(_tmp.name));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer bone-info) _tmp) (c-string _value))
+           "memcpy(_tmp->name, _value, sizeof(_tmp->name));")
+         (make-locative s)
+         v))))
   (define bone-info-parent
     (getter-with-setter
       (foreign-lambda* integer ((bone-info _tmp)) "\nC_return(_tmp.parent);")
-      (foreign-lambda*
-        void
-        ((bone-info _tmp) (integer _value))
-        "_tmp.parent = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer bone-info) _tmp) (integer _value))
+           "_tmp->parent = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type model-skeleton (struct ("ModelSkeleton")))
   (define make-model-skeleton
@@ -1284,37 +1491,47 @@
       ((unsigned-integer boneCount)
        ((c-pointer (struct ("BoneInfo"))) bones)
        (model-anim-pose bindPose))
-      "ModelSkeleton _tmp = { 0 };_tmp.boneCount = boneCount;_tmp.bones = bones;_tmp.bindPose = bindPose;\nC_return(_tmp);"))
+      "ModelSkeleton _tmpp = { 0 };\nModelSkeleton * _tmp = &_tmpp;\n_tmp->boneCount = boneCount;_tmp->bones = bones;_tmp->bindPose = bindPose;\nC_return(_tmpp);"))
   (define model-skeleton-bone-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((model-skeleton _tmp))
         "\nC_return(_tmp.boneCount);")
-      (foreign-lambda*
-        void
-        ((model-skeleton _tmp) (unsigned-integer _value))
-        "_tmp.boneCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-skeleton) _tmp) (unsigned-integer _value))
+           "_tmp->boneCount = _value;")
+         (make-locative s)
+         v))))
   (define model-skeleton-bones
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("BoneInfo")))
         ((model-skeleton _tmp))
         "\nC_return(_tmp.bones);")
-      (foreign-lambda*
-        void
-        ((model-skeleton _tmp) ((c-pointer (struct ("BoneInfo"))) _value))
-        "_tmp.bones = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-skeleton) _tmp)
+            ((c-pointer (struct ("BoneInfo"))) _value))
+           "_tmp->bones = _value;")
+         (make-locative s)
+         v))))
   (define model-skeleton-bind-pose
     (getter-with-setter
       (foreign-lambda*
         model-anim-pose
         ((model-skeleton _tmp))
         "\nC_return(_tmp.bindPose);")
-      (foreign-lambda*
-        void
-        ((model-skeleton _tmp) (model-anim-pose _value))
-        "_tmp.bindPose = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-skeleton) _tmp) (model-anim-pose _value))
+           "_tmp->bindPose = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type model (struct ("Model")))
   (define make-model
@@ -1329,91 +1546,119 @@
        (model-skeleton skeleton)
        (model-anim-pose currentPose)
        ((c-pointer (struct ("Matrix"))) boneMatrices))
-      "Model _tmp = { 0 };_tmp.transform = transform;_tmp.meshCount = meshCount;_tmp.materialCount = materialCount;_tmp.meshes = meshes;_tmp.materials = materials;_tmp.meshMaterial = meshMaterial;_tmp.skeleton = skeleton;_tmp.currentPose = currentPose;_tmp.boneMatrices = boneMatrices;\nC_return(_tmp);"))
+      "Model _tmpp = { 0 };\nModel * _tmp = &_tmpp;\n_tmp->transform = transform;_tmp->meshCount = meshCount;_tmp->materialCount = materialCount;_tmp->meshes = meshes;_tmp->materials = materials;_tmp->meshMaterial = meshMaterial;_tmp->skeleton = skeleton;_tmp->currentPose = currentPose;_tmp->boneMatrices = boneMatrices;\nC_return(_tmpp);"))
   (define model-transform
     (getter-with-setter
       (foreign-lambda* matrix ((model _tmp)) "\nC_return(_tmp.transform);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (matrix _value))
-        "_tmp.transform = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (matrix _value))
+           "_tmp->transform = _value;")
+         (make-locative s)
+         v))))
   (define model-mesh-count
     (getter-with-setter
       (foreign-lambda* integer ((model _tmp)) "\nC_return(_tmp.meshCount);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (integer _value))
-        "_tmp.meshCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (integer _value))
+           "_tmp->meshCount = _value;")
+         (make-locative s)
+         v))))
   (define model-material-count
     (getter-with-setter
       (foreign-lambda*
         integer
         ((model _tmp))
         "\nC_return(_tmp.materialCount);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (integer _value))
-        "_tmp.materialCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (integer _value))
+           "_tmp->materialCount = _value;")
+         (make-locative s)
+         v))))
   (define model-meshes
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Mesh")))
         ((model _tmp))
         "\nC_return(_tmp.meshes);")
-      (foreign-lambda*
-        void
-        ((model _tmp) ((c-pointer (struct ("Mesh"))) _value))
-        "_tmp.meshes = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) ((c-pointer (struct ("Mesh"))) _value))
+           "_tmp->meshes = _value;")
+         (make-locative s)
+         v))))
   (define model-materials
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Material")))
         ((model _tmp))
         "\nC_return(_tmp.materials);")
-      (foreign-lambda*
-        void
-        ((model _tmp) ((c-pointer (struct ("Material"))) _value))
-        "_tmp.materials = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp)
+            ((c-pointer (struct ("Material"))) _value))
+           "_tmp->materials = _value;")
+         (make-locative s)
+         v))))
   (define model-mesh-material
     (getter-with-setter
       (foreign-lambda*
         (c-pointer integer)
         ((model _tmp))
         "\nC_return(_tmp.meshMaterial);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (s32vector _value))
-        "_tmp.meshMaterial = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (s32vector _value))
+           "_tmp->meshMaterial = _value;")
+         (make-locative s)
+         v))))
   (define model-skeleton
     (getter-with-setter
       (foreign-lambda*
         model-skeleton
         ((model _tmp))
         "\nC_return(_tmp.skeleton);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (model-skeleton _value))
-        "_tmp.skeleton = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (model-skeleton _value))
+           "_tmp->skeleton = _value;")
+         (make-locative s)
+         v))))
   (define model-current-pose
     (getter-with-setter
       (foreign-lambda*
         model-anim-pose
         ((model _tmp))
         "\nC_return(_tmp.currentPose);")
-      (foreign-lambda*
-        void
-        ((model _tmp) (model-anim-pose _value))
-        "_tmp.currentPose = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) (model-anim-pose _value))
+           "_tmp->currentPose = _value;")
+         (make-locative s)
+         v))))
   (define model-bone-matrices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Matrix")))
         ((model _tmp))
         "\nC_return(_tmp.boneMatrices);")
-      (foreign-lambda*
-        void
-        ((model _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "_tmp.boneMatrices = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model) _tmp) ((c-pointer (struct ("Matrix"))) _value))
+           "_tmp->boneMatrices = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type model-animation (struct ("ModelAnimation")))
   (define make-model-animation
@@ -1423,134 +1668,170 @@
        (unsigned-integer boneCount)
        (integer keyframeCount)
        ((c-pointer (struct ("ModelAnimPose"))) keyframePoses))
-      "ModelAnimation _tmp = { 0 };memcpy(_tmp.name, name, sizeof(_tmp.name));_tmp.boneCount = boneCount;_tmp.keyframeCount = keyframeCount;_tmp.keyframePoses = keyframePoses;\nC_return(_tmp);"))
+      "ModelAnimation _tmpp = { 0 };\nModelAnimation * _tmp = &_tmpp;\nmemcpy(_tmp->name, name, sizeof(_tmp->name));_tmp->boneCount = boneCount;_tmp->keyframeCount = keyframeCount;_tmp->keyframePoses = keyframePoses;\nC_return(_tmpp);"))
   (define model-animation-name
     (getter-with-setter
       (foreign-lambda*
         c-string
         ((model-animation _tmp))
         "\nC_return(_tmp.name);")
-      (foreign-lambda*
-        void
-        ((model-animation _tmp) (c-string _value))
-        "memcpy(_tmp.name, _value, sizeof(_tmp.name));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-animation) _tmp) (c-string _value))
+           "memcpy(_tmp->name, _value, sizeof(_tmp->name));")
+         (make-locative s)
+         v))))
   (define model-animation-bone-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((model-animation _tmp))
         "\nC_return(_tmp.boneCount);")
-      (foreign-lambda*
-        void
-        ((model-animation _tmp) (unsigned-integer _value))
-        "_tmp.boneCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-animation) _tmp) (unsigned-integer _value))
+           "_tmp->boneCount = _value;")
+         (make-locative s)
+         v))))
   (define model-animation-keyframe-count
     (getter-with-setter
       (foreign-lambda*
         integer
         ((model-animation _tmp))
         "\nC_return(_tmp.keyframeCount);")
-      (foreign-lambda*
-        void
-        ((model-animation _tmp) (integer _value))
-        "_tmp.keyframeCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-animation) _tmp) (integer _value))
+           "_tmp->keyframeCount = _value;")
+         (make-locative s)
+         v))))
   (define model-animation-keyframe-poses
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("ModelAnimPose")))
         ((model-animation _tmp))
         "\nC_return(_tmp.keyframePoses);")
-      (foreign-lambda*
-        void
-        ((model-animation _tmp)
-         ((c-pointer (struct ("ModelAnimPose"))) _value))
-        "_tmp.keyframePoses = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer model-animation) _tmp)
+            ((c-pointer (struct ("ModelAnimPose"))) _value))
+           "_tmp->keyframePoses = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type ray (struct ("Ray")))
   (define make-ray
     (foreign-lambda*
       ray
       ((vector3 position) (vector3 direction))
-      "Ray _tmp = { 0 };_tmp.position = position;_tmp.direction = direction;\nC_return(_tmp);"))
+      "Ray _tmpp = { 0 };\nRay * _tmp = &_tmpp;\n_tmp->position = position;_tmp->direction = direction;\nC_return(_tmpp);"))
   (define ray-position
     (getter-with-setter
       (foreign-lambda* vector3 ((ray _tmp)) "\nC_return(_tmp.position);")
-      (foreign-lambda*
-        void
-        ((ray _tmp) (vector3 _value))
-        "_tmp.position = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray) _tmp) (vector3 _value))
+           "_tmp->position = _value;")
+         (make-locative s)
+         v))))
   (define ray-direction
     (getter-with-setter
       (foreign-lambda* vector3 ((ray _tmp)) "\nC_return(_tmp.direction);")
-      (foreign-lambda*
-        void
-        ((ray _tmp) (vector3 _value))
-        "_tmp.direction = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray) _tmp) (vector3 _value))
+           "_tmp->direction = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type ray-collision (struct ("RayCollision")))
   (define make-ray-collision
     (foreign-lambda*
       ray-collision
       ((bool hit) (float distance) (vector3 point) (vector3 normal))
-      "RayCollision _tmp = { 0 };_tmp.hit = hit;_tmp.distance = distance;_tmp.point = point;_tmp.normal = normal;\nC_return(_tmp);"))
+      "RayCollision _tmpp = { 0 };\nRayCollision * _tmp = &_tmpp;\n_tmp->hit = hit;_tmp->distance = distance;_tmp->point = point;_tmp->normal = normal;\nC_return(_tmpp);"))
   (define ray-collision-hit
     (getter-with-setter
       (foreign-lambda* bool ((ray-collision _tmp)) "\nC_return(_tmp.hit);")
-      (foreign-lambda*
-        void
-        ((ray-collision _tmp) (bool _value))
-        "_tmp.hit = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray-collision) _tmp) (bool _value))
+           "_tmp->hit = _value;")
+         (make-locative s)
+         v))))
   (define ray-collision-distance
     (getter-with-setter
       (foreign-lambda*
         float
         ((ray-collision _tmp))
         "\nC_return(_tmp.distance);")
-      (foreign-lambda*
-        void
-        ((ray-collision _tmp) (float _value))
-        "_tmp.distance = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray-collision) _tmp) (float _value))
+           "_tmp->distance = _value;")
+         (make-locative s)
+         v))))
   (define ray-collision-point
     (getter-with-setter
       (foreign-lambda*
         vector3
         ((ray-collision _tmp))
         "\nC_return(_tmp.point);")
-      (foreign-lambda*
-        void
-        ((ray-collision _tmp) (vector3 _value))
-        "_tmp.point = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray-collision) _tmp) (vector3 _value))
+           "_tmp->point = _value;")
+         (make-locative s)
+         v))))
   (define ray-collision-normal
     (getter-with-setter
       (foreign-lambda*
         vector3
         ((ray-collision _tmp))
         "\nC_return(_tmp.normal);")
-      (foreign-lambda*
-        void
-        ((ray-collision _tmp) (vector3 _value))
-        "_tmp.normal = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer ray-collision) _tmp) (vector3 _value))
+           "_tmp->normal = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type bounding-box (struct ("BoundingBox")))
   (define make-bounding-box
     (foreign-lambda*
       bounding-box
       ((vector3 min) (vector3 max))
-      "BoundingBox _tmp = { 0 };_tmp.min = min;_tmp.max = max;\nC_return(_tmp);"))
+      "BoundingBox _tmpp = { 0 };\nBoundingBox * _tmp = &_tmpp;\n_tmp->min = min;_tmp->max = max;\nC_return(_tmpp);"))
   (define bounding-box-min
     (getter-with-setter
       (foreign-lambda* vector3 ((bounding-box _tmp)) "\nC_return(_tmp.min);")
-      (foreign-lambda*
-        void
-        ((bounding-box _tmp) (vector3 _value))
-        "_tmp.min = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer bounding-box) _tmp) (vector3 _value))
+           "_tmp->min = _value;")
+         (make-locative s)
+         v))))
   (define bounding-box-max
     (getter-with-setter
       (foreign-lambda* vector3 ((bounding-box _tmp)) "\nC_return(_tmp.max);")
-      (foreign-lambda*
-        void
-        ((bounding-box _tmp) (vector3 _value))
-        "_tmp.max = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer bounding-box) _tmp) (vector3 _value))
+           "_tmp->max = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type wave (struct ("Wave")))
   (define make-wave
@@ -1561,78 +1842,99 @@
        (unsigned-integer sampleSize)
        (unsigned-integer channels)
        ((c-pointer void) data))
-      "Wave _tmp = { 0 };_tmp.frameCount = frameCount;_tmp.sampleRate = sampleRate;_tmp.sampleSize = sampleSize;_tmp.channels = channels;_tmp.data = data;\nC_return(_tmp);"))
+      "Wave _tmpp = { 0 };\nWave * _tmp = &_tmpp;\n_tmp->frameCount = frameCount;_tmp->sampleRate = sampleRate;_tmp->sampleSize = sampleSize;_tmp->channels = channels;_tmp->data = data;\nC_return(_tmpp);"))
   (define wave-frame-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((wave _tmp))
         "\nC_return(_tmp.frameCount);")
-      (foreign-lambda*
-        void
-        ((wave _tmp) (unsigned-integer _value))
-        "_tmp.frameCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer wave) _tmp) (unsigned-integer _value))
+           "_tmp->frameCount = _value;")
+         (make-locative s)
+         v))))
   (define wave-sample-rate
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((wave _tmp))
         "\nC_return(_tmp.sampleRate);")
-      (foreign-lambda*
-        void
-        ((wave _tmp) (unsigned-integer _value))
-        "_tmp.sampleRate = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer wave) _tmp) (unsigned-integer _value))
+           "_tmp->sampleRate = _value;")
+         (make-locative s)
+         v))))
   (define wave-sample-size
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((wave _tmp))
         "\nC_return(_tmp.sampleSize);")
-      (foreign-lambda*
-        void
-        ((wave _tmp) (unsigned-integer _value))
-        "_tmp.sampleSize = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer wave) _tmp) (unsigned-integer _value))
+           "_tmp->sampleSize = _value;")
+         (make-locative s)
+         v))))
   (define wave-channels
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((wave _tmp))
         "\nC_return(_tmp.channels);")
-      (foreign-lambda*
-        void
-        ((wave _tmp) (unsigned-integer _value))
-        "_tmp.channels = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer wave) _tmp) (unsigned-integer _value))
+           "_tmp->channels = _value;")
+         (make-locative s)
+         v))))
   (define wave-data
     (getter-with-setter
       (foreign-lambda* (c-pointer void) ((wave _tmp)) "\nC_return(_tmp.data);")
-      (foreign-lambda*
-        void
-        ((wave _tmp) ((c-pointer void) _value))
-        "_tmp.data = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer wave) _tmp) ((c-pointer void) _value))
+           "_tmp->data = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type sound (struct ("Sound")))
   (define make-sound
     (foreign-lambda*
       sound
       ((audio-stream stream) (unsigned-integer frameCount))
-      "Sound _tmp = { 0 };_tmp.stream = stream;_tmp.frameCount = frameCount;\nC_return(_tmp);"))
+      "Sound _tmpp = { 0 };\nSound * _tmp = &_tmpp;\n_tmp->stream = stream;_tmp->frameCount = frameCount;\nC_return(_tmpp);"))
   (define sound-stream
     (getter-with-setter
       (foreign-lambda* audio-stream ((sound _tmp)) "\nC_return(_tmp.stream);")
-      (foreign-lambda*
-        void
-        ((sound _tmp) (audio-stream _value))
-        "_tmp.stream = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer sound) _tmp) (audio-stream _value))
+           "_tmp->stream = _value;")
+         (make-locative s)
+         v))))
   (define sound-frame-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((sound _tmp))
         "\nC_return(_tmp.frameCount);")
-      (foreign-lambda*
-        void
-        ((sound _tmp) (unsigned-integer _value))
-        "_tmp.frameCount = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer sound) _tmp) (unsigned-integer _value))
+           "_tmp->frameCount = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type music (struct ("Music")))
   (define make-music
@@ -1643,48 +1945,63 @@
        (bool looping)
        (integer ctxType)
        ((c-pointer void) ctxData))
-      "Music _tmp = { 0 };_tmp.stream = stream;_tmp.frameCount = frameCount;_tmp.looping = looping;_tmp.ctxType = ctxType;_tmp.ctxData = ctxData;\nC_return(_tmp);"))
+      "Music _tmpp = { 0 };\nMusic * _tmp = &_tmpp;\n_tmp->stream = stream;_tmp->frameCount = frameCount;_tmp->looping = looping;_tmp->ctxType = ctxType;_tmp->ctxData = ctxData;\nC_return(_tmpp);"))
   (define music-stream
     (getter-with-setter
       (foreign-lambda* audio-stream ((music _tmp)) "\nC_return(_tmp.stream);")
-      (foreign-lambda*
-        void
-        ((music _tmp) (audio-stream _value))
-        "_tmp.stream = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer music) _tmp) (audio-stream _value))
+           "_tmp->stream = _value;")
+         (make-locative s)
+         v))))
   (define music-frame-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((music _tmp))
         "\nC_return(_tmp.frameCount);")
-      (foreign-lambda*
-        void
-        ((music _tmp) (unsigned-integer _value))
-        "_tmp.frameCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer music) _tmp) (unsigned-integer _value))
+           "_tmp->frameCount = _value;")
+         (make-locative s)
+         v))))
   (define music-looping
     (getter-with-setter
       (foreign-lambda* bool ((music _tmp)) "\nC_return(_tmp.looping);")
-      (foreign-lambda*
-        void
-        ((music _tmp) (bool _value))
-        "_tmp.looping = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer music) _tmp) (bool _value))
+           "_tmp->looping = _value;")
+         (make-locative s)
+         v))))
   (define music-ctx-type
     (getter-with-setter
       (foreign-lambda* integer ((music _tmp)) "\nC_return(_tmp.ctxType);")
-      (foreign-lambda*
-        void
-        ((music _tmp) (integer _value))
-        "_tmp.ctxType = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer music) _tmp) (integer _value))
+           "_tmp->ctxType = _value;")
+         (make-locative s)
+         v))))
   (define music-ctx-data
     (getter-with-setter
       (foreign-lambda*
         (c-pointer void)
         ((music _tmp))
         "\nC_return(_tmp.ctxData);")
-      (foreign-lambda*
-        void
-        ((music _tmp) ((c-pointer void) _value))
-        "_tmp.ctxData = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer music) _tmp) ((c-pointer void) _value))
+           "_tmp->ctxData = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type vr-device-info (struct ("VrDeviceInfo")))
   (define make-vr-device-info
@@ -1699,97 +2016,124 @@
        (float interpupillaryDistance)
        (f32vector lensDistortionValues)
        (f32vector chromaAbCorrection))
-      "VrDeviceInfo _tmp = { 0 };_tmp.hResolution = hResolution;_tmp.vResolution = vResolution;_tmp.hScreenSize = hScreenSize;_tmp.vScreenSize = vScreenSize;_tmp.eyeToScreenDistance = eyeToScreenDistance;_tmp.lensSeparationDistance = lensSeparationDistance;_tmp.interpupillaryDistance = interpupillaryDistance;memcpy(_tmp.lensDistortionValues, lensDistortionValues, sizeof(_tmp.lensDistortionValues));memcpy(_tmp.chromaAbCorrection, chromaAbCorrection, sizeof(_tmp.chromaAbCorrection));\nC_return(_tmp);"))
+      "VrDeviceInfo _tmpp = { 0 };\nVrDeviceInfo * _tmp = &_tmpp;\n_tmp->hResolution = hResolution;_tmp->vResolution = vResolution;_tmp->hScreenSize = hScreenSize;_tmp->vScreenSize = vScreenSize;_tmp->eyeToScreenDistance = eyeToScreenDistance;_tmp->lensSeparationDistance = lensSeparationDistance;_tmp->interpupillaryDistance = interpupillaryDistance;memcpy(_tmp->lensDistortionValues, lensDistortionValues, sizeof(_tmp->lensDistortionValues));memcpy(_tmp->chromaAbCorrection, chromaAbCorrection, sizeof(_tmp->chromaAbCorrection));\nC_return(_tmpp);"))
   (define vr-device-info-h-resolution
     (getter-with-setter
       (foreign-lambda*
         integer
         ((vr-device-info _tmp))
         "\nC_return(_tmp.hResolution);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (integer _value))
-        "_tmp.hResolution = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (integer _value))
+           "_tmp->hResolution = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-v-resolution
     (getter-with-setter
       (foreign-lambda*
         integer
         ((vr-device-info _tmp))
         "\nC_return(_tmp.vResolution);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (integer _value))
-        "_tmp.vResolution = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (integer _value))
+           "_tmp->vResolution = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-h-screen-size
     (getter-with-setter
       (foreign-lambda*
         float
         ((vr-device-info _tmp))
         "\nC_return(_tmp.hScreenSize);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (float _value))
-        "_tmp.hScreenSize = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (float _value))
+           "_tmp->hScreenSize = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-v-screen-size
     (getter-with-setter
       (foreign-lambda*
         float
         ((vr-device-info _tmp))
         "\nC_return(_tmp.vScreenSize);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (float _value))
-        "_tmp.vScreenSize = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (float _value))
+           "_tmp->vScreenSize = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-eye-to-screen-distance
     (getter-with-setter
       (foreign-lambda*
         float
         ((vr-device-info _tmp))
         "\nC_return(_tmp.eyeToScreenDistance);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (float _value))
-        "_tmp.eyeToScreenDistance = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (float _value))
+           "_tmp->eyeToScreenDistance = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-lens-separation-distance
     (getter-with-setter
       (foreign-lambda*
         float
         ((vr-device-info _tmp))
         "\nC_return(_tmp.lensSeparationDistance);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (float _value))
-        "_tmp.lensSeparationDistance = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (float _value))
+           "_tmp->lensSeparationDistance = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-interpupillary-distance
     (getter-with-setter
       (foreign-lambda*
         float
         ((vr-device-info _tmp))
         "\nC_return(_tmp.interpupillaryDistance);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (float _value))
-        "_tmp.interpupillaryDistance = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (float _value))
+           "_tmp->interpupillaryDistance = _value;")
+         (make-locative s)
+         v))))
   (define vr-device-info-lens-distortion-values
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-device-info _tmp))
         "\nC_return(_tmp.lensDistortionValues);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (f32vector _value))
-        "memcpy(_tmp.lensDistortionValues, _value, sizeof(_tmp.lensDistortionValues));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (f32vector _value))
+           "memcpy(_tmp->lensDistortionValues, _value, sizeof(_tmp->lensDistortionValues));")
+         (make-locative s)
+         v))))
   (define vr-device-info-chroma-ab-correction
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-device-info _tmp))
         "\nC_return(_tmp.chromaAbCorrection);")
-      (foreign-lambda*
-        void
-        ((vr-device-info _tmp) (f32vector _value))
-        "memcpy(_tmp.chromaAbCorrection, _value, sizeof(_tmp.chromaAbCorrection));"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-device-info) _tmp) (f32vector _value))
+           "memcpy(_tmp->chromaAbCorrection, _value, sizeof(_tmp->chromaAbCorrection));")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type vr-stereo-config (struct ("VrStereoConfig")))
   (define make-vr-stereo-config
@@ -1803,151 +2147,193 @@
        (f32vector rightScreenCenter)
        (f32vector scale)
        (f32vector scaleIn))
-      "VrStereoConfig _tmp = { 0 };memcpy(_tmp.projection, projection, sizeof(_tmp.projection));memcpy(_tmp.viewOffset, viewOffset, sizeof(_tmp.viewOffset));memcpy(_tmp.leftLensCenter, leftLensCenter, sizeof(_tmp.leftLensCenter));memcpy(_tmp.rightLensCenter, rightLensCenter, sizeof(_tmp.rightLensCenter));memcpy(_tmp.leftScreenCenter, leftScreenCenter, sizeof(_tmp.leftScreenCenter));memcpy(_tmp.rightScreenCenter, rightScreenCenter, sizeof(_tmp.rightScreenCenter));memcpy(_tmp.scale, scale, sizeof(_tmp.scale));memcpy(_tmp.scaleIn, scaleIn, sizeof(_tmp.scaleIn));\nC_return(_tmp);"))
+      "VrStereoConfig _tmpp = { 0 };\nVrStereoConfig * _tmp = &_tmpp;\nmemcpy(_tmp->projection, projection, sizeof(_tmp->projection));memcpy(_tmp->viewOffset, viewOffset, sizeof(_tmp->viewOffset));memcpy(_tmp->leftLensCenter, leftLensCenter, sizeof(_tmp->leftLensCenter));memcpy(_tmp->rightLensCenter, rightLensCenter, sizeof(_tmp->rightLensCenter));memcpy(_tmp->leftScreenCenter, leftScreenCenter, sizeof(_tmp->leftScreenCenter));memcpy(_tmp->rightScreenCenter, rightScreenCenter, sizeof(_tmp->rightScreenCenter));memcpy(_tmp->scale, scale, sizeof(_tmp->scale));memcpy(_tmp->scaleIn, scaleIn, sizeof(_tmp->scaleIn));\nC_return(_tmpp);"))
   (define vr-stereo-config-projection
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Matrix")))
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.projection);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "memcpy(_tmp.projection, _value, sizeof(_tmp.projection));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp)
+            ((c-pointer (struct ("Matrix"))) _value))
+           "memcpy(_tmp->projection, _value, sizeof(_tmp->projection));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-view-offset
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("Matrix")))
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.viewOffset);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) ((c-pointer (struct ("Matrix"))) _value))
-        "memcpy(_tmp.viewOffset, _value, sizeof(_tmp.viewOffset));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp)
+            ((c-pointer (struct ("Matrix"))) _value))
+           "memcpy(_tmp->viewOffset, _value, sizeof(_tmp->viewOffset));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-left-lens-center
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.leftLensCenter);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.leftLensCenter, _value, sizeof(_tmp.leftLensCenter));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->leftLensCenter, _value, sizeof(_tmp->leftLensCenter));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-right-lens-center
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.rightLensCenter);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.rightLensCenter, _value, sizeof(_tmp.rightLensCenter));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->rightLensCenter, _value, sizeof(_tmp->rightLensCenter));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-left-screen-center
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.leftScreenCenter);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.leftScreenCenter, _value, sizeof(_tmp.leftScreenCenter));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->leftScreenCenter, _value, sizeof(_tmp->leftScreenCenter));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-right-screen-center
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.rightScreenCenter);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.rightScreenCenter, _value, sizeof(_tmp.rightScreenCenter));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->rightScreenCenter, _value, sizeof(_tmp->rightScreenCenter));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-scale
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.scale);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.scale, _value, sizeof(_tmp.scale));")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->scale, _value, sizeof(_tmp->scale));")
+         (make-locative s)
+         v))))
   (define vr-stereo-config-scale-in
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((vr-stereo-config _tmp))
         "\nC_return(_tmp.scaleIn);")
-      (foreign-lambda*
-        void
-        ((vr-stereo-config _tmp) (f32vector _value))
-        "memcpy(_tmp.scaleIn, _value, sizeof(_tmp.scaleIn));"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer vr-stereo-config) _tmp) (f32vector _value))
+           "memcpy(_tmp->scaleIn, _value, sizeof(_tmp->scaleIn));")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type file-path-list (struct ("FilePathList")))
   (define make-file-path-list
     (foreign-lambda*
       file-path-list
       ((unsigned-integer count) ((c-pointer (c-pointer char)) paths))
-      "FilePathList _tmp = { 0 };_tmp.count = count;_tmp.paths = paths;\nC_return(_tmp);"))
+      "FilePathList _tmpp = { 0 };\nFilePathList * _tmp = &_tmpp;\n_tmp->count = count;_tmp->paths = paths;\nC_return(_tmpp);"))
   (define file-path-list-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((file-path-list _tmp))
         "\nC_return(_tmp.count);")
-      (foreign-lambda*
-        void
-        ((file-path-list _tmp) (unsigned-integer _value))
-        "_tmp.count = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer file-path-list) _tmp) (unsigned-integer _value))
+           "_tmp->count = _value;")
+         (make-locative s)
+         v))))
   (define file-path-list-paths
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (c-pointer char))
         ((file-path-list _tmp))
         "\nC_return(_tmp.paths);")
-      (foreign-lambda*
-        void
-        ((file-path-list _tmp) ((c-pointer (c-pointer char)) _value))
-        "_tmp.paths = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer file-path-list) _tmp)
+            ((c-pointer (c-pointer char)) _value))
+           "_tmp->paths = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type automation-event (struct ("AutomationEvent")))
   (define make-automation-event
     (foreign-lambda*
       automation-event
       ((unsigned-integer frame) (unsigned-integer type) (s32vector params))
-      "AutomationEvent _tmp = { 0 };_tmp.frame = frame;_tmp.type = type;memcpy(_tmp.params, params, sizeof(_tmp.params));\nC_return(_tmp);"))
+      "AutomationEvent _tmpp = { 0 };\nAutomationEvent * _tmp = &_tmpp;\n_tmp->frame = frame;_tmp->type = type;memcpy(_tmp->params, params, sizeof(_tmp->params));\nC_return(_tmpp);"))
   (define automation-event-frame
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((automation-event _tmp))
         "\nC_return(_tmp.frame);")
-      (foreign-lambda*
-        void
-        ((automation-event _tmp) (unsigned-integer _value))
-        "_tmp.frame = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event) _tmp) (unsigned-integer _value))
+           "_tmp->frame = _value;")
+         (make-locative s)
+         v))))
   (define automation-event-type
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((automation-event _tmp))
         "\nC_return(_tmp.type);")
-      (foreign-lambda*
-        void
-        ((automation-event _tmp) (unsigned-integer _value))
-        "_tmp.type = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event) _tmp) (unsigned-integer _value))
+           "_tmp->type = _value;")
+         (make-locative s)
+         v))))
   (define automation-event-params
     (getter-with-setter
       (foreign-lambda*
         (c-pointer integer)
         ((automation-event _tmp))
         "\nC_return(_tmp.params);")
-      (foreign-lambda*
-        void
-        ((automation-event _tmp) (s32vector _value))
-        "memcpy(_tmp.params, _value, sizeof(_tmp.params));"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event) _tmp) (s32vector _value))
+           "memcpy(_tmp->params, _value, sizeof(_tmp->params));")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type automation-event-list (struct ("AutomationEventList")))
   (define make-automation-event-list
@@ -1956,38 +2342,47 @@
       ((unsigned-integer capacity)
        (unsigned-integer count)
        ((c-pointer (struct ("AutomationEvent"))) events))
-      "AutomationEventList _tmp = { 0 };_tmp.capacity = capacity;_tmp.count = count;_tmp.events = events;\nC_return(_tmp);"))
+      "AutomationEventList _tmpp = { 0 };\nAutomationEventList * _tmp = &_tmpp;\n_tmp->capacity = capacity;_tmp->count = count;_tmp->events = events;\nC_return(_tmpp);"))
   (define automation-event-list-capacity
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((automation-event-list _tmp))
         "\nC_return(_tmp.capacity);")
-      (foreign-lambda*
-        void
-        ((automation-event-list _tmp) (unsigned-integer _value))
-        "_tmp.capacity = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event-list) _tmp) (unsigned-integer _value))
+           "_tmp->capacity = _value;")
+         (make-locative s)
+         v))))
   (define automation-event-list-count
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((automation-event-list _tmp))
         "\nC_return(_tmp.count);")
-      (foreign-lambda*
-        void
-        ((automation-event-list _tmp) (unsigned-integer _value))
-        "_tmp.count = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event-list) _tmp) (unsigned-integer _value))
+           "_tmp->count = _value;")
+         (make-locative s)
+         v))))
   (define automation-event-list-events
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("AutomationEvent")))
         ((automation-event-list _tmp))
         "\nC_return(_tmp.events);")
-      (foreign-lambda*
-        void
-        ((automation-event-list _tmp)
-         ((c-pointer (struct ("AutomationEvent"))) _value))
-        "_tmp.events = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer automation-event-list) _tmp)
+            ((c-pointer (struct ("AutomationEvent"))) _value))
+           "_tmp->events = _value;")
+         (make-locative s)
+         v)))))
 (define init-window
   (foreign-lambda void "InitWindow" integer integer c-string))
 (define close-window (foreign-lambda void "CloseWindow"))

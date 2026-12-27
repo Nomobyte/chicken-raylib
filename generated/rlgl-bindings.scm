@@ -219,87 +219,112 @@
        (u32vector indices)
        (unsigned-integer vaoId)
        (u32vector vboId))
-      "rlVertexBuffer _tmp = { 0 };_tmp.elementCount = elementCount;_tmp.vertices = vertices;_tmp.texcoords = texcoords;_tmp.normals = normals;_tmp.colors = colors;_tmp.indices = indices;_tmp.vaoId = vaoId;memcpy(_tmp.vboId, vboId, sizeof(_tmp.vboId));\nC_return(_tmp);"))
+      "rlVertexBuffer _tmpp = { 0 };\nrlVertexBuffer * _tmp = &_tmpp;\n_tmp->elementCount = elementCount;_tmp->vertices = vertices;_tmp->texcoords = texcoords;_tmp->normals = normals;_tmp->colors = colors;_tmp->indices = indices;_tmp->vaoId = vaoId;memcpy(_tmp->vboId, vboId, sizeof(_tmp->vboId));\nC_return(_tmpp);"))
   (define rl-vertex-buffer-element-count
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.elementCount);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (integer _value))
-        "_tmp.elementCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (integer _value))
+           "_tmp->elementCount = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-vertices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.vertices);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (f32vector _value))
-        "_tmp.vertices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (f32vector _value))
+           "_tmp->vertices = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-texcoords
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.texcoords);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (f32vector _value))
-        "_tmp.texcoords = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (f32vector _value))
+           "_tmp->texcoords = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-normals
     (getter-with-setter
       (foreign-lambda*
         (c-pointer float)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.normals);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (f32vector _value))
-        "_tmp.normals = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (f32vector _value))
+           "_tmp->normals = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-colors
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-char)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.colors);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) ((c-pointer unsigned-char) _value))
-        "_tmp.colors = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp)
+            ((c-pointer unsigned-char) _value))
+           "_tmp->colors = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-indices
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-integer)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.indices);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (u32vector _value))
-        "_tmp.indices = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (u32vector _value))
+           "_tmp->indices = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-vao-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.vaoId);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (unsigned-integer _value))
-        "_tmp.vaoId = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (unsigned-integer _value))
+           "_tmp->vaoId = _value;")
+         (make-locative s)
+         v))))
   (define rl-vertex-buffer-vbo-id
     (getter-with-setter
       (foreign-lambda*
         (c-pointer unsigned-integer)
         ((rl-vertex-buffer _tmp))
         "\nC_return(_tmp.vboId);")
-      (foreign-lambda*
-        void
-        ((rl-vertex-buffer _tmp) (u32vector _value))
-        "memcpy(_tmp.vboId, _value, sizeof(_tmp.vboId));"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-vertex-buffer) _tmp) (u32vector _value))
+           "memcpy(_tmp->vboId, _value, sizeof(_tmp->vboId));")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type rl-draw-call (struct ("rlDrawCall")))
   (define make-rl-draw-call
@@ -309,44 +334,56 @@
        (integer vertexCount)
        (integer vertexAlignment)
        (unsigned-integer textureId))
-      "rlDrawCall _tmp = { 0 };_tmp.mode = mode;_tmp.vertexCount = vertexCount;_tmp.vertexAlignment = vertexAlignment;_tmp.textureId = textureId;\nC_return(_tmp);"))
+      "rlDrawCall _tmpp = { 0 };\nrlDrawCall * _tmp = &_tmpp;\n_tmp->mode = mode;_tmp->vertexCount = vertexCount;_tmp->vertexAlignment = vertexAlignment;_tmp->textureId = textureId;\nC_return(_tmpp);"))
   (define rl-draw-call-mode
     (getter-with-setter
       (foreign-lambda* integer ((rl-draw-call _tmp)) "\nC_return(_tmp.mode);")
-      (foreign-lambda*
-        void
-        ((rl-draw-call _tmp) (integer _value))
-        "_tmp.mode = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-draw-call) _tmp) (integer _value))
+           "_tmp->mode = _value;")
+         (make-locative s)
+         v))))
   (define rl-draw-call-vertex-count
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-draw-call _tmp))
         "\nC_return(_tmp.vertexCount);")
-      (foreign-lambda*
-        void
-        ((rl-draw-call _tmp) (integer _value))
-        "_tmp.vertexCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-draw-call) _tmp) (integer _value))
+           "_tmp->vertexCount = _value;")
+         (make-locative s)
+         v))))
   (define rl-draw-call-vertex-alignment
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-draw-call _tmp))
         "\nC_return(_tmp.vertexAlignment);")
-      (foreign-lambda*
-        void
-        ((rl-draw-call _tmp) (integer _value))
-        "_tmp.vertexAlignment = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-draw-call) _tmp) (integer _value))
+           "_tmp->vertexAlignment = _value;")
+         (make-locative s)
+         v))))
   (define rl-draw-call-texture-id
     (getter-with-setter
       (foreign-lambda*
         unsigned-integer
         ((rl-draw-call _tmp))
         "\nC_return(_tmp.textureId);")
-      (foreign-lambda*
-        void
-        ((rl-draw-call _tmp) (unsigned-integer _value))
-        "_tmp.textureId = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-draw-call) _tmp) (unsigned-integer _value))
+           "_tmp->textureId = _value;")
+         (make-locative s)
+         v)))))
 (begin
   (define-foreign-type rl-render-batch (struct ("rlRenderBatch")))
   (define make-rl-render-batch
@@ -358,68 +395,87 @@
        ((c-pointer (struct ("rlDrawCall"))) draws)
        (integer drawCounter)
        (float currentDepth))
-      "rlRenderBatch _tmp = { 0 };_tmp.bufferCount = bufferCount;_tmp.currentBuffer = currentBuffer;_tmp.vertexBuffer = vertexBuffer;_tmp.draws = draws;_tmp.drawCounter = drawCounter;_tmp.currentDepth = currentDepth;\nC_return(_tmp);"))
+      "rlRenderBatch _tmpp = { 0 };\nrlRenderBatch * _tmp = &_tmpp;\n_tmp->bufferCount = bufferCount;_tmp->currentBuffer = currentBuffer;_tmp->vertexBuffer = vertexBuffer;_tmp->draws = draws;_tmp->drawCounter = drawCounter;_tmp->currentDepth = currentDepth;\nC_return(_tmpp);"))
   (define rl-render-batch-buffer-count
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.bufferCount);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp) (integer _value))
-        "_tmp.bufferCount = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp) (integer _value))
+           "_tmp->bufferCount = _value;")
+         (make-locative s)
+         v))))
   (define rl-render-batch-current-buffer
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.currentBuffer);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp) (integer _value))
-        "_tmp.currentBuffer = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp) (integer _value))
+           "_tmp->currentBuffer = _value;")
+         (make-locative s)
+         v))))
   (define rl-render-batch-vertex-buffer
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("rlVertexBuffer")))
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.vertexBuffer);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp)
-         ((c-pointer (struct ("rlVertexBuffer"))) _value))
-        "_tmp.vertexBuffer = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp)
+            ((c-pointer (struct ("rlVertexBuffer"))) _value))
+           "_tmp->vertexBuffer = _value;")
+         (make-locative s)
+         v))))
   (define rl-render-batch-draws
     (getter-with-setter
       (foreign-lambda*
         (c-pointer (struct ("rlDrawCall")))
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.draws);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp) ((c-pointer (struct ("rlDrawCall"))) _value))
-        "_tmp.draws = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp)
+            ((c-pointer (struct ("rlDrawCall"))) _value))
+           "_tmp->draws = _value;")
+         (make-locative s)
+         v))))
   (define rl-render-batch-draw-counter
     (getter-with-setter
       (foreign-lambda*
         integer
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.drawCounter);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp) (integer _value))
-        "_tmp.drawCounter = _value;")))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp) (integer _value))
+           "_tmp->drawCounter = _value;")
+         (make-locative s)
+         v))))
   (define rl-render-batch-current-depth
     (getter-with-setter
       (foreign-lambda*
         float
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.currentDepth);")
-      (foreign-lambda*
-        void
-        ((rl-render-batch _tmp) (float _value))
-        "_tmp.currentDepth = _value;"))))
+      (lambda (s v)
+        ((foreign-lambda*
+           void
+           (((c-pointer rl-render-batch) _tmp) (float _value))
+           "_tmp->currentDepth = _value;")
+         (make-locative s)
+         v)))))
 (define rl-matrix-mode (foreign-lambda void "rlMatrixMode" integer))
 (define rl-push-matrix (foreign-lambda void "rlPushMatrix"))
 (define rl-pop-matrix (foreign-lambda void "rlPopMatrix"))

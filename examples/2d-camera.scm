@@ -1,9 +1,12 @@
 (import raylib)
 
-(import (chicken random))
+(import chicken.random)
 (import srfi-1)
 (import srfi-4)
 (import miscmacros)
+(import chicken.gc)
+
+(set-gc-report! #t)
 
 ; some helper functions
 (define (vec-x v) (f32vector-ref v 0))
@@ -89,31 +92,31 @@
   ; Update
   ; --------------------------------------------------------------------------------------
   ; Player movement
-  ;(when (is-key-down KEY_RIGHT)
-  ;  (modify! player (cut rect-add-vec2 <> #f32(2 0))))
-  ;(when (is-key-down KEY_LEFT)
-  ;  (modify! player (cut rect-add-vec2 <> #f32(-2 0))))
+  (when (is-key-down KEY_RIGHT)
+    (modify! player (cut rect-add-vec2 <> #f32(2 0))))
+  (when (is-key-down KEY_LEFT)
+    (modify! player (cut rect-add-vec2 <> #f32(-2 0))))
 
-  ;; Camera target follows player
-  ;(set! (camera-2d-target camera) (f32vector (+ 20 (vec-x player)) (+ 20 (vec-y player))))
+  ; Camera target follows player
+  (set! (camera-2d-target camera) (f32vector (+ 20 (vec-x player)) (+ 20 (vec-y player))))
 
-  ;; Camera rotation controls
-  ;(when (is-key-down KEY_A)
-  ;  (modify! (camera-2d-rotation camera) sub1))
-  ;(when (is-key-down KEY_S)
-  ;  (modify! (camera-2d-rotation camera) add1))
+  ; Camera rotation controls
+  (when (is-key-down KEY_A)
+    (modify! (camera-2d-rotation camera) sub1))
+  (when (is-key-down KEY_S)
+    (modify! (camera-2d-rotation camera) add1))
 
-  ;; Limit camera rotation to 80 degrees (-40 to 40)
-  ;(modify! (camera-2d-rotation camera) (cut clamp <> -40 40))
+  ; Limit camera rotation to 80 degrees (-40 to 40)
+  (modify! (camera-2d-rotation camera) (cut clamp <> -40 40))
 
-  ;; Camera zoom controls
-  ;; Uses log scaling to provide consistent zoom speed
-  ;(modify! (camera-2d-zoom camera) (lambda (z) (exp (+ (log z) (* (get-mouse-wheel-move) 0.1)))))
+  ; Camera zoom controls
+  ; Uses log scaling to provide consistent zoom speed
+  (modify! (camera-2d-zoom camera) (lambda (z) (exp (+ (log z) (* (get-mouse-wheel-move) 0.1)))))
 
-  ;; Camera reset (zoom and rotation)
-  ;(when (is-key-pressed KEY_R)
-  ;  (set! (camera-2d-rotation camera) 0)
-  ;  (set! (camera-2d-zoom camera) 1))
+  ; Camera reset (zoom and rotation)
+  (when (is-key-pressed KEY_R)
+    (set! (camera-2d-rotation camera) 0)
+    (set! (camera-2d-zoom camera) 1))
 
   ; Draw
   ; --------------------------------------------------------------------------------------
