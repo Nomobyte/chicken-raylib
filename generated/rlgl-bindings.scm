@@ -229,8 +229,8 @@
       rl-render-batch
       ((integer bufferCount)
        (integer currentBuffer)
-       ((c-pointer (struct ("VertexBuffer"))) vertexBuffer)
-       ((c-pointer (struct ("DrawCall"))) draws)
+       ((c-pointer (struct ("rlVertexBuffer"))) vertexBuffer)
+       ((c-pointer (struct ("rlDrawCall"))) draws)
        (integer drawCounter)
        (float currentDepth))
       "rlRenderBatch _tmp = { 0 };_tmp.bufferCount = bufferCount;_tmp.currentBuffer = currentBuffer;_tmp.vertexBuffer = vertexBuffer;_tmp.draws = draws;_tmp.drawCounter = drawCounter;_tmp.currentDepth = currentDepth;\nC_return(_tmp);"))
@@ -257,22 +257,23 @@
   (define rl-render-batch-vertex-buffer
     (getter-with-setter
       (foreign-lambda*
-        (c-pointer (struct ("VertexBuffer")))
+        (c-pointer (struct ("rlVertexBuffer")))
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.vertexBuffer);")
       (foreign-lambda*
         void
-        ((rl-render-batch _tmp) ((c-pointer (struct ("VertexBuffer"))) _value))
+        ((rl-render-batch _tmp)
+         ((c-pointer (struct ("rlVertexBuffer"))) _value))
         "_tmp.vertexBuffer = _value;")))
   (define rl-render-batch-draws
     (getter-with-setter
       (foreign-lambda*
-        (c-pointer (struct ("DrawCall")))
+        (c-pointer (struct ("rlDrawCall")))
         ((rl-render-batch _tmp))
         "\nC_return(_tmp.draws);")
       (foreign-lambda*
         void
-        ((rl-render-batch _tmp) ((c-pointer (struct ("DrawCall"))) _value))
+        ((rl-render-batch _tmp) ((c-pointer (struct ("rlDrawCall"))) _value))
         "_tmp.draws = _value;")))
   (define rl-render-batch-draw-counter
     (getter-with-setter
@@ -469,12 +470,12 @@
   (foreign-lambda
     void
     "rlDrawRenderBatch"
-    (c-pointer (struct ("RenderBatch")))))
+    (c-pointer (struct ("rlRenderBatch")))))
 (define rl-set-render-batch-active
   (foreign-lambda
     void
     "rlSetRenderBatchActive"
-    (c-pointer (struct ("RenderBatch")))))
+    (c-pointer (struct ("rlRenderBatch")))))
 (define rl-draw-render-batch-active
   (foreign-lambda void "rlDrawRenderBatchActive"))
 (define rl-check-render-batch-limit

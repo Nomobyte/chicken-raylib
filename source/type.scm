@@ -87,8 +87,9 @@
   (define struct-type
     (comparse:lift
       ;; e.g. outputs (struct (Vector2)), using typedef notation
+      ;; specifically handles "rl" prefix
       (o (cut list 'struct <>) list)
-      (comparse:char-seq-match "[A-Z][a-zA-Z0-9]*")))
+      (comparse:char-seq-match "([A-Z]|rl)[a-zA-Z0-9]*")))
   (define base-type (comparse:any-of primitive-type struct-type))
   (define compound-type
     (comparse:lift
