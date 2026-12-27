@@ -61,10 +61,10 @@
       (define index (list-index (cut eq? transformed-name <>) transformed-names))
       `(define ,(struct-accessor-name transformed-name)
          (getter-with-setter
-           (lambda (,scheme-name)
-             (,(vector-type-ref vector-type) ,scheme-name ,index))
-           (lambda (,scheme-name ,transformed-name)
-             (,(vector-type-set vector-type) ,scheme-name ,index ,transformed-name)))))
+           (lambda (vec)
+             (,(vector-type-ref vector-type) vec ,index))
+           (lambda (vec ,transformed-name)
+             (,(vector-type-set vector-type) vec ,index ,transformed-name)))))
     (define struct-accessors
       (map struct-accessor transformed-names))
 
@@ -118,6 +118,15 @@
   `(define-foreign-type ,(transform-struct-name c-name)
      ,(transform-type c-type)))
 
+(define (transform-enum e)
+  (define value-list (cdr (assq 'values e)))
+  (define (transform-value v)
+    (define c-name (second (assq 'name v)))
+    (define value (second (assq 'value v)))
+    `(define ,(string->symbol c-name) ,value))
+  `(begin
+     ,@(map transform-value value-list)))
+
 
 ;;; Specification
 
@@ -136,6 +145,7 @@
 (define functions (specification-listing specification 'functions))
 (define structs (specification-listing specification 'structs))
 (define aliases (specification-listing specification 'aliases))
+(define enums (specification-listing specification 'enums))
 
 (define blacklist
   '("TextFormat"
@@ -156,6 +166,7 @@
 (define blacklisted?
   (o (cut member <> blacklist) second (cut assq 'name <>)))
 
+(for-each (o pp transform-enum) (remove blacklisted? enums))
 (for-each (o pp transform-alias) (remove blacklisted? aliases))
 (for-each (o pp transform-struct) (remove blacklisted? structs))
 (for-each (o pp transform-function) (remove blacklisted? functions))

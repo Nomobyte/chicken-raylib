@@ -1,4 +1,129 @@
 (begin
+  (define RL_OPENGL_SOFTWARE 0)
+  (define RL_OPENGL_11 1)
+  (define RL_OPENGL_21 2)
+  (define RL_OPENGL_33 3)
+  (define RL_OPENGL_43 4)
+  (define RL_OPENGL_ES_20 5)
+  (define RL_OPENGL_ES_30 6))
+(begin
+  (define RL_LOG_ALL 0)
+  (define RL_LOG_TRACE 1)
+  (define RL_LOG_DEBUG 2)
+  (define RL_LOG_INFO 3)
+  (define RL_LOG_WARNING 4)
+  (define RL_LOG_ERROR 5)
+  (define RL_LOG_FATAL 6)
+  (define RL_LOG_NONE 7))
+(begin
+  (define RL_PIXELFORMAT_UNCOMPRESSED_GRAYSCALE 1)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_GRAY_ALPHA 2)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R5G6B5 3)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8 4)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R5G5B5A1 5)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R4G4B4A4 6)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R8G8B8A8 7)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R32 8)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R32G32B32 9)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R32G32B32A32 10)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R16 11)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R16G16B16 12)
+  (define RL_PIXELFORMAT_UNCOMPRESSED_R16G16B16A16 13)
+  (define RL_PIXELFORMAT_COMPRESSED_DXT1_RGB 14)
+  (define RL_PIXELFORMAT_COMPRESSED_DXT1_RGBA 15)
+  (define RL_PIXELFORMAT_COMPRESSED_DXT3_RGBA 16)
+  (define RL_PIXELFORMAT_COMPRESSED_DXT5_RGBA 17)
+  (define RL_PIXELFORMAT_COMPRESSED_ETC1_RGB 18)
+  (define RL_PIXELFORMAT_COMPRESSED_ETC2_RGB 19)
+  (define RL_PIXELFORMAT_COMPRESSED_ETC2_EAC_RGBA 20)
+  (define RL_PIXELFORMAT_COMPRESSED_PVRT_RGB 21)
+  (define RL_PIXELFORMAT_COMPRESSED_PVRT_RGBA 22)
+  (define RL_PIXELFORMAT_COMPRESSED_ASTC_4x4_RGBA 23)
+  (define RL_PIXELFORMAT_COMPRESSED_ASTC_8x8_RGBA 24))
+(begin
+  (define RL_TEXTURE_FILTER_POINT 0)
+  (define RL_TEXTURE_FILTER_BILINEAR 1)
+  (define RL_TEXTURE_FILTER_TRILINEAR 2)
+  (define RL_TEXTURE_FILTER_ANISOTROPIC_4X 3)
+  (define RL_TEXTURE_FILTER_ANISOTROPIC_8X 4)
+  (define RL_TEXTURE_FILTER_ANISOTROPIC_16X 5))
+(begin
+  (define RL_BLEND_ALPHA 0)
+  (define RL_BLEND_ADDITIVE 1)
+  (define RL_BLEND_MULTIPLIED 2)
+  (define RL_BLEND_ADD_COLORS 3)
+  (define RL_BLEND_SUBTRACT_COLORS 4)
+  (define RL_BLEND_ALPHA_PREMULTIPLY 5)
+  (define RL_BLEND_CUSTOM 6)
+  (define RL_BLEND_CUSTOM_SEPARATE 7))
+(begin
+  (define RL_SHADER_LOC_VERTEX_POSITION 0)
+  (define RL_SHADER_LOC_VERTEX_TEXCOORD01 1)
+  (define RL_SHADER_LOC_VERTEX_TEXCOORD02 2)
+  (define RL_SHADER_LOC_VERTEX_NORMAL 3)
+  (define RL_SHADER_LOC_VERTEX_TANGENT 4)
+  (define RL_SHADER_LOC_VERTEX_COLOR 5)
+  (define RL_SHADER_LOC_MATRIX_MVP 6)
+  (define RL_SHADER_LOC_MATRIX_VIEW 7)
+  (define RL_SHADER_LOC_MATRIX_PROJECTION 8)
+  (define RL_SHADER_LOC_MATRIX_MODEL 9)
+  (define RL_SHADER_LOC_MATRIX_NORMAL 10)
+  (define RL_SHADER_LOC_VECTOR_VIEW 11)
+  (define RL_SHADER_LOC_COLOR_DIFFUSE 12)
+  (define RL_SHADER_LOC_COLOR_SPECULAR 13)
+  (define RL_SHADER_LOC_COLOR_AMBIENT 14)
+  (define RL_SHADER_LOC_MAP_ALBEDO 15)
+  (define RL_SHADER_LOC_MAP_METALNESS 16)
+  (define RL_SHADER_LOC_MAP_NORMAL 17)
+  (define RL_SHADER_LOC_MAP_ROUGHNESS 18)
+  (define RL_SHADER_LOC_MAP_OCCLUSION 19)
+  (define RL_SHADER_LOC_MAP_EMISSION 20)
+  (define RL_SHADER_LOC_MAP_HEIGHT 21)
+  (define RL_SHADER_LOC_MAP_CUBEMAP 22)
+  (define RL_SHADER_LOC_MAP_IRRADIANCE 23)
+  (define RL_SHADER_LOC_MAP_PREFILTER 24)
+  (define RL_SHADER_LOC_MAP_BRDF 25))
+(begin
+  (define RL_SHADER_UNIFORM_FLOAT 0)
+  (define RL_SHADER_UNIFORM_VEC2 1)
+  (define RL_SHADER_UNIFORM_VEC3 2)
+  (define RL_SHADER_UNIFORM_VEC4 3)
+  (define RL_SHADER_UNIFORM_INT 4)
+  (define RL_SHADER_UNIFORM_IVEC2 5)
+  (define RL_SHADER_UNIFORM_IVEC3 6)
+  (define RL_SHADER_UNIFORM_IVEC4 7)
+  (define RL_SHADER_UNIFORM_UINT 8)
+  (define RL_SHADER_UNIFORM_UIVEC2 9)
+  (define RL_SHADER_UNIFORM_UIVEC3 10)
+  (define RL_SHADER_UNIFORM_UIVEC4 11)
+  (define RL_SHADER_UNIFORM_SAMPLER2D 12))
+(begin
+  (define RL_SHADER_ATTRIB_FLOAT 0)
+  (define RL_SHADER_ATTRIB_VEC2 1)
+  (define RL_SHADER_ATTRIB_VEC3 2)
+  (define RL_SHADER_ATTRIB_VEC4 3))
+(begin
+  (define RL_ATTACHMENT_COLOR_CHANNEL0 0)
+  (define RL_ATTACHMENT_COLOR_CHANNEL1 1)
+  (define RL_ATTACHMENT_COLOR_CHANNEL2 2)
+  (define RL_ATTACHMENT_COLOR_CHANNEL3 3)
+  (define RL_ATTACHMENT_COLOR_CHANNEL4 4)
+  (define RL_ATTACHMENT_COLOR_CHANNEL5 5)
+  (define RL_ATTACHMENT_COLOR_CHANNEL6 6)
+  (define RL_ATTACHMENT_COLOR_CHANNEL7 7)
+  (define RL_ATTACHMENT_DEPTH 100)
+  (define RL_ATTACHMENT_STENCIL 200))
+(begin
+  (define RL_ATTACHMENT_CUBEMAP_POSITIVE_X 0)
+  (define RL_ATTACHMENT_CUBEMAP_NEGATIVE_X 1)
+  (define RL_ATTACHMENT_CUBEMAP_POSITIVE_Y 2)
+  (define RL_ATTACHMENT_CUBEMAP_NEGATIVE_Y 3)
+  (define RL_ATTACHMENT_CUBEMAP_POSITIVE_Z 4)
+  (define RL_ATTACHMENT_CUBEMAP_NEGATIVE_Z 5)
+  (define RL_ATTACHMENT_TEXTURE2D 100)
+  (define RL_ATTACHMENT_RENDERBUFFER 200))
+(begin (define RL_CULL_FACE_FRONT 0) (define RL_CULL_FACE_BACK 1))
+(begin
   (define-foreign-type
     matrix
     (struct ("Matrix"))
@@ -19,68 +144,68 @@
     (f32vector m0 m4 m8 m12 m1 m5 m9 m13 m2 m6 m10 m14 m3 m7 m11 m15))
   (define matrix-m0
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 0))
-      (lambda (matrix m0) (f32vector-set! matrix 0 m0))))
+      (lambda (vec) (f32vector-ref vec 0))
+      (lambda (vec m0) (f32vector-set! vec 0 m0))))
   (define matrix-m4
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 1))
-      (lambda (matrix m4) (f32vector-set! matrix 1 m4))))
+      (lambda (vec) (f32vector-ref vec 1))
+      (lambda (vec m4) (f32vector-set! vec 1 m4))))
   (define matrix-m8
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 2))
-      (lambda (matrix m8) (f32vector-set! matrix 2 m8))))
+      (lambda (vec) (f32vector-ref vec 2))
+      (lambda (vec m8) (f32vector-set! vec 2 m8))))
   (define matrix-m12
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 3))
-      (lambda (matrix m12) (f32vector-set! matrix 3 m12))))
+      (lambda (vec) (f32vector-ref vec 3))
+      (lambda (vec m12) (f32vector-set! vec 3 m12))))
   (define matrix-m1
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 4))
-      (lambda (matrix m1) (f32vector-set! matrix 4 m1))))
+      (lambda (vec) (f32vector-ref vec 4))
+      (lambda (vec m1) (f32vector-set! vec 4 m1))))
   (define matrix-m5
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 5))
-      (lambda (matrix m5) (f32vector-set! matrix 5 m5))))
+      (lambda (vec) (f32vector-ref vec 5))
+      (lambda (vec m5) (f32vector-set! vec 5 m5))))
   (define matrix-m9
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 6))
-      (lambda (matrix m9) (f32vector-set! matrix 6 m9))))
+      (lambda (vec) (f32vector-ref vec 6))
+      (lambda (vec m9) (f32vector-set! vec 6 m9))))
   (define matrix-m13
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 7))
-      (lambda (matrix m13) (f32vector-set! matrix 7 m13))))
+      (lambda (vec) (f32vector-ref vec 7))
+      (lambda (vec m13) (f32vector-set! vec 7 m13))))
   (define matrix-m2
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 8))
-      (lambda (matrix m2) (f32vector-set! matrix 8 m2))))
+      (lambda (vec) (f32vector-ref vec 8))
+      (lambda (vec m2) (f32vector-set! vec 8 m2))))
   (define matrix-m6
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 9))
-      (lambda (matrix m6) (f32vector-set! matrix 9 m6))))
+      (lambda (vec) (f32vector-ref vec 9))
+      (lambda (vec m6) (f32vector-set! vec 9 m6))))
   (define matrix-m10
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 10))
-      (lambda (matrix m10) (f32vector-set! matrix 10 m10))))
+      (lambda (vec) (f32vector-ref vec 10))
+      (lambda (vec m10) (f32vector-set! vec 10 m10))))
   (define matrix-m14
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 11))
-      (lambda (matrix m14) (f32vector-set! matrix 11 m14))))
+      (lambda (vec) (f32vector-ref vec 11))
+      (lambda (vec m14) (f32vector-set! vec 11 m14))))
   (define matrix-m3
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 12))
-      (lambda (matrix m3) (f32vector-set! matrix 12 m3))))
+      (lambda (vec) (f32vector-ref vec 12))
+      (lambda (vec m3) (f32vector-set! vec 12 m3))))
   (define matrix-m7
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 13))
-      (lambda (matrix m7) (f32vector-set! matrix 13 m7))))
+      (lambda (vec) (f32vector-ref vec 13))
+      (lambda (vec m7) (f32vector-set! vec 13 m7))))
   (define matrix-m11
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 14))
-      (lambda (matrix m11) (f32vector-set! matrix 14 m11))))
+      (lambda (vec) (f32vector-ref vec 14))
+      (lambda (vec m11) (f32vector-set! vec 14 m11))))
   (define matrix-m15
     (getter-with-setter
-      (lambda (matrix) (f32vector-ref matrix 15))
-      (lambda (matrix m15) (f32vector-set! matrix 15 m15)))))
+      (lambda (vec) (f32vector-ref vec 15))
+      (lambda (vec m15) (f32vector-set! vec 15 m15)))))
 (begin
   (define-foreign-type rl-vertex-buffer (struct ("rlVertexBuffer")))
   (define make-rl-vertex-buffer
