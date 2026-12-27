@@ -74,6 +74,7 @@
       ("unsigned int64_t" unsigned-integer64)
       ("unsigned long" unsigned-long)
       ("bool" bool)
+      ("Bool" bool)
       ("float" float)
       ("double complex" complex)
       ("double" double)

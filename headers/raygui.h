@@ -295,11 +295,11 @@
 *
 *           - Vector2 GetMousePosition(void);
 *           - float GetMouseWheelMove(void);
-*           - bool IsMouseButtonDown(int button);
-*           - bool IsMouseButtonPressed(int button);
-*           - bool IsMouseButtonReleased(int button);
-*           - bool IsKeyDown(int key);
-*           - bool IsKeyPressed(int key);
+*           - Bool IsMouseButtonDown(int button);
+*           - Bool IsMouseButtonPressed(int button);
+*           - Bool IsMouseButtonReleased(int button);
+*           - Bool IsKeyDown(int key);
+*           - Bool IsKeyPressed(int key);
 *           - int GetCharPressed(void);         // -- GuiTextBox(), GuiValueBox()
 *
 *           - void DrawRectangle(int x, int y, int width, int height, Color color); // -- GuiDrawRectangle()
@@ -447,6 +447,9 @@
     #define GUI_KEY_PRESSED(key)    0
     #define GUI_INPUT_KEY           0
 #endif
+
+// NOTE: CHICKEN bind doesn't like gcc Bool for pointers
+typedef int Bool;
 
 //----------------------------------------------------------------------------------
 // Types and Structures Definition
@@ -786,7 +789,7 @@ RAYGUIAPI void GuiEnable(void);                                 // Enable gui co
 RAYGUIAPI void GuiDisable(void);                                // Disable gui controls (global state)
 RAYGUIAPI void GuiLock(void);                                   // Lock gui controls (global state)
 RAYGUIAPI void GuiUnlock(void);                                 // Unlock gui controls (global state)
-RAYGUIAPI bool GuiIsLocked(void);                               // Check if gui is locked (global state)
+RAYGUIAPI Bool GuiIsLocked(void);                               // Check if gui is locked (global state)
 RAYGUIAPI void GuiSetAlpha(float alpha);                        // Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f
 RAYGUIAPI void GuiSetState(int state);                          // Set gui state (global state)
 RAYGUIAPI int GuiGetState(void);                                // Get gui state (global state)
@@ -814,8 +817,8 @@ RAYGUIAPI const char *GuiIconText(int iconId, const char *text); // Get text wit
 #if !defined(RAYGUI_NO_ICONS)
 RAYGUIAPI void GuiSetIconScale(int scale);                      // Set default icon drawing size
 RAYGUIAPI unsigned int *GuiGetIcons(void);                      // Get raygui icons data pointer
-RAYGUIAPI char **GuiLoadIcons(const char *fileName, bool loadIconsName); // Load raygui icons file (.rgi) into internal icons data
-RAYGUIAPI char **GuiLoadIconsFromMemory(const unsigned char *fileData, int dataSize, bool loadIconsName); // Load raygui icons file (.rgi) from memory into internal icons data
+RAYGUIAPI char **GuiLoadIcons(const char *fileName, Bool loadIconsName); // Load raygui icons file (.rgi) into internal icons data
+RAYGUIAPI char **GuiLoadIconsFromMemory(const unsigned char *fileData, int dataSize, Bool loadIconsName); // Load raygui icons file (.rgi) from memory into internal icons data
 RAYGUIAPI void GuiDrawIcon(int iconId, int posX, int posY, int pixelSize, Color color); // Draw icon using pixel size at specified position
 #endif
 
@@ -835,17 +838,17 @@ RAYGUIAPI int GuiScrollPanel(Rectangle bounds, const char *text, Rectangle conte
 RAYGUIAPI int GuiLabel(Rectangle bounds, const char *text);                                            // Label control
 RAYGUIAPI int GuiButton(Rectangle bounds, const char *text);                                           // Button control, returns true when clicked
 RAYGUIAPI int GuiLabelButton(Rectangle bounds, const char *text);                                      // Label button control, returns true when clicked
-RAYGUIAPI int GuiToggle(Rectangle bounds, const char *text, bool *active);                             // Toggle Button control
+RAYGUIAPI int GuiToggle(Rectangle bounds, const char *text, Bool *active);                             // Toggle Button control
 RAYGUIAPI int GuiToggleGroup(Rectangle bounds, const char *text, int *active);                         // Toggle Group control
 RAYGUIAPI int GuiToggleSlider(Rectangle bounds, const char *text, int *active);                        // Toggle Slider control
-RAYGUIAPI int GuiCheckBox(Rectangle bounds, const char *text, bool *checked);                          // Check Box control, returns true when active
+RAYGUIAPI int GuiCheckBox(Rectangle bounds, const char *text, Bool *checked);                          // Check Box control, returns true when active
 RAYGUIAPI int GuiComboBox(Rectangle bounds, const char *text, int *active);                            // Combo Box control
 
-RAYGUIAPI int GuiDropdownBox(Rectangle bounds, const char *text, int *active, bool editMode);          // Dropdown Box control
-RAYGUIAPI int GuiSpinner(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, bool editMode); // Spinner control
-RAYGUIAPI int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, bool editMode); // Value Box control, updates input text with numbers
-RAYGUIAPI int GuiValueBoxFloat(Rectangle bounds, const char *text, char *textValue, float *value, bool editMode); // Value box control for float values
-RAYGUIAPI int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode);                   // Text Box control, updates input text
+RAYGUIAPI int GuiDropdownBox(Rectangle bounds, const char *text, int *active, Bool editMode);          // Dropdown Box control
+RAYGUIAPI int GuiSpinner(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, Bool editMode); // Spinner control
+RAYGUIAPI int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, Bool editMode); // Value Box control, updates input text with numbers
+RAYGUIAPI int GuiValueBoxFloat(Rectangle bounds, const char *text, char *textValue, float *value, Bool editMode); // Value box control for float values
+RAYGUIAPI int GuiTextBox(Rectangle bounds, char *text, int textSize, Bool editMode);                   // Text Box control, updates input text
 
 RAYGUIAPI int GuiSlider(Rectangle bounds, const char *textLeft, const char *textRight, float *value, float minValue, float maxValue); // Slider control
 RAYGUIAPI int GuiSliderBar(Rectangle bounds, const char *textLeft, const char *textRight, float *value, float minValue, float maxValue); // Slider Bar control
@@ -860,7 +863,7 @@ RAYGUIAPI int GuiListViewEx(Rectangle bounds, char **text, int count, int *scrol
 RAYGUIAPI int GuiTabBar(Rectangle bounds, const char *text, int *hscroll, int *active);                // Tab Bar control
 RAYGUIAPI int GuiTabBarEx(Rectangle bounds, char **text, int count, int *hscroll, int *active, int *focus); // Tab Bar control, using text entries list and returning focus entry
 RAYGUIAPI int GuiMessageBox(Rectangle bounds, const char *title, const char *message, const char *btnText, int *btnActive); // Message Box control, displays a message
-RAYGUIAPI int GuiTextInputBox(Rectangle bounds, const char *title, const char *message, char *text, int textSize, const char *btnText, int *btnActive, bool *secretViewActive); // Text Input Box control, ask for text, supports secret
+RAYGUIAPI int GuiTextInputBox(Rectangle bounds, const char *title, const char *message, char *text, int textSize, const char *btnText, int *btnActive, Bool *secretViewActive); // Text Input Box control, ask for text, supports secret
 RAYGUIAPI int GuiColorPicker(Rectangle bounds, const char *text, Color *color);                        // Color Picker control, includes Color bar controls
 RAYGUIAPI int GuiColorPanel(Rectangle bounds, const char *text, Color *color);                         // Color Panel control
 RAYGUIAPI int GuiColorBarAlpha(Rectangle bounds, const char *text, float *alpha);                      // Color Bar Alpha control
@@ -1498,16 +1501,16 @@ static GuiState guiState = STATE_NORMAL;        // Gui global state, if !STATE_N
 
 static Font guiFont = { 0 };                    // Gui current font (WARNING: highly coupled to raylib)
 static char guiFontName[32] = { 0 };            // Gui font filename, can be loaded from .rgs (Version: >=600)
-static bool guiLocked = false;                  // Gui lock state (no inputs processed)
+static Bool guiLocked = false;                  // Gui lock state (no inputs processed)
 static float guiAlpha = 1.0f;                   // Gui controls transparency
 
 static unsigned int guiIconScale = 1;           // Gui icon default scale (if icons enabled)
 static unsigned int guiIconFontOffsetY = 0;     // Gui icon font atlas offset (if icons backed)
 
-static bool guiTooltip = false;                 // Tooltip enabled/disabled
+static Bool guiTooltip = false;                 // Tooltip enabled/disabled
 static const char *guiTooltipPtr = NULL;        // Tooltip string pointer (string provided by user)
 
-static bool guiControlExclusiveMode = false;    // Gui control exclusive mode (no inputs processed except current control)
+static Bool guiControlExclusiveMode = false;    // Gui control exclusive mode (no inputs processed except current control)
 static Rectangle guiControlExclusiveRec = { 0 }; // Gui control exclusive bounds rectangle, used as an unique identifier
 
 static int textBoxCursorIndex = 0;              // Cursor index, shared by all GuiTextBox*()
@@ -1528,7 +1531,7 @@ static int autoCursorCounter = 0;               // Frame counter for automatic r
 //----------------------------------------------------------------------------------
 static unsigned int guiStyle[RAYGUI_MAX_CONTROLS*(RAYGUI_MAX_PROPS_BASE + RAYGUI_MAX_PROPS_EXTENDED)] = { 0 };
 
-static bool guiStyleLoaded = false;         // Style loaded flag for lazy style initialization
+static Bool guiStyleLoaded = false;         // Style loaded flag for lazy style initialization
 
 //----------------------------------------------------------------------------------
 // Standalone Mode Functions Declaration
@@ -1551,12 +1554,12 @@ static bool guiStyleLoaded = false;         // Style loaded flag for lazy style 
 //-------------------------------------------------------------------------------
 static Vector2 GetMousePosition(void);
 static float GetMouseWheelMove(void);
-static bool IsMouseButtonDown(int button);
-static bool IsMouseButtonPressed(int button);
-static bool IsMouseButtonReleased(int button);
+static Bool IsMouseButtonDown(int button);
+static Bool IsMouseButtonPressed(int button);
+static Bool IsMouseButtonReleased(int button);
 
-static bool IsKeyDown(int key);
-static bool IsKeyPressed(int key);
+static Bool IsKeyDown(int key);
+static Bool IsKeyPressed(int key);
 static int GetCharPressed(void); // -- GuiTextBox(), GuiValueBox()
 //-------------------------------------------------------------------------------
 
@@ -1592,7 +1595,7 @@ static Vector2 MeasureTextEx(Font font, const char *text, float fontSize, float 
 static Color GetColor(int hexValue);                // Returns a Color struct from hexadecimal value
 static Color Fade(Color color, float alpha);        // Get color with alpha applied, alpha goes from 0.0f to 1.0f
 static int ColorToInt(Color color);                 // Returns hexadecimal value for a Color
-static bool CheckCollisionPointRec(Vector2 point, Rectangle rec);   // Check if point is inside rectangle
+static Bool CheckCollisionPointRec(Vector2 point, Rectangle rec);   // Check if point is inside rectangle
 static const char *TextFormat(const char *text, ...);               // Formatting of text with variables to 'embed'
 static int TextToInteger(const char *text);         // Get integer value from text
 static float TextToFloat(const char *text);         // Get float value from text
@@ -1641,7 +1644,7 @@ void GuiLock(void) { guiLocked = true; }
 void GuiUnlock(void) { guiLocked = false; }
 
 // Check if gui is locked (global state)
-bool GuiIsLocked(void) { return guiLocked; }
+Bool GuiIsLocked(void) { return guiLocked; }
 
 // Set gui controls alpha global state
 void GuiSetAlpha(float alpha)
@@ -1877,8 +1880,8 @@ int GuiScrollPanel(Rectangle bounds, const char *text, Rectangle content, Vector
         bounds.height -= (float)RAYGUI_WINDOWBOX_STATUSBAR_HEIGHT + 1;
     }
 
-    bool hasHorizontalScrollBar = (content.width > bounds.width - 2*GuiGetStyle(DEFAULT, BORDER_WIDTH))? true : false;
-    bool hasVerticalScrollBar = (content.height > bounds.height - 2*GuiGetStyle(DEFAULT, BORDER_WIDTH))? true : false;
+    Bool hasHorizontalScrollBar = (content.width > bounds.width - 2*GuiGetStyle(DEFAULT, BORDER_WIDTH))? true : false;
+    Bool hasVerticalScrollBar = (content.height > bounds.height - 2*GuiGetStyle(DEFAULT, BORDER_WIDTH))? true : false;
 
     // Recheck to account for the other scrollbar being visible
     if (!hasHorizontalScrollBar) hasHorizontalScrollBar = (hasVerticalScrollBar && (content.width > (bounds.width - 2*GuiGetStyle(DEFAULT, BORDER_WIDTH) - GuiGetStyle(LISTVIEW, SCROLLBAR_WIDTH))))? true : false;
@@ -2097,12 +2100,12 @@ int GuiLabelButton(Rectangle bounds, const char *text)
 }
 
 // Toggle Button control
-int GuiToggle(Rectangle bounds, const char *text, bool *active)
+int GuiToggle(Rectangle bounds, const char *text, Bool *active)
 {
     int result = RESULT_NONE;
     GuiState state = guiState;
 
-    bool temp = false;
+    Bool temp = false;
     if (active == NULL) active = &temp;
 
     // Update control
@@ -2163,10 +2166,10 @@ int GuiToggleGroup(Rectangle bounds, const char *text, int *active)
     int prevActive = (active == NULL)? 0 : *active;
     if (active == NULL) active = &temp;
 
-    bool toggle = false;    // Required for individual toggles
+    Bool toggle = false;    // Required for individual toggles
 
     const char *textPtr = text;
-    bool itemReady = false;
+    Bool itemReady = false;
     float initBoundsX = bounds.x;
     float initBoundsY = bounds.y;
 
@@ -2314,12 +2317,12 @@ int GuiToggleSlider(Rectangle bounds, const char *text, int *active)
 }
 
 // Check Box control, returns 1 when state changed
-int GuiCheckBox(Rectangle bounds, const char *text, bool *checked)
+int GuiCheckBox(Rectangle bounds, const char *text, Bool *checked)
 {
     int result = RESULT_NONE;
     GuiState state = guiState;
 
-    bool temp = false;
+    Bool temp = false;
     if (checked == NULL) checked = &temp;
 
     Rectangle textBounds = { 0 };
@@ -2450,7 +2453,7 @@ int GuiComboBox(Rectangle bounds, const char *text, int *active)
 
 // Dropdown Box control
 // NOTE: Returns mouse click
-int GuiDropdownBox(Rectangle bounds, const char *text, int *active, bool editMode)
+int GuiDropdownBox(Rectangle bounds, const char *text, int *active, Bool editMode)
 {
     int result = RESULT_NONE;
     GuiState state = guiState;
@@ -2583,7 +2586,7 @@ int GuiDropdownBox(Rectangle bounds, const char *text, int *active, bool editMod
 
 // Text Box control
 // NOTE: Returns true on ENTER pressed (useful for data validation)
-int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
+int GuiTextBox(Rectangle bounds, char *text, int textSize, Bool editMode)
 {
     #if !defined(RAYGUI_TEXTBOX_AUTO_CURSOR_COOLDOWN)
         #define RAYGUI_TEXTBOX_AUTO_CURSOR_COOLDOWN  20        // Frames to wait for autocursor movement
@@ -2595,7 +2598,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
     int result = RESULT_NONE;
     GuiState state = guiState;
 
-    bool multiline = false;
+    Bool multiline = false;
     int wrapMode = GuiGetStyle(DEFAULT, TEXT_WRAP_MODE);
 
     Rectangle textBounds = GetTextBounds(TEXTBOX, bounds);
@@ -2647,7 +2650,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
                 GUI_KEY_DOWN(KEY_BACKSPACE) || GUI_KEY_DOWN(KEY_DELETE)) autoCursorCounter++;
             else autoCursorCounter = 0;
 
-            bool autoCursorShouldTrigger = (autoCursorCounter > RAYGUI_TEXTBOX_AUTO_CURSOR_COOLDOWN) && ((autoCursorCounter % RAYGUI_TEXTBOX_AUTO_CURSOR_DELAY) == 0);
+            Bool autoCursorShouldTrigger = (autoCursorCounter > RAYGUI_TEXTBOX_AUTO_CURSOR_COOLDOWN) && ((autoCursorCounter % RAYGUI_TEXTBOX_AUTO_CURSOR_DELAY) == 0);
 
             state = STATE_PRESSED;
 
@@ -2743,7 +2746,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
                 // Check characters of the same type to delete (either ASCII punctuation or anything non-whitespace)
                 // Not using isalnum() since it only works on ASCII characters
                 nextCodepoint = GetCodepointNext(text + offset, &nextCodepointSize);
-                bool puctuation = ispunct(nextCodepoint & 0xff);
+                Bool puctuation = ispunct(nextCodepoint & 0xff);
                 while (offset < textLength)
                 {
                     if ((puctuation && !ispunct(nextCodepoint & 0xff)) ||
@@ -2808,7 +2811,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
 
                 // Check characters of the same type to delete (either ASCII punctuation or anything non-whitespace)
                 // Not using isalnum() since it only works on ASCII characters
-                bool puctuation = ispunct(prevCodepoint & 0xff);
+                Bool puctuation = ispunct(prevCodepoint & 0xff);
                 while (offset > 0)
                 {
                     prevCodepoint = GetCodepointPrevious(text + offset, &prevCodepointSize);
@@ -2864,7 +2867,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
 
                 // Check characters of the same type to skip (either ASCII punctuation or anything non-whitespace)
                 // Not using isalnum() since it only works on ASCII characters
-                bool puctuation = ispunct(prevCodepoint & 0xff);
+                Bool puctuation = ispunct(prevCodepoint & 0xff);
                 while (offset > 0)
                 {
                     prevCodepoint = GetCodepointPrevious(text + offset, &prevCodepointSize);
@@ -2893,7 +2896,7 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
                 // Check characters of the same type to skip (either ASCII punctuation or anything non-whitespace)
                 // Not using isalnum() since it only works on ASCII characters
                 nextCodepoint = GetCodepointNext(text + offset, &nextCodepointSize);
-                bool puctuation = ispunct(nextCodepoint & 0xff);
+                Bool puctuation = ispunct(nextCodepoint & 0xff);
                 while (offset < textLength)
                 {
                     if ((puctuation && !ispunct(nextCodepoint & 0xff)) || (!puctuation && (isspace(nextCodepoint & 0xff) || ispunct(nextCodepoint & 0xff)))) break;
@@ -3035,9 +3038,9 @@ int GuiTextBox(Rectangle bounds, char *text, int textSize, bool editMode)
 /*
 // Text Box control with multiple lines and word-wrap
 // NOTE: This text-box is readonly, no editing supported by default
-bool GuiTextBoxMulti(Rectangle bounds, char *text, int textSize, bool editMode)
+Bool GuiTextBoxMulti(Rectangle bounds, char *text, int textSize, Bool editMode)
 {
-    bool pressed = false;
+    Bool pressed = false;
 
     GuiSetStyle(TEXTBOX, TEXT_READONLY, 1);
     GuiSetStyle(DEFAULT, TEXT_WRAP_MODE, TEXT_WRAP_WORD);   // WARNING: If wrap mode enabled, text editing is not supported
@@ -3055,7 +3058,7 @@ bool GuiTextBoxMulti(Rectangle bounds, char *text, int textSize, bool editMode)
 */
 
 // Spinner control, returns selected value
-int GuiSpinner(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, bool editMode)
+int GuiSpinner(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, Bool editMode)
 {
     int result = 1;
     GuiState state = guiState;
@@ -3135,7 +3138,7 @@ int GuiSpinner(Rectangle bounds, const char *text, int *value, int minValue, int
 }
 
 // Value Box control, updates input text with numbers
-int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, bool editMode)
+int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, int maxValue, Bool editMode)
 {
     #if !defined(RAYGUI_VALUEBOX_MAX_CHARS)
         #define RAYGUI_VALUEBOX_MAX_CHARS  32
@@ -3163,7 +3166,7 @@ int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, in
     if ((state != STATE_DISABLED) && !guiLocked && !guiControlExclusiveMode)
     {
         Vector2 mousePoint = GUI_POINTER_POSITION;
-        bool valueHasChanged = false;
+        Bool valueHasChanged = false;
 
         if (editMode)
         {
@@ -3279,7 +3282,7 @@ int GuiValueBox(Rectangle bounds, const char *text, int *value, int minValue, in
 }
 
 // Floating point Value Box control, updates input val_str with numbers
-int GuiValueBoxFloat(Rectangle bounds, const char *text, char *textValue, float *value, bool editMode)
+int GuiValueBoxFloat(Rectangle bounds, const char *text, char *textValue, float *value, Bool editMode)
 {
     #if !defined(RAYGUI_VALUEBOX_MAX_CHARS)
         #define RAYGUI_VALUEBOX_MAX_CHARS  32
@@ -3306,7 +3309,7 @@ int GuiValueBoxFloat(Rectangle bounds, const char *text, char *textValue, float 
     {
         Vector2 mousePoint = GUI_POINTER_POSITION;
 
-        bool valueHasChanged = false;
+        Bool valueHasChanged = false;
 
         if (editMode)
         {
@@ -3725,7 +3728,7 @@ int GuiListViewEx(Rectangle bounds, char **text, int count, int *scrollIndex, in
     int prevActive = (active == NULL)? 0 : *active;
 
     // Check if scroll bar is needed
-    bool useScrollBar = false;
+    Bool useScrollBar = false;
     if ((GuiGetStyle(LISTVIEW, LIST_ITEMS_HEIGHT) + GuiGetStyle(LISTVIEW, LIST_ITEMS_SPACING))*count > bounds.height) useScrollBar = true;
 
     // Define base item rectangle [0]
@@ -3899,7 +3902,7 @@ int GuiTabBarEx(Rectangle bounds, char **text, int count, int *hscroll, int *act
     offsetX = (*active*tabItemsWidth) - GetScreenWidth();
     if (offsetX < 0) offsetX = 0;
 
-    bool toggle = false; // Required for individual toggles
+    Bool toggle = false; // Required for individual toggles
 
     // Draw control
     //--------------------------------------------------------------------
@@ -4418,7 +4421,7 @@ int GuiMessageBox(Rectangle bounds, const char *title, const char *message, cons
 
 // Text Input Box control
 // NOTE: Button pressed is returned through btnActive parameter, 0 for window close button
-int GuiTextInputBox(Rectangle bounds, const char *title, const char *message, char *text, int textSize, const char *btnText, int *btnActive, bool *secretViewActive)
+int GuiTextInputBox(Rectangle bounds, const char *title, const char *message, char *text, int textSize, const char *btnText, int *btnActive, Bool *secretViewActive)
 {
     #if !defined(RAYGUI_TEXTINPUTBOX_BUTTON_HEIGHT)
         #define RAYGUI_TEXTINPUTBOX_BUTTON_HEIGHT      24
@@ -4434,7 +4437,7 @@ int GuiTextInputBox(Rectangle bounds, const char *title, const char *message, ch
 
     // Used to enable text edit mode
     // WARNING: No more than one GuiTextInputBox() should be open at the same time
-    static bool textEditMode = false;
+    static Bool textEditMode = false;
 
     int buttonCount = 0;
     char **btnTextList = GuiTextSplit(btnText, ';', &buttonCount);
@@ -4617,7 +4620,7 @@ void GuiLoadStyle(const char *fileName)
 {
     #define MAX_LINE_BUFFER_SIZE    256
 
-    bool tryBinary = false;
+    Bool tryBinary = false;
     if (!guiStyleLoaded) GuiLoadStyleDefault();
 
     // Try reading the files as text file first
@@ -5197,7 +5200,7 @@ unsigned int *GuiGetIcons(void) { return guiIconsPtr; }
 
 // Load raygui icons file (.rgi)
 // WARNING: guiIconsName[]][] memory should be manually freed!
-char **GuiLoadIcons(const char *fileName, bool loadIconsName)
+char **GuiLoadIcons(const char *fileName, Bool loadIconsName)
 {
     FILE *rgiFile = fopen(fileName, "rb");
     char **guiIconsName = NULL;
@@ -5228,7 +5231,7 @@ char **GuiLoadIcons(const char *fileName, bool loadIconsName)
 
 // Load icons from memory
 // GLOBAL: Updates global variable: guiIconsPtr
-char **GuiLoadIconsFromMemory(const unsigned char *fileData, int dataSize, bool loadIconsName)
+char **GuiLoadIconsFromMemory(const unsigned char *fileData, int dataSize, Bool loadIconsName)
 {
     // Icon File Structure (.rgi)
     // ------------------------------------------------------
@@ -5658,14 +5661,14 @@ static void GuiDrawText(const char *text, Rectangle textBounds, int alignment, C
         float scaleFactor = (float)GuiGetStyle(DEFAULT, TEXT_SIZE)/guiFont.baseSize;
 
         int lastSpaceIndex = 0;
-        bool tempWrapCharMode = false;
+        Bool tempWrapCharMode = false;
 
         int textOffsetY = 0;
         float textOffsetX = 0.0f;
         float glyphWidth = 0;
 
         int ellipsisWidth = GuiGetTextWidth("...");
-        bool textOverflow = false;
+        Bool textOverflow = false;
         for (int c = 0, codepointSize = 0; c < lineSize; c += codepointSize)
         {
             int codepoint = GetCodepointNext(&lines[i][c], &codepointSize);
@@ -5834,7 +5837,7 @@ static int GuiScrollBar(Rectangle bounds, int value, int minValue, int maxValue)
     GuiState state = guiState;
 
     // Is the scrollbar horizontal or vertical?
-    bool isVertical = (bounds.width > bounds.height)? false : true;
+    Bool isVertical = (bounds.width > bounds.height)? false : true;
 
     // The size (width or height depending on scrollbar type) of the spinner buttons
     const int spinnerSize = GuiGetStyle(SCROLLBAR, ARROWS_VISIBLE)?
@@ -6298,9 +6301,9 @@ static int ColorToInt(Color color)
 }
 
 // Check if point is inside rectangle
-static bool CheckCollisionPointRec(Vector2 point, Rectangle rec)
+static Bool CheckCollisionPointRec(Vector2 point, Rectangle rec)
 {
-    bool collision = false;
+    Bool collision = false;
 
     if ((point.x >= rec.x) && (point.x <= (rec.x + rec.width)) &&
         (point.y >= rec.y) && (point.y <= (rec.y + rec.height))) collision = true;

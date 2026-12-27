@@ -259,6 +259,10 @@
        (description "")))))
 
   (aliases
+    ((type "int")
+     (name "Bool")
+     (description "NOTE: CHICKEN bind doesn't like gcc Bool for pointers"))
+
     ((type "Texture")
      (name "Texture2D")
      (description "Texture2D, same as Texture")))
@@ -1749,7 +1753,7 @@
 
     ((name "GuiIsLocked")
      (description "Check if gui is locked (global state)")
-     (return-type "bool"))
+     (return-type "Bool"))
 
     ((name "GuiSetAlpha")
      (description "Set gui controls alpha (global state), alpha goes from 0.0f to 1.0f")
@@ -1845,7 +1849,7 @@
      (return-type "char **")
      (params
        ((type "const char *") (name "fileName"))
-       ((type "bool") (name "loadIconsName"))))
+       ((type "Bool") (name "loadIconsName"))))
 
     ((name "GuiLoadIconsFromMemory")
      (description "Load raygui icons file (.rgi) from memory into internal icons data")
@@ -1853,7 +1857,7 @@
      (params
        ((type "const unsigned char *") (name "fileData"))
        ((type "int") (name "dataSize"))
-       ((type "bool") (name "loadIconsName"))))
+       ((type "Bool") (name "loadIconsName"))))
 
     ((name "GuiDrawIcon")
      (description "Draw icon using pixel size at specified position")
@@ -1936,7 +1940,7 @@
      (params
        ((type "Rectangle") (name "bounds"))
        ((type "const char *") (name "text"))
-       ((type "bool *") (name "active"))))
+       ((type "Bool *") (name "active"))))
 
     ((name "GuiToggleGroup")
      (description "Toggle Group control")
@@ -1960,7 +1964,7 @@
      (params
        ((type "Rectangle") (name "bounds"))
        ((type "const char *") (name "text"))
-       ((type "bool *") (name "checked"))))
+       ((type "Bool *") (name "checked"))))
 
     ((name "GuiComboBox")
      (description "Combo Box control")
@@ -1977,7 +1981,7 @@
        ((type "Rectangle") (name "bounds"))
        ((type "const char *") (name "text"))
        ((type "int *") (name "active"))
-       ((type "bool") (name "editMode"))))
+       ((type "Bool") (name "editMode"))))
 
     ((name "GuiSpinner")
      (description "Spinner control")
@@ -1988,7 +1992,7 @@
        ((type "int *") (name "value"))
        ((type "int") (name "minValue"))
        ((type "int") (name "maxValue"))
-       ((type "bool") (name "editMode"))))
+       ((type "Bool") (name "editMode"))))
 
     ((name "GuiValueBox")
      (description "Value Box control, updates input text with numbers")
@@ -1999,7 +2003,7 @@
        ((type "int *") (name "value"))
        ((type "int") (name "minValue"))
        ((type "int") (name "maxValue"))
-       ((type "bool") (name "editMode"))))
+       ((type "Bool") (name "editMode"))))
 
     ((name "GuiValueBoxFloat")
      (description "Value box control for float values")
@@ -2009,7 +2013,7 @@
        ((type "const char *") (name "text"))
        ((type "char *") (name "textValue"))
        ((type "float *") (name "value"))
-       ((type "bool") (name "editMode"))))
+       ((type "Bool") (name "editMode"))))
 
     ((name "GuiTextBox")
      (description "Text Box control, updates input text")
@@ -2018,7 +2022,7 @@
        ((type "Rectangle") (name "bounds"))
        ((type "char *") (name "text"))
        ((type "int") (name "textSize"))
-       ((type "bool") (name "editMode"))))
+       ((type "Bool") (name "editMode"))))
 
     ((name "GuiSlider")
      (description "Slider control")
@@ -2138,7 +2142,7 @@
        ((type "int") (name "textSize"))
        ((type "const char *") (name "btnText"))
        ((type "int *") (name "btnActive"))
-       ((type "bool *") (name "secretViewActive"))))
+       ((type "Bool *") (name "secretViewActive"))))
 
     ((name "GuiColorPicker")
      (description "Color Picker control, includes Color bar controls")

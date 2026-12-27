@@ -150,7 +150,8 @@
     "DetachAudioStreamProcessor"
     "AttachAudioMixedProcessor"
     "DetachAudioMixedProcessor"
-    "AudioStream"))
+    "AudioStream"
+    "Bool"))
 
 (define blacklisted?
   (o (cut member <> blacklist) second (cut assq 'name <>)))
